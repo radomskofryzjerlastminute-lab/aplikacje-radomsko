@@ -1,0 +1,1443 @@
+{
+  "updated": "2026-12-14",
+  "note": "Tylko wydarzenia z oficjalnych stron organizatorów, instytucji i miast. Pole city: radomsko, belchatow, piotrkow, czestochowa.",
+  "events": [
+    {
+      "id": "mbp-2026-bibliothema-4",
+      "title": "Wystawa „Bibliothema 4. Typografia Andrzeja Tomaszewskiego”",
+      "date": null,
+      "endDate": "2026-12-18",
+      "time": null,
+      "category": "wystawa",
+      "place": "Miejska Biblioteka Publiczna",
+      "address": "ul. Narutowicza 4, Radomsko",
+      "organizer": "Muzeum Drukarstwa Rodziny Kamińskich i MBP w Radomsku",
+      "price": null,
+      "description": "Wystawa o typografii – o tym, jak krój pisma i układ liter niosą znaczenie. Do obejrzenia w godzinach pracy biblioteki, do 18 grudnia.",
+      "source": {
+        "name": "Starostwo Powiatowe w Radomsku",
+        "url": "https://radomszczanski.pl/aktualnosc-5977-typografia_sztuka_i_pasja_zamkniete_w.html"
+      },
+      "city": "radomsko"
+    },
+    {
+      "id": "muz-2026-11-06-osrodek-rzezbiarski-kutno",
+      "city": "radomsko",
+      "title": "Wystawa „Pół wieku tradycji. Ośrodek rzeźbiarski w Kutnie”",
+      "date": null,
+      "endDate": "2027-03-31",
+      "time": null,
+      "category": "wystawa",
+      "place": "Muzeum Regionalne – sala wystaw czasowych",
+      "address": "ul. Narutowicza 1, Radomsko",
+      "organizer": "Muzeum Regionalne w Radomsku",
+      "price": "10 zł, ulgowy 5 zł",
+      "description": "Ludowa rzeźba z Kutna, m.in. szopki bożonarodzeniowe. Według muzeum wystawa potrwa do marca 2027.",
+      "source": {
+        "name": "Muzeum Regionalne w Radomsku",
+        "url": "https://muzeum.radomsko.pl/wernisaz-wystawy-pol-wieku-tradycji-osrodek-rzezbiarski-w-kutnie-6-11-2026-r-piatek/"
+      }
+    },
+    {
+      "id": "muz-2026-12-04-michalscy",
+      "city": "radomsko",
+      "title": "Wystawa malarstwa Pawła i Stanisława Michalskich",
+      "date": null,
+      "endDate": "2027-01-31",
+      "time": null,
+      "category": "wystawa",
+      "place": "Galeria Muzeum Regionalnego",
+      "address": "Radomsko",
+      "organizer": "Muzeum Regionalne w Radomsku",
+      "price": "Wstęp wolny",
+      "description": "Obrazy dwóch malarzy w galerii muzeum. Według muzeum wystawa potrwa do stycznia 2027.",
+      "source": {
+        "name": "Muzeum Regionalne w Radomsku",
+        "url": "https://muzeum.radomsko.pl/wernisaz-wystawy-malarstwa-pawla-i-stanislawa-michalskich-04-12-2026-r-piatek/"
+      }
+    },
+    {
+      "id": "cz-2026-12-04-gwiazdkowa-aleja",
+      "city": "czestochowa",
+      "title": "Jarmark „Gwiazdkowa Aleja”",
+      "date": "2026-12-04",
+      "time": null,
+      "category": "inne",
+      "place": "Plac Biegańskiego",
+      "address": "Częstochowa",
+      "organizer": "Miasto Częstochowa",
+      "price": "Wstęp wolny",
+      "description": "Świąteczny jarmark: rękodzieło, smakołyki, grzaniec. W weekendy animacje i Mikołaj. Trwa do 27 grudnia.",
+      "source": {
+        "name": "Częstochowa Plus – oficjalny serwis miasta",
+        "url": "https://plus.czestochowa.pl/wydarzenia/5393-gwiazdkowa-aleja-2026-jarmark-bozonarodzeniowy"
+      },
+      "endDate": "2026-12-27"
+    },
+    {
+      "id": "mdk-2026-12-14-konwicki",
+      "city": "radomsko",
+      "title": "„Konwicki: pisarz – scenarzysta – reżyser”",
+      "date": "2026-12-14",
+      "time": "17:00",
+      "category": "inne",
+      "place": "Miejski Dom Kultury",
+      "address": "ul. Brzeźnicka 5, Radomsko",
+      "organizer": "MDK Radomsko",
+      "price": null,
+      "description": "Wydarzenie poświęcone Tadeuszowi Konwickiemu. Szczegóły na stronie MDK.",
+      "source": {
+        "name": "MDK Radomsko",
+        "url": "https://mdkradomsko.pl/skr%C3%B3t-wydarzenia/konwicki-pisarz-scenarzysta-rezyser/"
+      }
+    },
+    {
+      "id": "cz-2026-12-14-filharmonia-dzieciom",
+      "city": "czestochowa",
+      "title": "Filharmonia Dzieciom",
+      "date": "2026-12-14",
+      "time": null,
+      "category": "dzieci",
+      "place": "Filharmonia Częstochowska – sala kameralna",
+      "address": "ul. Wilsona 16, Częstochowa",
+      "organizer": "Filharmonia Częstochowska",
+      "price": null,
+      "description": "Audycje umuzykalniające dla dzieci, 14–18 grudnia (seanse 8:30–11:30).",
+      "source": {
+        "name": "Filharmonia Częstochowska",
+        "url": "https://www.filharmonia.com.pl/repertuar/2821-Filharmonia-Dzieciom-14-18-grudnia"
+      },
+      "endDate": "2026-12-18"
+    },
+    {
+      "id": "pt-2026-12-15-dkk",
+      "city": "piotrkow",
+      "title": "Dyskusyjny Klub Książki",
+      "date": "2026-12-15",
+      "time": "16:00",
+      "category": "spotkanie",
+      "place": "Mediateka 800-lecia",
+      "address": "ul. M. Curie-Skłodowskiej 3, Piotrków Tryb.",
+      "organizer": "Miejska Biblioteka Publiczna",
+      "price": null,
+      "description": "Rozmowa o przeczytanej powieści. Kolejne spotkanie klubu 16.12 o 16:00 (reportaż o Kanadzie). Zapisy w bibliotece.",
+      "source": {
+        "name": "Karta Piotrkowianina – kalendarz imprez",
+        "url": "https://karta.piotrkow.pl/kalendarz-imprez/1536-spotkanie-dyskusyjnego-klubu-ksiazki"
+      }
+    },
+    {
+      "id": "pt-2026-12-15-klub-podroznika",
+      "city": "piotrkow",
+      "title": "Klub Podróżnika: „Rajd Budapest–Bamako, czyli Afryka na wyciągnięcie ręki”",
+      "date": "2026-12-15",
+      "time": "18:00",
+      "category": "spotkanie",
+      "place": "Mediateka 800-lecia",
+      "address": "ul. M. Curie-Skłodowskiej 3, Piotrków Tryb.",
+      "organizer": "MBP Piotrków Tryb.",
+      "price": "Wstęp wolny",
+      "description": "Spotkanie podróżnicze o rajdzie do Afryki.",
+      "source": {
+        "name": "Piotrków Trybunalski – kalendarz imprez",
+        "url": "https://karta.piotrkow.pl/kalendarz-imprez/1533-klubu-podroznika-w-mediatece-rajd-budapestbamako-czyli-afryka-na-wyciagniecie-reki"
+      }
+    },
+    {
+      "id": "bel-2026-12-16-zimowa-ramka",
+      "city": "belchatow",
+      "title": "Warsztaty dla dzieci „Zimowa ramka 3D”",
+      "date": "2026-12-16",
+      "time": "17:00",
+      "category": "dzieci",
+      "place": "MCK Giganty Mocy – sala warsztatowa",
+      "address": "Plac Narutowicza 1A, Bełchatów",
+      "organizer": "MCK Bełchatów",
+      "price": null,
+      "description": "Plastyczne warsztaty świąteczne dla dzieci.",
+      "source": {
+        "name": "MCK Bełchatów",
+        "url": "https://www.mckbelchatow.pl/wydarzenia/24047,zapraszamy-na-warsztaty-dla-dzieci-pn.-zimowa-ramka-3d"
+      }
+    },
+    {
+      "id": "mdk-2026-12-16-uniatowski",
+      "title": "Sławek Uniatowski – Magic Christmas Jazz Night",
+      "date": "2026-12-16",
+      "time": "19:00",
+      "category": "koncert",
+      "place": "Miejski Dom Kultury",
+      "address": "ul. Brzeźnicka 5, Radomsko",
+      "organizer": "MDK Radomsko",
+      "price": "Bilety w kasie MDK i na unikultura.pl",
+      "description": "Świąteczne przeboje w jazzowych aranżacjach.",
+      "source": {
+        "name": "MDK Radomsko",
+        "url": "https://mdkradomsko.pl/skr%C3%B3t-wydarzenia/16-12-2026-slawek-uniatowski/"
+      },
+      "city": "radomsko"
+    },
+    {
+      "id": "cz-2026-12-16-salon-poezji",
+      "city": "czestochowa",
+      "title": "Salon Poezji",
+      "date": "2026-12-16",
+      "time": "19:00",
+      "category": "spotkanie",
+      "place": "Teatr im. A. Mickiewicza – Scena Kameralna",
+      "address": "ul. Kilińskiego 15, Częstochowa",
+      "organizer": "Teatr im. A. Mickiewicza",
+      "price": "25 zł",
+      "description": "Wieczór poezji.",
+      "source": {
+        "name": "Teatr im. A. Mickiewicza w Częstochowie",
+        "url": "https://www.teatr-mickiewicza.pl/repertuar"
+      }
+    },
+    {
+      "id": "cz-2026-12-16-wieczor-uniwersytecki",
+      "city": "czestochowa",
+      "title": "Wieczór Uniwersytecki",
+      "date": "2026-12-16",
+      "time": "19:00",
+      "category": "spotkanie",
+      "place": "Filharmonia Częstochowska – sala kameralna",
+      "address": "ul. Wilsona 16, Częstochowa",
+      "organizer": "Filharmonia Częstochowska",
+      "price": null,
+      "description": "Wieczór z wykładem, muzyką i wystawą.",
+      "source": {
+        "name": "Filharmonia Częstochowska",
+        "url": "https://www.filharmonia.com.pl/repertuar/2784-WIECZOR-UNIWERSYTECKI"
+      }
+    },
+    {
+      "id": "cz-2026-12-17-paczes",
+      "city": "czestochowa",
+      "title": "Pacześ x Lotek Tour 2",
+      "date": "2026-12-17",
+      "time": "19:00",
+      "category": "teatr",
+      "place": "DMD Arena (Hala Sportowa Częstochowa)",
+      "address": "ul. Żużlowa 4, Częstochowa",
+      "organizer": "DMD Arena",
+      "price": null,
+      "description": "Stand-up / kabaret.",
+      "source": {
+        "name": "DMD Arena Częstochowa",
+        "url": "https://hala-czestochowa.pl/wydarzenie/paczes-x-lotek-tour-2/"
+      }
+    },
+    {
+      "id": "pt-2026-12-18-dzien-ryby",
+      "city": "piotrkow",
+      "title": "Czytanie Międzypokoleniowe „Dzień Ryby”",
+      "date": "2026-12-18",
+      "time": "17:00",
+      "category": "dzieci",
+      "place": "Mediateka 800-lecia",
+      "address": "ul. M. Curie-Skłodowskiej 3, Piotrków Tryb.",
+      "organizer": "MBP Piotrków Tryb.",
+      "price": "Wstęp wolny",
+      "description": "Wspólne czytanie dla dzieci i dorosłych.",
+      "source": {
+        "name": "Piotrków Trybunalski – kalendarz imprez",
+        "url": "https://karta.piotrkow.pl/kalendarz-imprez/1534-czytanie-miedzypokoleniowe-dzien-ryby"
+      }
+    },
+    {
+      "id": "cz-2026-12-18-lekcje-tanca",
+      "city": "czestochowa",
+      "title": "„Lekcje tańca”",
+      "date": "2026-12-18",
+      "time": "19:00",
+      "category": "teatr",
+      "place": "Teatr im. A. Mickiewicza – Scena Kameralna",
+      "address": "ul. Kilińskiego 15, Częstochowa",
+      "organizer": "Teatr im. A. Mickiewicza",
+      "price": "55–60 zł",
+      "description": "Od 16 lat. Także 20.12 o 16:00.",
+      "source": {
+        "name": "Teatr im. A. Mickiewicza w Częstochowie",
+        "url": "https://www.teatr-mickiewicza.pl/repertuar"
+      }
+    },
+    {
+      "id": "cz-2026-12-19-zar",
+      "city": "czestochowa",
+      "title": "„Żar” – gościnnie Teatr Polonia",
+      "date": "2026-12-19",
+      "time": "15:30",
+      "category": "teatr",
+      "place": "Teatr im. A. Mickiewicza – Scena Duża",
+      "address": "ul. Kilińskiego 15, Częstochowa",
+      "organizer": "Teatr Polonia / Adria Art",
+      "price": null,
+      "description": "Dwa przedstawienia: o 15:30 i o 18:00.",
+      "source": {
+        "name": "Teatr im. A. Mickiewicza w Częstochowie",
+        "url": "https://www.teatr-mickiewicza.pl/repertuar"
+      }
+    },
+    {
+      "id": "bel-2026-12-19-koledowanie-orkiestra",
+      "city": "belchatow",
+      "title": "„Świąteczne kolędowanie z Orkiestrą i Przyjaciółmi”",
+      "date": "2026-12-19",
+      "time": "17:00",
+      "category": "koncert",
+      "place": "MCK Giganty Mocy – sala teatralno-widowiskowa",
+      "address": "Plac Narutowicza 1A, Bełchatów",
+      "organizer": "MCK Bełchatów i Miejska Orkiestra Dęta Bełchatów-Grocholice",
+      "price": "Wstęp wolny",
+      "description": "Kolędy i pastorałki: orkiestra dęta, chóry i zespoły dziecięce. Liczba miejsc ograniczona.",
+      "source": {
+        "name": "MCK Bełchatów",
+        "url": "https://www.mckbelchatow.pl/wydarzenia/24055,zapraszamy-na-swiateczne-koledowanie-z-orkiestra-i-przyjaciolmi"
+      }
+    },
+    {
+      "id": "cz-2026-12-19-oratorium",
+      "city": "czestochowa",
+      "title": "„A kto się odda w radość” – oratorium na Boże Narodzenie",
+      "date": "2026-12-19",
+      "time": "18:00",
+      "category": "koncert",
+      "place": "Filharmonia Częstochowska – sala koncertowa",
+      "address": "ul. Wilsona 16, Częstochowa",
+      "organizer": "Filharmonia Częstochowska",
+      "price": null,
+      "description": "Świąteczne oratorium.",
+      "source": {
+        "name": "Filharmonia Częstochowska",
+        "url": "https://www.filharmonia.com.pl/repertuar/2786-A-kto-sie-odda-w-radosc"
+      }
+    },
+    {
+      "id": "cz-2026-12-19-mistrzostwa",
+      "city": "czestochowa",
+      "title": "Klubowe Mistrzostwa Świata FIVB w siatkówce mężczyzn",
+      "date": "2026-12-19",
+      "time": null,
+      "category": "sport",
+      "place": "DMD Arena (Hala Sportowa Częstochowa)",
+      "address": "ul. Żużlowa 4, Częstochowa",
+      "organizer": "DMD Arena",
+      "price": null,
+      "description": "Mecze 19–20 grudnia. Godziny – u organizatora.",
+      "source": {
+        "name": "DMD Arena Częstochowa",
+        "url": "https://hala-czestochowa.pl/wydarzenie/mistrzostwa-swiata/"
+      },
+      "endDate": "2026-12-20"
+    },
+    {
+      "id": "rad-2026-12-20-kiermasz",
+      "city": "radomsko",
+      "title": "II Powiatowy Kiermasz Bożonarodzeniowy",
+      "date": "2026-12-20",
+      "time": "08:00",
+      "category": "inne",
+      "place": "Park Świętojański",
+      "address": "Radomsko",
+      "organizer": "Powiat Radomszczański",
+      "price": "Wstęp wolny",
+      "description": "Stoiska kół gospodyń, rolników i rękodzielników: wędliny, ryby, ciasta, miody, potrawy świąteczne, ozdoby. Do 14:00.",
+      "source": {
+        "name": "Starostwo Powiatowe w Radomsku",
+        "url": "https://radomszczanski.pl/aktualnosc-6015-zapraszamy_na_ii_powiatowy_kiermasz.html"
+      }
+    },
+    {
+      "id": "bel-2026-12-20-male-gwiazdy",
+      "city": "belchatow",
+      "title": "XX konkurs wokalny „Małe Gwiazdy”",
+      "date": "2026-12-20",
+      "time": "10:00",
+      "category": "koncert",
+      "place": "MCK Giganty Mocy – sala teatralno-widowiskowa",
+      "address": "Plac Narutowicza 1A, Bełchatów",
+      "organizer": "MCK Bełchatów",
+      "price": null,
+      "description": "Jubileuszowa, 20. edycja konkursu wokalnego.",
+      "source": {
+        "name": "Łódzkie – regionalny portal turystyczny (za MCK Bełchatów)",
+        "url": "https://lodzkie.travel/wydarzenia-w-regionie-grudzien-2026/"
+      }
+    },
+    {
+      "id": "mdk-2026-12-20-andre-rieu",
+      "city": "radomsko",
+      "title": "André Rieu „Pada śnieg!” – retransmisja koncertu",
+      "date": "2026-12-20",
+      "time": "17:00",
+      "category": "koncert",
+      "place": "Kino MDK",
+      "address": "ul. Brzeźnicka 5, Radomsko",
+      "organizer": "MDK Radomsko",
+      "price": null,
+      "description": "Świąteczny koncert André Rieu na dużym ekranie. Drugi seans 28 grudnia o 16:00.",
+      "source": {
+        "name": "MDK Radomsko",
+        "url": "https://mdkradomsko.pl/skr%C3%B3t-wydarzenia/andre-rieu-pada-snieg-retransmisja/"
+      }
+    },
+    {
+      "id": "mosir-2026-12-20-sauna",
+      "title": "Seanse saunowe w Aquarze",
+      "date": "2026-12-20",
+      "time": "19:00",
+      "category": "sport",
+      "place": "Aquara – strefa saun",
+      "address": "ul. Św. Jadwigi Królowej 22, Radomsko",
+      "organizer": "MOSiR Radomsko",
+      "price": null,
+      "description": "Seanse o 19:00, 19:45 i 20:30. Zapisy w kasie Aquary, liczba miejsc ograniczona. Weź co najmniej dwa ręczniki.",
+      "source": {
+        "name": "MOSiR Radomsko",
+        "url": "https://mosir-radomsko.pl/aktualnosci/401-seanse-saunowe-w-aquara-grudzien-2026"
+      },
+      "city": "radomsko"
+    },
+    {
+      "id": "bel-2026-12-20-jarmark",
+      "city": "belchatow",
+      "title": "Miejski Jarmark Świąteczny",
+      "date": "2026-12-20",
+      "time": null,
+      "category": "inne",
+      "place": "Plac Narutowicza",
+      "address": "Bełchatów",
+      "organizer": "Miasto Bełchatów / MCK",
+      "price": null,
+      "description": "Świąteczny jarmark w centrum miasta. Godziny – u organizatora.",
+      "source": {
+        "name": "Łódzkie – regionalny portal turystyczny (za MCK Bełchatów)",
+        "url": "https://lodzkie.travel/wydarzenia-w-regionie-grudzien-2026/"
+      }
+    },
+    {
+      "id": "pt-2026-12-21-koledy-psm",
+      "city": "piotrkow",
+      "title": "Koncert kolęd i pastorałek",
+      "date": "2026-12-21",
+      "time": "17:00",
+      "endTime": "19:00",
+      "category": "koncert",
+      "place": "Aula Akademii Piotrkowskiej",
+      "address": "ul. J. Słowackiego 114/118, Piotrków Tryb.",
+      "organizer": "PSM I i II st. im. I.J. Paderewskiego i Akademia Piotrkowska",
+      "price": "Wstęp wolny",
+      "description": "Chór, orkiestra i soliści szkoły muzycznej w świątecznym repertuarze.",
+      "source": {
+        "name": "Karta Piotrkowianina – kalendarz imprez",
+        "url": "https://karta.piotrkow.pl/kalendarz-imprez/1541-koncert-koled-i-pastoralek"
+      }
+    },
+    {
+      "id": "mdk-2026-12-27-forrest-gump",
+      "title": "Hollywood Classics reloaded: „Forrest Gump”",
+      "date": "2026-12-27",
+      "time": "17:00",
+      "category": "kino",
+      "place": "Kino MDK",
+      "address": "ul. Brzeźnicka 5, Radomsko",
+      "organizer": "MDK Radomsko / Stowarzyszenie Kin Studyjnych",
+      "price": "Bilety na bilety24.pl, kasa tel. 519 144 508",
+      "description": "Klasyka kina w cyklu Hollywood Classics reloaded.",
+      "source": {
+        "name": "MDK Radomsko",
+        "url": "https://mdkradomsko.pl/skr%C3%B3t-wydarzenia/hollywood-classics-reloaded/"
+      },
+      "city": "radomsko"
+    },
+    {
+      "id": "cz-2026-12-27-plusliga-gorzow",
+      "city": "czestochowa",
+      "title": "PlusLiga: Norwid Częstochowa – Stilon Gorzów",
+      "date": "2026-12-27",
+      "time": null,
+      "category": "sport",
+      "place": "DMD Arena (Hala Sportowa Częstochowa)",
+      "address": "ul. Żużlowa 4, Częstochowa",
+      "organizer": "DMD Arena",
+      "price": null,
+      "description": "Mecz siatkówki PlusLigi. Godzina – wkrótce.",
+      "source": {
+        "name": "DMD Arena Częstochowa",
+        "url": "https://hala-czestochowa.pl/wydarzenie/plusliga-8/"
+      }
+    },
+    {
+      "id": "mdk-2026-12-28-andre-rieu",
+      "city": "radomsko",
+      "title": "André Rieu „Pada śnieg!” – retransmisja koncertu",
+      "date": "2026-12-28",
+      "time": "16:00",
+      "category": "koncert",
+      "place": "Kino MDK",
+      "address": "ul. Brzeźnicka 5, Radomsko",
+      "organizer": "MDK Radomsko",
+      "price": null,
+      "description": "Drugi seans świątecznego koncertu André Rieu.",
+      "source": {
+        "name": "MDK Radomsko",
+        "url": "https://mdkradomsko.pl/skr%C3%B3t-wydarzenia/andre-rieu-pada-snieg-retransmisja/"
+      }
+    },
+    {
+      "id": "cz-2026-12-31-dulska",
+      "city": "czestochowa",
+      "title": "„Moralność pani Dulskiej” – spektakl sylwestrowy",
+      "date": "2026-12-31",
+      "time": "18:00",
+      "category": "teatr",
+      "place": "Teatr im. A. Mickiewicza – Scena Duża",
+      "address": "ul. Kilińskiego 15, Częstochowa",
+      "organizer": "Teatr im. A. Mickiewicza",
+      "price": "180–250 zł",
+      "description": "Dwa przedstawienia: o 18:00 i o 21:30.",
+      "source": {
+        "name": "Teatr im. A. Mickiewicza w Częstochowie",
+        "url": "https://www.teatr-mickiewicza.pl/repertuar"
+      }
+    },
+    {
+      "id": "mdk-2026-12-31-sylwester-dabrowska",
+      "title": "Koncert Sylwestrowy Kasi Dąbrowskiej z zespołem",
+      "date": "2026-12-31",
+      "time": "20:00",
+      "category": "koncert",
+      "place": "Miejski Dom Kultury",
+      "address": "ul. Brzeźnicka 5, Radomsko",
+      "organizer": "MDK Radomsko",
+      "price": "Bilety w kasie MDK i na bilety24.pl",
+      "description": "Amerykańskie standardy w swingowo-jazzowym klimacie, m.in. „Feeling Good” i „Night and Day”.",
+      "source": {
+        "name": "MDK Radomsko",
+        "url": "https://mdkradomsko.pl/skr%C3%B3t-wydarzenia/31-12-2026r-koncert-sylwestrowy-kasi-dabrowskiej-z-zespolem/"
+      },
+      "city": "radomsko"
+    },
+    {
+      "id": "bel-2026-12-31-sylwester",
+      "city": "belchatow",
+      "title": "Sylwester z MCK Bełchatów – Dolce Vita",
+      "date": "2026-12-31",
+      "time": "20:00",
+      "category": "koncert",
+      "place": "MCK Giganty Mocy – sala teatralno-widowiskowa",
+      "address": "Plac Narutowicza 1A, Bełchatów",
+      "organizer": "MCK Bełchatów",
+      "price": null,
+      "description": "Sylwestrowy wieczór z muzyką włoską w sali MCK. Bilety w kasie MCK i online.",
+      "source": {
+        "name": "MCK Bełchatów",
+        "url": "https://www.mckbelchatow.pl/wydarzenia/24056,miejski-sylwester"
+      }
+    },
+    {
+      "id": "cz-2026-12-31-wiedenski-czar",
+      "city": "czestochowa",
+      "title": "„Wiedeński czar” – gala sylwestrowa",
+      "date": "2026-12-31",
+      "time": "20:00",
+      "category": "koncert",
+      "place": "Filharmonia Częstochowska – sala koncertowa",
+      "address": "ul. Wilsona 16, Częstochowa",
+      "organizer": "Filharmonia Częstochowska",
+      "price": null,
+      "description": "Sylwestrowa gala w Filharmonii.",
+      "source": {
+        "name": "Filharmonia Częstochowska",
+        "url": "https://www.filharmonia.com.pl/repertuar/2852-WIEDENSKI-CZAR"
+      }
+    },
+    {
+      "id": "bel-2026-12-31-miejski-sylwester",
+      "city": "belchatow",
+      "title": "Miejski Sylwester na Placu Narutowicza",
+      "date": "2026-12-31",
+      "time": "23:00",
+      "category": "inne",
+      "place": "Plac Narutowicza",
+      "address": "Plac Narutowicza, Bełchatów",
+      "organizer": "Miasto Bełchatów",
+      "price": "Wstęp wolny",
+      "description": "Plenerowa zabawa z DJ-em i wspólne odliczanie do północy, do 1:00.",
+      "source": {
+        "name": "MCK Bełchatów",
+        "url": "https://www.mckbelchatow.pl/wydarzenia/24056,miejski-sylwester"
+      }
+    },
+    {
+      "id": "cz-2027-01-02-dobrze-sie-klamie",
+      "city": "czestochowa",
+      "title": "„Dobrze się kłamie” – spektakl komediowy",
+      "date": "2027-01-02",
+      "time": "16:00",
+      "category": "teatr",
+      "place": "Filharmonia Częstochowska – sala koncertowa",
+      "address": "ul. Wilsona 16, Częstochowa",
+      "organizer": "Agencja Adria Art",
+      "price": null,
+      "description": "Dwa przedstawienia: o 16:00 i o 18:30.",
+      "source": {
+        "name": "Filharmonia Częstochowska",
+        "url": "https://www.filharmonia.com.pl/repertuar/2866-Dobrze-sie-klamie"
+      }
+    },
+    {
+      "id": "cz-2027-01-02-lekcje-tanca",
+      "city": "czestochowa",
+      "title": "„Lekcje tańca”",
+      "date": "2027-01-02",
+      "time": "19:00",
+      "category": "teatr",
+      "place": "Teatr im. A. Mickiewicza – Scena Kameralna",
+      "address": "ul. Kilińskiego 15, Częstochowa",
+      "organizer": "Teatr im. A. Mickiewicza",
+      "price": "55–60 zł",
+      "description": "Od 16 lat. Także 3.01 o 19:00 i 17.01 o 16:00.",
+      "source": {
+        "name": "Teatr im. A. Mickiewicza w Częstochowie",
+        "url": "https://www.teatr-mickiewicza.pl/repertuar?data=2027-01"
+      }
+    },
+    {
+      "id": "cz-2027-01-03-enej",
+      "city": "czestochowa",
+      "title": "Kolędowanie z zespołem Enej",
+      "date": "2027-01-03",
+      "time": "19:00",
+      "category": "koncert",
+      "place": "Filharmonia Częstochowska – sala koncertowa",
+      "address": "ul. Wilsona 16, Częstochowa",
+      "organizer": "Kojro Management",
+      "price": null,
+      "description": "Kolędy i pastorałki w wykonaniu zespołu Enej.",
+      "source": {
+        "name": "Filharmonia Częstochowska",
+        "url": "https://www.filharmonia.com.pl/repertuar/2809-Koledowanie-z-zespolem-ENEJ"
+      }
+    },
+    {
+      "id": "mdk-2027-01-03-orkiestra-karnawalowa",
+      "title": "Radomszczańska Orkiestra Karnawałowa – Piotr Gładki",
+      "date": "2027-01-03",
+      "time": "19:30",
+      "category": "koncert",
+      "place": "MDK – sala widowiskowa",
+      "address": "ul. Brzeźnicka 5, Radomsko",
+      "organizer": "MDK Radomsko",
+      "price": "Bilety w kasie MDK i na bilety24.pl",
+      "description": "Premierowy koncert nowej orkiestry prowadzonej przez skrzypka Piotra Gładkiego, z sopranistką Aleksandrą Olczyk. Strauss, Lehár, Gounod.",
+      "source": {
+        "name": "MDK Radomsko",
+        "url": "https://mdkradomsko.pl/skr%C3%B3t-wydarzenia/03-01-2027-koncert-radomnszczanskiej-orkiestry-karnawalowej-p-gladki/"
+      },
+      "city": "radomsko"
+    },
+    {
+      "id": "cz-2027-01-08-dulska-premiera",
+      "city": "czestochowa",
+      "title": "„Moralność pani Dulskiej” – premiera",
+      "date": "2027-01-08",
+      "time": "19:00",
+      "category": "teatr",
+      "place": "Teatr im. A. Mickiewicza – Scena Duża",
+      "address": "ul. Kilińskiego 15, Częstochowa",
+      "organizer": "Teatr im. A. Mickiewicza",
+      "price": "70–80 zł",
+      "description": "Premiera. Kolejne wieczorne spektakle: 9, 10, 12 i 13 stycznia o 19:00.",
+      "source": {
+        "name": "Teatr im. A. Mickiewicza w Częstochowie",
+        "url": "https://www.teatr-mickiewicza.pl/repertuar?data=2027-01"
+      }
+    },
+    {
+      "id": "cz-2027-01-08-plusliga-olsztyn",
+      "city": "czestochowa",
+      "title": "PlusLiga: Norwid Częstochowa – Indykpol AZS Olsztyn",
+      "date": "2027-01-08",
+      "time": null,
+      "category": "sport",
+      "place": "DMD Arena (Hala Sportowa Częstochowa)",
+      "address": "ul. Żużlowa 4, Częstochowa",
+      "organizer": "DMD Arena",
+      "price": null,
+      "description": "Mecz siatkówki PlusLigi. Godzina – wkrótce.",
+      "source": {
+        "name": "DMD Arena Częstochowa",
+        "url": "https://hala-czestochowa.pl/wydarzenie/plusliga-6/"
+      }
+    },
+    {
+      "id": "pt-2027-01-09-trzecia-strona",
+      "city": "piotrkow",
+      "title": "Kabaret Trzecia Strona Medalu „Kryzys złotego wieku”",
+      "date": "2027-01-09",
+      "time": "20:00",
+      "category": "teatr",
+      "place": "Miejski Ośrodek Kultury",
+      "address": "al. 3 Maja 12, Piotrków Tryb.",
+      "organizer": "MOK Piotrków Tryb.",
+      "price": "100 zł",
+      "description": "Program kabaretowy.",
+      "source": {
+        "name": "Piotrków Trybunalski – kalendarz imprez",
+        "url": "https://karta.piotrkow.pl/kalendarz-imprez/1539-kabaret-trzecia-strona-medalu-kryzys-zlotego-wieku"
+      }
+    },
+    {
+      "id": "mdk-2027-01-10-notting-hill",
+      "title": "Hollywood Classics reloaded: „Notting Hill”",
+      "date": "2027-01-10",
+      "time": "17:00",
+      "category": "kino",
+      "place": "Kino MDK",
+      "address": "ul. Brzeźnicka 5, Radomsko",
+      "organizer": "MDK Radomsko / Stowarzyszenie Kin Studyjnych",
+      "price": "Bilety na bilety24.pl",
+      "description": "Klasyka kina w cyklu Hollywood Classics reloaded.",
+      "source": {
+        "name": "MDK Radomsko",
+        "url": "https://mdkradomsko.pl/skr%C3%B3t-wydarzenia/hollywood-classics-reloaded/"
+      },
+      "city": "radomsko"
+    },
+    {
+      "id": "cz-2027-01-10-przebojowo-filmowo",
+      "city": "czestochowa",
+      "title": "„Przebojowo filmowo” – koncert noworoczny",
+      "date": "2027-01-10",
+      "time": "18:00",
+      "category": "koncert",
+      "place": "Filharmonia Częstochowska – sala koncertowa",
+      "address": "ul. Wilsona 16, Częstochowa",
+      "organizer": "Filharmonia Częstochowska",
+      "price": null,
+      "description": "Noworoczny koncert przebojów filmowych.",
+      "source": {
+        "name": "Filharmonia Częstochowska",
+        "url": "https://www.filharmonia.com.pl/repertuar/2869-Przebojowo-filmowo"
+      }
+    },
+    {
+      "id": "cz-2027-01-11-filharmonia-dzieciom",
+      "city": "czestochowa",
+      "title": "Filharmonia Dzieciom",
+      "date": "2027-01-11",
+      "time": null,
+      "category": "dzieci",
+      "place": "Filharmonia Częstochowska – sala kameralna",
+      "address": "ul. Wilsona 16, Częstochowa",
+      "organizer": "Filharmonia Częstochowska",
+      "price": null,
+      "description": "Audycje umuzykalniające dla dzieci, 11–15 stycznia (seanse 8:30–11:30).",
+      "source": {
+        "name": "Filharmonia Częstochowska",
+        "url": "https://www.filharmonia.com.pl/repertuar/2822-Filharmonia-Dzieciom-11-15-stycznia"
+      },
+      "endDate": "2027-01-15"
+    },
+    {
+      "id": "pt-2027-01-12-gala",
+      "city": "piotrkow",
+      "title": "Wielka Gala Noworoczna 2027 „Nowy Rok w Wiedniu”",
+      "date": "2027-01-12",
+      "time": "19:00",
+      "category": "koncert",
+      "place": "Miejski Ośrodek Kultury",
+      "address": "al. 3 Maja 12, Piotrków Tryb.",
+      "organizer": "MOK Piotrków Tryb.",
+      "price": null,
+      "description": "Noworoczny koncert w wiedeńskim stylu.",
+      "source": {
+        "name": "Piotrków Trybunalski – kalendarz imprez",
+        "url": "https://karta.piotrkow.pl/kalendarz-imprez/976-wielka-gala-noworoczna-2027-nowy-rok-w-wiedniu"
+      }
+    },
+    {
+      "id": "pt-2027-01-13-gala-wiedenska",
+      "title": "Noworoczna Gala – Koncert Wiedeński",
+      "date": "2027-01-13",
+      "time": "16:00",
+      "category": "koncert",
+      "price": "od 138,06 zł",
+      "description": "Walce i operetka na nowy rok. Dwa koncerty: o 16:00 i o 19:30.",
+      "source": {
+        "name": "Karta Piotrkowianina – kalendarz imprez",
+        "url": "https://karta.piotrkow.pl/kalendarz-imprez/1544-noworoczna-gala-koncert-wiedenski"
+      },
+      "city": "piotrkow",
+      "place": "Miejski Ośrodek Kultury",
+      "address": "al. 3 Maja 12, Piotrków Tryb.",
+      "organizer": "MOK Piotrków Tryb."
+    },
+    {
+      "id": "cz-2027-01-14-karnawal",
+      "city": "czestochowa",
+      "title": "„Karnawał od Wenecji po Wiedeń” – wieczór z chórem",
+      "date": "2027-01-14",
+      "time": "19:00",
+      "category": "koncert",
+      "place": "Filharmonia Częstochowska – sala kameralna",
+      "address": "ul. Wilsona 16, Częstochowa",
+      "organizer": "Filharmonia Częstochowska",
+      "price": null,
+      "description": "Karnawałowy koncert chóralny.",
+      "source": {
+        "name": "Filharmonia Częstochowska",
+        "url": "https://www.filharmonia.com.pl/repertuar/2879-Karnawal-od-Wenecji-po-Wieden"
+      }
+    },
+    {
+      "id": "mdk-2027-01-15-ani-mru-mru",
+      "title": "Kabaret Ani Mru Mru",
+      "date": "2027-01-15",
+      "time": "17:30",
+      "category": "teatr",
+      "place": "Miejski Dom Kultury",
+      "address": "ul. Brzeźnicka 5, Radomsko",
+      "organizer": "MDK Radomsko",
+      "price": null,
+      "description": "Występ kabaretu Ani Mru Mru w MDK. Bilety – na stronie MDK.",
+      "source": {
+        "name": "MDK Radomsko",
+        "url": "https://mdkradomsko.pl/skr%C3%B3t-wydarzenia/15-01-2027-kabaret-ani-mru-mru/"
+      },
+      "city": "radomsko"
+    },
+    {
+      "id": "pt-2027-01-15-swiece-zimmer",
+      "title": "Koncert przy świecach: muzyka filmowa – Hans Zimmer i inni",
+      "date": "2027-01-15",
+      "time": "17:30",
+      "category": "koncert",
+      "price": "od 105 zł",
+      "description": "Filmowe tematy w kameralnych aranżacjach, przy świecach. O 19:30 tego dnia koncert z muzyką Coldplay i Imagine Dragons.",
+      "source": {
+        "name": "Karta Piotrkowianina – kalendarz imprez",
+        "url": "https://karta.piotrkow.pl/kalendarz-imprez/1545-muzyka-filmowa-hans-zimmer-i-inni"
+      },
+      "city": "piotrkow",
+      "place": "Miejski Ośrodek Kultury",
+      "address": "al. 3 Maja 12, Piotrków Tryb.",
+      "organizer": "MOK Piotrków Tryb."
+    },
+    {
+      "id": "mdk-2027-01-16-gala-noworoczna",
+      "city": "radomsko",
+      "title": "Gala Noworoczna",
+      "date": "2027-01-16",
+      "time": "17:00",
+      "category": "koncert",
+      "place": "Miejski Dom Kultury",
+      "address": "ul. Brzeźnicka 5, Radomsko",
+      "organizer": "MDK Radomsko",
+      "price": null,
+      "description": "Noworoczna gala w MDK. Bilety – na stronie MDK.",
+      "source": {
+        "name": "MDK Radomsko",
+        "url": "https://mdkradomsko.pl/skr%C3%B3t-wydarzenia/16-01-27-r-gala-noworoczna/"
+      }
+    },
+    {
+      "id": "cz-2027-01-16-tango",
+      "city": "czestochowa",
+      "title": "„Tango”",
+      "date": "2027-01-16",
+      "time": "19:00",
+      "category": "teatr",
+      "place": "Teatr im. A. Mickiewicza – Scena Duża",
+      "address": "ul. Kilińskiego 15, Częstochowa",
+      "organizer": "Teatr im. A. Mickiewicza",
+      "price": "60–70 zł",
+      "description": "Także 17.01 o 19:00.",
+      "source": {
+        "name": "Teatr im. A. Mickiewicza w Częstochowie",
+        "url": "https://www.teatr-mickiewicza.pl/repertuar?data=2027-01"
+      }
+    },
+    {
+      "id": "cz-2027-01-16-plusliga-suwalki",
+      "city": "czestochowa",
+      "title": "PlusLiga: Norwid Częstochowa – Ślepsk Malow Suwałki",
+      "date": "2027-01-16",
+      "time": null,
+      "category": "sport",
+      "place": "DMD Arena (Hala Sportowa Częstochowa)",
+      "address": "ul. Żużlowa 4, Częstochowa",
+      "organizer": "DMD Arena",
+      "price": null,
+      "description": "Mecz siatkówki PlusLigi. Godzina – wkrótce.",
+      "source": {
+        "name": "DMD Arena Częstochowa",
+        "url": "https://hala-czestochowa.pl/wydarzenie/plusliga-7/"
+      }
+    },
+    {
+      "id": "pt-2027-01-17-golo",
+      "city": "piotrkow",
+      "title": "Spektakl „Goło i wesoło”",
+      "date": "2027-01-17",
+      "time": "15:00",
+      "category": "teatr",
+      "place": "Miejski Ośrodek Kultury",
+      "address": "al. 3 Maja 12, Piotrków Tryb.",
+      "organizer": "MOK Piotrków Tryb.",
+      "price": "od 105,14 zł",
+      "description": "Dwa przedstawienia: o 15:00 i o 18:15.",
+      "source": {
+        "name": "Piotrków Trybunalski – kalendarz imprez",
+        "url": "https://karta.piotrkow.pl/kalendarz-imprez/1513-spektakl-pt-golo-i-wesolo"
+      }
+    },
+    {
+      "id": "cz-2027-01-17-pulapka",
+      "city": "czestochowa",
+      "title": "„Pułapka” – spektakl",
+      "date": "2027-01-17",
+      "time": "16:00",
+      "category": "teatr",
+      "place": "Filharmonia Częstochowska – sala koncertowa",
+      "address": "ul. Wilsona 16, Częstochowa",
+      "organizer": "Agencja Certus",
+      "price": null,
+      "description": "Dwa przedstawienia: o 16:00 i o 19:00.",
+      "source": {
+        "name": "Filharmonia Częstochowska",
+        "url": "https://www.filharmonia.com.pl/repertuar/2848-Pulapka"
+      }
+    },
+    {
+      "id": "cz-2027-01-18-meskie-brzmienia",
+      "city": "czestochowa",
+      "title": "„Męskie brzmienia” – koncert",
+      "date": "2027-01-18",
+      "time": "17:00",
+      "category": "koncert",
+      "place": "Filharmonia Częstochowska – sala koncertowa",
+      "address": "ul. Wilsona 16, Częstochowa",
+      "organizer": "Agencja Music Everywhere",
+      "price": null,
+      "description": "Dwa koncerty: o 17:00 i o 20:00.",
+      "source": {
+        "name": "Filharmonia Częstochowska",
+        "url": "https://www.filharmonia.com.pl/repertuar/2846-Meskie-brzmienia"
+      }
+    },
+    {
+      "id": "cz-2027-01-20-impro",
+      "city": "czestochowa",
+      "title": "Wieczór Komedii Improwizowanej – Impro TAdaM!",
+      "date": "2027-01-20",
+      "time": "19:00",
+      "category": "teatr",
+      "place": "Teatr im. A. Mickiewicza – Scena Kameralna",
+      "address": "ul. Kilińskiego 15, Częstochowa",
+      "organizer": "Teatr im. A. Mickiewicza",
+      "price": "40 zł",
+      "description": "Komedia improwizowana.",
+      "source": {
+        "name": "Teatr im. A. Mickiewicza w Częstochowie",
+        "url": "https://www.teatr-mickiewicza.pl/repertuar?data=2027-01"
+      }
+    },
+    {
+      "id": "cz-2027-01-22-karnawalowy",
+      "city": "czestochowa",
+      "title": "Koncert karnawałowy",
+      "date": "2027-01-22",
+      "time": "19:00",
+      "category": "koncert",
+      "place": "Filharmonia Częstochowska – sala koncertowa",
+      "address": "ul. Wilsona 16, Częstochowa",
+      "organizer": "Filharmonia Częstochowska",
+      "price": null,
+      "description": "Karnawałowy koncert Filharmonii.",
+      "source": {
+        "name": "Filharmonia Częstochowska",
+        "url": "https://www.filharmonia.com.pl/repertuar/2877-Koncert-karnawalowy"
+      }
+    },
+    {
+      "id": "cz-2027-01-23-terapia",
+      "city": "czestochowa",
+      "title": "„Terapia dla par” – spektakl",
+      "date": "2027-01-23",
+      "time": "15:00",
+      "category": "teatr",
+      "place": "Filharmonia Częstochowska – sala koncertowa",
+      "address": "ul. Wilsona 16, Częstochowa",
+      "organizer": "Agencja Adria Art",
+      "price": null,
+      "description": "Dwa przedstawienia: o 15:00 i o 18:00.",
+      "source": {
+        "name": "Filharmonia Częstochowska",
+        "url": "https://www.filharmonia.com.pl/repertuar/2882-Terapia-dla-par"
+      }
+    },
+    {
+      "id": "cz-2027-01-23-seks-dla-opornych",
+      "city": "czestochowa",
+      "title": "„Seks dla opornych”",
+      "date": "2027-01-23",
+      "time": "16:00",
+      "category": "teatr",
+      "place": "Teatr im. A. Mickiewicza – Scena Kameralna",
+      "address": "ul. Kilińskiego 15, Częstochowa",
+      "organizer": "Teatr im. A. Mickiewicza",
+      "price": "65–70 zł",
+      "description": "Od 16 lat. Także 24.01 o 16:00.",
+      "source": {
+        "name": "Teatr im. A. Mickiewicza w Częstochowie",
+        "url": "https://www.teatr-mickiewicza.pl/repertuar?data=2027-01"
+      }
+    },
+    {
+      "id": "mdk-2027-01-23-to-tylko-sex",
+      "city": "radomsko",
+      "title": "Spektakl „To tylko sex”",
+      "date": "2027-01-23",
+      "time": "18:00",
+      "category": "teatr",
+      "place": "Miejski Dom Kultury",
+      "address": "ul. Brzeźnicka 5, Radomsko",
+      "organizer": "MDK Radomsko",
+      "price": null,
+      "description": "Komedia w MDK. Bilety – na stronie MDK.",
+      "source": {
+        "name": "MDK Radomsko",
+        "url": "https://mdkradomsko.pl/skr%C3%B3t-wydarzenia/23-01-2027-to-tylko-sex/"
+      }
+    },
+    {
+      "id": "cz-2027-01-23-polowanie",
+      "city": "czestochowa",
+      "title": "„Polowanie”",
+      "date": "2027-01-23",
+      "time": "19:00",
+      "category": "teatr",
+      "place": "Teatr im. A. Mickiewicza – Scena Duża",
+      "address": "ul. Kilińskiego 15, Częstochowa",
+      "organizer": "Teatr im. A. Mickiewicza",
+      "price": "45–60 zł",
+      "description": "Od 16 lat. Jubileusz 30-lecia pracy artystycznej Agnieszki Łopackiej. Także 24.01 o 19:00.",
+      "source": {
+        "name": "Teatr im. A. Mickiewicza w Częstochowie",
+        "url": "https://www.teatr-mickiewicza.pl/repertuar?data=2027-01"
+      }
+    },
+    {
+      "id": "pt-2027-01-25-serca",
+      "city": "piotrkow",
+      "title": "Spektakl „Serca na odwyku”",
+      "date": "2027-01-25",
+      "time": "16:30",
+      "category": "teatr",
+      "place": "Miejski Ośrodek Kultury",
+      "address": "al. 3 Maja 12, Piotrków Tryb.",
+      "organizer": "MOK Piotrków Tryb.",
+      "price": "od 84,96 zł",
+      "description": "Dwa przedstawienia: o 16:30 i o 19:30.",
+      "source": {
+        "name": "Piotrków Trybunalski – kalendarz imprez",
+        "url": "https://karta.piotrkow.pl/kalendarz-imprez/1521-spektakl-pt-serca-na-odwyku"
+      }
+    },
+    {
+      "id": "pt-2027-01-27-latala",
+      "city": "piotrkow",
+      "title": "Stand-up: Piotr Latała",
+      "date": "2027-01-27",
+      "time": "20:00",
+      "category": "teatr",
+      "place": "Miejski Ośrodek Kultury",
+      "address": "al. 3 Maja 12, Piotrków Tryb.",
+      "organizer": "MOK Piotrków Tryb.",
+      "price": "od 99 zł",
+      "description": "Wieczór stand-upu.",
+      "source": {
+        "name": "Piotrków Trybunalski – kalendarz imprez",
+        "url": "https://karta.piotrkow.pl/kalendarz-imprez/1515-stand-up-piotr-latala"
+      }
+    },
+    {
+      "id": "pt-2027-01-28-british",
+      "city": "piotrkow",
+      "title": "Koncert „British Wave”",
+      "date": "2027-01-28",
+      "time": "18:30",
+      "category": "koncert",
+      "place": "Miejski Ośrodek Kultury",
+      "address": "al. 3 Maja 12, Piotrków Tryb.",
+      "organizer": "MOK Piotrków Tryb.",
+      "price": "od 75 zł",
+      "description": "Koncert brytyjskich przebojów.",
+      "source": {
+        "name": "Piotrków Trybunalski – kalendarz imprez",
+        "url": "https://karta.piotrkow.pl/kalendarz-imprez/1529-koncert-british-wave"
+      }
+    },
+    {
+      "id": "pt-2027-01-28-jak-z-bajki",
+      "city": "piotrkow",
+      "title": "Koncert „Jak z bajki”",
+      "date": "2027-01-28",
+      "time": "20:30",
+      "category": "koncert",
+      "place": "Miejski Ośrodek Kultury",
+      "address": "al. 3 Maja 12, Piotrków Tryb.",
+      "organizer": "MOK Piotrków Tryb.",
+      "price": "od 75 zł",
+      "description": "Koncert piosenek z bajek i filmów.",
+      "source": {
+        "name": "Piotrków Trybunalski – kalendarz imprez",
+        "url": "https://karta.piotrkow.pl/kalendarz-imprez/1530-koncert-jak-z-bajki"
+      }
+    },
+    {
+      "id": "cz-2027-01-29-ira",
+      "city": "czestochowa",
+      "title": "IRA – romantycznie",
+      "date": "2027-01-29",
+      "time": "19:00",
+      "category": "koncert",
+      "place": "Filharmonia Częstochowska – sala koncertowa",
+      "address": "ul. Wilsona 16, Częstochowa",
+      "organizer": "Just 4 Music",
+      "price": null,
+      "description": "Koncert zespołu IRA w romantycznej odsłonie.",
+      "source": {
+        "name": "Filharmonia Częstochowska",
+        "url": "https://www.filharmonia.com.pl/repertuar/2868-IRA-romatycznie"
+      }
+    },
+    {
+      "id": "cz-2027-01-29-przecieto",
+      "city": "czestochowa",
+      "title": "„Jeśli przecięto cię na pół”",
+      "date": "2027-01-29",
+      "time": "19:00",
+      "category": "teatr",
+      "place": "Teatr im. A. Mickiewicza – Scena Kameralna",
+      "address": "ul. Kilińskiego 15, Częstochowa",
+      "organizer": "Teatr im. A. Mickiewicza",
+      "price": "45–50 zł",
+      "description": "Także 30.01 o 19:00.",
+      "source": {
+        "name": "Teatr im. A. Mickiewicza w Częstochowie",
+        "url": "https://www.teatr-mickiewicza.pl/repertuar?data=2027-01"
+      }
+    },
+    {
+      "id": "cz-2027-01-30-andrus",
+      "city": "czestochowa",
+      "title": "Artur Andrus – recital kabaretowy",
+      "date": "2027-01-30",
+      "time": "18:00",
+      "category": "teatr",
+      "place": "Filharmonia Częstochowska – sala koncertowa",
+      "address": "ul. Wilsona 16, Częstochowa",
+      "organizer": "Just for Music BIS",
+      "price": null,
+      "description": "Piosenki i humor Artura Andrusa.",
+      "source": {
+        "name": "Filharmonia Częstochowska",
+        "url": "https://www.filharmonia.com.pl/repertuar/2858-Artur-Andrus-Recital-kabaretowy"
+      }
+    },
+    {
+      "id": "mdk-2027-01-30-koncert-wiedenski",
+      "title": "Koncert Wiedeński z gwiazdami",
+      "date": "2027-01-30",
+      "time": "19:00",
+      "category": "koncert",
+      "place": "Miejski Dom Kultury",
+      "address": "ul. Brzeźnicka 5, Radomsko",
+      "organizer": "MDK Radomsko",
+      "price": null,
+      "description": "Noworoczny koncert w MDK z melodiami operetkowymi i przebojami. Bilety – na stronie MDK.",
+      "source": {
+        "name": "MDK Radomsko",
+        "url": "https://mdkradomsko.pl/skr%C3%B3t-wydarzenia/30-01-2027r-koncert-wiedenski-z-gwiazdami/"
+      },
+      "city": "radomsko"
+    },
+    {
+      "id": "cz-2027-01-31-golab-ferie",
+      "city": "czestochowa",
+      "title": "„Tajemnica szóstego gołębia” – zakończenie ferii",
+      "date": "2027-01-31",
+      "time": "16:00",
+      "category": "dzieci",
+      "place": "Teatr im. A. Mickiewicza – Scena Duża",
+      "address": "ul. Kilińskiego 15, Częstochowa",
+      "organizer": "Teatr im. A. Mickiewicza",
+      "price": "50 zł",
+      "description": "Spektakl rodzinny na koniec ferii.",
+      "source": {
+        "name": "Teatr im. A. Mickiewicza w Częstochowie",
+        "url": "https://www.teatr-mickiewicza.pl/repertuar?data=2027-01"
+      }
+    },
+    {
+      "id": "cz-2027-01-31-paganini",
+      "city": "czestochowa",
+      "title": "Słowiński – „Legenda Paganiniego”",
+      "date": "2027-01-31",
+      "time": "18:00",
+      "category": "koncert",
+      "place": "Filharmonia Częstochowska – sala koncertowa",
+      "address": "ul. Wilsona 16, Częstochowa",
+      "organizer": "Infraart & Goodplays",
+      "price": null,
+      "description": "Koncert skrzypcowy z muzyką Paganiniego.",
+      "source": {
+        "name": "Filharmonia Częstochowska",
+        "url": "https://www.filharmonia.com.pl/repertuar/2851-Slowinski-Legenda-Paganiniego"
+      }
+    },
+    {
+      "id": "cz-2027-02-05-ballady-swiece",
+      "title": "Ballady rockowe przy świecach",
+      "date": "2027-02-05",
+      "time": "19:30",
+      "category": "koncert",
+      "price": null,
+      "description": "Rockowe ballady w kameralnej oprawie świec.",
+      "source": {
+        "name": "Filharmonia Częstochowska",
+        "url": "https://www.filharmonia.com.pl/repertuar/2880-Ballady-Rockowe-przy-swiecach-"
+      },
+      "city": "czestochowa",
+      "place": "Filharmonia Częstochowska – sala koncertowa",
+      "address": "ul. Wilsona 16, Częstochowa",
+      "organizer": "Filharmonia Częstochowska"
+    },
+    {
+      "id": "cz-2027-02-06-tenorzy-swiece",
+      "title": "Tenorzy przy świecach",
+      "date": "2027-02-06",
+      "time": "18:00",
+      "category": "koncert",
+      "price": null,
+      "description": "Arie i przeboje w wykonaniu tenorów, przy świecach.",
+      "source": {
+        "name": "Filharmonia Częstochowska",
+        "url": "https://www.filharmonia.com.pl/repertuar/2886-Tenorzy-przy-swiecach"
+      },
+      "city": "czestochowa",
+      "place": "Filharmonia Częstochowska – sala koncertowa",
+      "address": "ul. Wilsona 16, Częstochowa",
+      "organizer": "Filharmonia Częstochowska"
+    },
+    {
+      "id": "cz-2027-02-08-plusliga-katowice",
+      "city": "czestochowa",
+      "title": "PlusLiga: Norwid Częstochowa – GKS Katowice",
+      "date": "2027-02-08",
+      "time": null,
+      "category": "sport",
+      "place": "DMD Arena (Hala Sportowa Częstochowa)",
+      "address": "ul. Żużlowa 4, Częstochowa",
+      "organizer": "DMD Arena",
+      "price": null,
+      "description": "Mecz siatkówki PlusLigi. Godzina – wkrótce.",
+      "source": {
+        "name": "DMD Arena Częstochowa",
+        "url": "https://hala-czestochowa.pl/wydarzenie/plusliga-11/"
+      }
+    },
+    {
+      "id": "cz-2027-02-08-filharmonia-dzieciom",
+      "city": "czestochowa",
+      "title": "Filharmonia Dzieciom",
+      "date": "2027-02-08",
+      "endDate": "2027-02-12",
+      "time": null,
+      "category": "dzieci",
+      "place": "Filharmonia Częstochowska – sala kameralna",
+      "address": "ul. Wilsona 16, Częstochowa",
+      "organizer": "Filharmonia Częstochowska",
+      "price": null,
+      "description": "Audycje umuzykalniające dla dzieci, 8–12 lutego (seanse 8:30–11:30).",
+      "source": {
+        "name": "Filharmonia Częstochowska",
+        "url": "https://www.filharmonia.com.pl/repertuar/2823-Filharmonia-Dzieciom-8-12-lutego"
+      }
+    },
+    {
+      "id": "mdk-2027-02-09-jezioro-labedzie",
+      "title": "„Jezioro Łabędzie” – balet",
+      "date": "2027-02-09",
+      "time": "19:00",
+      "category": "teatr",
+      "price": null,
+      "description": "Klasyczny balet Czajkowskiego w wykonaniu Królewskiego Baletu Klasycznego.",
+      "source": {
+        "name": "MDK Radomsko",
+        "url": "https://mdkradomsko.pl/skr%C3%B3t-wydarzenia/09-02-2027r-balet-jezioro-labedzie/"
+      },
+      "city": "radomsko",
+      "place": "Miejski Dom Kultury",
+      "address": "ul. Brzeźnicka 5, Radomsko",
+      "organizer": "MDK Radomsko"
+    },
+    {
+      "id": "cz-2027-02-12-wloskie-przeboje",
+      "title": "„Największe włoskie przeboje” – koncert walentynkowy",
+      "date": "2027-02-12",
+      "time": "19:00",
+      "category": "koncert",
+      "price": null,
+      "description": "Walentynkowy wieczór z włoskimi przebojami.",
+      "source": {
+        "name": "Filharmonia Częstochowska",
+        "url": "https://www.filharmonia.com.pl/repertuar/2876-Najwieksze-wloskie-przeboje"
+      },
+      "city": "czestochowa",
+      "place": "Filharmonia Częstochowska – sala koncertowa",
+      "address": "ul. Wilsona 16, Częstochowa",
+      "organizer": "Filharmonia Częstochowska"
+    },
+    {
+      "id": "mdk-2027-02-12-budka-suflera",
+      "title": "Budka Suflera – koncert",
+      "date": "2027-02-12",
+      "time": null,
+      "category": "koncert",
+      "price": null,
+      "description": "Największe przeboje legendy polskiego rocka na scenie MDK.",
+      "source": {
+        "name": "MDK Radomsko",
+        "url": "https://mdkradomsko.pl/skr%C3%B3t-wydarzenia/12-02-2027-r-budka-suflera/"
+      },
+      "city": "radomsko",
+      "place": "Miejski Dom Kultury",
+      "address": "ul. Brzeźnicka 5, Radomsko",
+      "organizer": "MDK Radomsko"
+    },
+    {
+      "id": "mdk-2027-02-13-prezent-urodzinowy",
+      "title": "„Prezent urodzinowy” – spektakl",
+      "date": "2027-02-13",
+      "time": "16:00",
+      "category": "teatr",
+      "price": null,
+      "description": "Komedia Robina Hawdona w wykonaniu teatru objazdowego.",
+      "source": {
+        "name": "MDK Radomsko",
+        "url": "https://mdkradomsko.pl/skr%C3%B3t-wydarzenia/13-02-2027-r-prezent-urodzinowy-spektakl/"
+      },
+      "city": "radomsko",
+      "place": "Miejski Dom Kultury",
+      "address": "ul. Brzeźnicka 5, Radomsko",
+      "organizer": "MDK Radomsko"
+    },
+    {
+      "id": "cz-2027-02-13-kwiatkowski",
+      "title": "Igor Kwiatkowski – „Introwertyk”",
+      "date": "2027-02-13",
+      "time": "18:00",
+      "category": "teatr",
+      "price": null,
+      "description": "Program kabaretowy Igora Kwiatkowskiego.",
+      "source": {
+        "name": "Filharmonia Częstochowska",
+        "url": "https://www.filharmonia.com.pl/repertuar/2887-Igor-Kwiatkowski-Introwertyk"
+      },
+      "city": "czestochowa",
+      "place": "Filharmonia Częstochowska – sala koncertowa",
+      "address": "ul. Wilsona 16, Częstochowa",
+      "organizer": "Filharmonia Częstochowska"
+    },
+    {
+      "id": "pt-2027-02-21-diva",
+      "title": "„Diva” – Showteatr Kamila Maćkowiaka",
+      "date": "2027-02-21",
+      "time": "18:00",
+      "category": "teatr",
+      "price": "89–109 zł",
+      "description": "Monodram z piosenkami o odwadze bycia sobą.",
+      "source": {
+        "name": "Karta Piotrkowianina – kalendarz imprez",
+        "url": "https://karta.piotrkow.pl/kalendarz-imprez/1373-spektakl-diva-showteatr-kamila-mackowiaka"
+      },
+      "city": "piotrkow",
+      "place": "Miejski Ośrodek Kultury",
+      "address": "al. 3 Maja 12, Piotrków Tryb.",
+      "organizer": "MOK Piotrków Tryb."
+    },
+    {
+      "id": "cz-2027-02-22-plusliga-trefl",
+      "city": "czestochowa",
+      "title": "PlusLiga: Norwid Częstochowa – Trefl Gdańsk",
+      "date": "2027-02-22",
+      "time": null,
+      "category": "sport",
+      "place": "DMD Arena (Hala Sportowa Częstochowa)",
+      "address": "ul. Żużlowa 4, Częstochowa",
+      "organizer": "DMD Arena",
+      "price": null,
+      "description": "Mecz siatkówki PlusLigi. Godzina – wkrótce.",
+      "source": {
+        "name": "DMD Arena Częstochowa",
+        "url": "https://hala-czestochowa.pl/wydarzenie/steam-hemarpol-politechnika-czestochowa-energa-trefl-gdansk/"
+      }
+    },
+    {
+      "id": "cz-2027-02-24-plusliga-chelm",
+      "city": "czestochowa",
+      "title": "PlusLiga: Norwid Częstochowa – ChKS Chełm",
+      "date": "2027-02-24",
+      "time": null,
+      "category": "sport",
+      "place": "DMD Arena (Hala Sportowa Częstochowa)",
+      "address": "ul. Żużlowa 4, Częstochowa",
+      "organizer": "DMD Arena",
+      "price": null,
+      "description": "Mecz siatkówki PlusLigi. Godzina – wkrótce.",
+      "source": {
+        "name": "DMD Arena Częstochowa",
+        "url": "https://hala-czestochowa.pl/wydarzenie/plusliga-10/"
+      }
+    },
+    {
+      "id": "cz-2027-02-26-thomas-anders",
+      "city": "czestochowa",
+      "title": "Thomas Anders from Modern Talking & Band – 40-lecie Modern Talking",
+      "date": "2027-02-26",
+      "time": "19:00",
+      "category": "koncert",
+      "place": "DMD Arena (Hala Sportowa Częstochowa)",
+      "address": "ul. Żużlowa 4, Częstochowa",
+      "organizer": "DMD Arena",
+      "price": null,
+      "description": "Jubileuszowy koncert przebojów Modern Talking.",
+      "source": {
+        "name": "DMD Arena Częstochowa",
+        "url": "https://hala-czestochowa.pl/wydarzenie/thomas-anders-from-modern-talking-band-40-lecie-grupy-modern-talking/"
+      }
+    },
+    {
+      "id": "cz-2027-02-27-myslovitz",
+      "title": "Myslovitz – „my35ovitz”",
+      "date": "2027-02-27",
+      "time": "19:00",
+      "category": "koncert",
+      "price": null,
+      "description": "Jubileuszowy koncert na 35-lecie zespołu.",
+      "source": {
+        "name": "Filharmonia Częstochowska",
+        "url": "https://www.filharmonia.com.pl/repertuar/2885-Myslovitz-my35ovitz-"
+      },
+      "city": "czestochowa",
+      "place": "Filharmonia Częstochowska – sala koncertowa",
+      "address": "ul. Wilsona 16, Częstochowa",
+      "organizer": "Filharmonia Częstochowska"
+    }
+  ]
+}

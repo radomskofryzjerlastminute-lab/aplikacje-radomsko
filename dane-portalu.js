@@ -1,0 +1,209 @@
+/* ================================================================
+   DANE PORTALU „Radomsko w telefonie”
+   Ten plik możesz zmieniać sam, bez znajomości programowania.
+   Zasady:
+   - każdy wpis to blok { ... } – kopiujesz cały blok i zmieniasz teksty;
+   - między blokami MUSI być przecinek;
+   - teksty zawsze w cudzysłowie "..."; nie używaj cudzysłowu w środku tekstu
+     (zamiast tego pisz „polskie cudzysłowy”);
+   - pliki (zdjęcia, filmy) wgrywasz do tego samego folderu, bez podfolderów,
+     a tutaj wpisujesz tylko nazwę pliku, np. "nowy-film.mp4".
+     Możesz też wpisać pełny adres, np. "https://radomskolastminute.pl/film-fryzjer.mp4".
+   - po każdej zmianie podbij numer CACHE w pliku sw.js.
+   ================================================================ */
+
+window.PORTAL = {
+
+  /* ---------- Ustawienia ogólne ---------- */
+  adres: "https://aplikacje.radomskolastminute.pl/",
+  kawaUrl: "https://buycoffee.to/radomskolastminute",
+  kawaQr: "kawa-qr.png",
+  kontakt: "kontakt@radomskolastminute.pl",
+
+  /* Skąd portal pobiera świeże dane do sekcji „Dziś w Radomsku”.
+     Gdy adres nie odpowie, portal użyje kopii zapasowej z tego folderu. */
+  zrodla: {
+    smieci: "https://smieci.radomskolastminute.pl/dane.json",
+    smieciZapas: "zapas-dane.json",
+    wydarzenia: "https://wydarzenia.radomskolastminute.pl/events.json",
+    wydarzeniaZapas: "zapas-events.json",
+    supabaseUrl: "https://mqocnmjzvysidskgoxrn.supabase.co",
+    supabaseKey: "sb_publishable_evKfPLuliY64gf7bnxFNXw_PtV1FUQr"
+  },
+
+  /* ---------- APLIKACJE ----------
+     Nowa aplikacja = skopiuj jeden blok i zmień pola.
+     status: "dziala" albo "wkrotce" (karta „Wkrótce”, bez przycisku Otwórz).
+     kolor: kolor karty, kolor2: drugi kolor gradientu.
+     ekrany: zdjęcia/zrzuty pokazywane w pasku pod opisem (od 0 do kilku). */
+  aplikacje: [
+    {
+      id: "lastminute",
+      nazwa: "Last Minute Radomsko",
+      haslo: "Wolne terminy: fryzjer, kosmetyczka, masaż, stomatolog",
+      opis: "Salony i gabinety wpisują wolne okienka, a Ty widzisz je od razu na telefonie. Zadzwoń, napisz SMS albo poproś o termin w aplikacji. Płacisz na miejscu.",
+      adres: "https://radomskolastminute.pl/",
+      ikona: "ikona-lm.png",
+      kolor: "#4c1d95", kolor2: "#7c3aed",
+      status: "dziala",
+      cechy: ["Terminy na 14 dni", "Zadzwoń lub SMS jednym dotknięciem", "Powiadomienia o nowych terminach", "Przypomnienie przed wizytą", "Kod QR salonu", "Bez prowizji"],
+      ekrany: ["lm-og-last-minute.jpg", "salony-ekran.jpg", "lm-film-fryzjer.jpg", "lm-film-uroda.jpg"],
+      linki: [
+        { t: "✂️ Fryzjer i barber", u: "https://radomskolastminute.pl/fryzjer-radomsko/" },
+        { t: "💅 Kosmetyczka", u: "https://radomskolastminute.pl/kosmetyczka-radomsko/" },
+        { t: "💆 Masaż i stomatolog", u: "https://radomskolastminute.pl/gabinety-radomsko/" }
+      ]
+    },
+    {
+      id: "smieci",
+      nazwa: "Kiedy wywóz?",
+      haslo: "Harmonogram wywozu śmieci – Radomsko i okoliczne gminy",
+      opis: "Wpisz ulicę albo wieś i zobacz najbliższe wywozy: zmieszane, segregowane, bio, popiół i gabaryty. Przypomnienie w kalendarzu telefonu dzień wcześniej.",
+      adres: "https://smieci.radomskolastminute.pl/",
+      ikona: "ikona-smieci.png",
+      kolor: "#14532d", kolor2: "#166534",
+      status: "dziala",
+      cechy: ["Radomsko i 15 gmin", "Terminy dla Twojej ulicy", "Przypomnienie w kalendarzu", "Stawki opłat", "Bez logowania"],
+      ekrany: ["smieci-og.jpg", "smieci-post.jpg"],
+      linki: []
+    },
+    {
+      id: "wydarzenia",
+      nazwa: "Wydarzenia",
+      haslo: "Co się dzieje w Radomsku i okolicy – dziś, jutro, w weekend",
+      opis: "Koncerty, teatr, wystawy, kino, sport i wydarzenia dla dzieci w Radomsku, Bełchatowie, Piotrkowie i Częstochowie. Tylko z oficjalnych stron. Przypomnienie w telefonie.",
+      adres: "https://wydarzenia.radomskolastminute.pl/",
+      ikona: "ikona-wydarzenia.png",
+      kolor: "#7c3aed", kolor2: "#db2777",
+      status: "dziala",
+      cechy: ["Dziś / Jutro / Weekend", "4 miasta", "Zapisz i przypomnij", "Plan na weekend do wysłania", "Dodaj wydarzenie"],
+      ekrany: ["wyd-post.jpg", "wyd-status.jpg"],
+      linki: []
+    },
+    {
+      id: "talerzyk",
+      nazwa: "Talerzyk",
+      haslo: "Licznik kalorii ze zdjęcia posiłku",
+      opis: "Zrób zdjęcie talerza, a Talerzyk policzy kalorie, białko, węglowodany i tłuszcz. Albo wybierz produkty jak w kasie samoobsługowej. Woda, kroki, waga, witaminy.",
+      adres: "https://talerzyk.radomskolastminute.pl/",
+      ikona: "ikona-talerzyk.png",
+      kolor: "#1f5c43", kolor2: "#2F7D5B",
+      status: "dziala",
+      cechy: ["Kalorie ze zdjęcia lub głosu", "Ponad 200 polskich produktów", "Woda, kroki, waga", "Witaminy i kolorowy talerz", "Bez konta, dane w telefonie"],
+      ekrany: ["tal-ekran-posilki.webp", "tal-ekran-bilans.webp", "tal-ekran-plyny.webp", "tal-ekran-witaminy.webp", "tal-ekran-kolory.webp"],
+      linki: []
+    }
+    /* PRZYKŁAD nowej aplikacji. Żeby go włączyć, usuń linię z ukośnikiem
+       i gwiazdką nad przykładem oraz linię z gwiazdką i ukośnikiem pod nim.
+    ,{
+      id: "nowa",
+      nazwa: "Nazwa aplikacji",
+      haslo: "Jedno zdanie, co robi",
+      opis: "Dwa zdania opisu.",
+      adres: "https://nowa.radomskolastminute.pl/",
+      ikona: "ikona-nowa.png",
+      kolor: "#0e7490", kolor2: "#0891b2",
+      status: "wkrotce",
+      cechy: ["Cecha 1", "Cecha 2"],
+      ekrany: [],
+      linki: []
+    }
+    */
+  ],
+
+  /* ---------- DLA SALONÓW (podstrony salonów i gabinetów) ---------- */
+  salony: {
+    zaloz: "https://radomskolastminute.pl/#add",
+    film: "salony-film.mp4", filmOkladka: "salony-film.jpg",
+    podstrony: [
+      { t: "Dla wszystkich salonów", o: "Fryzjerzy, kosmetyczki, paznokcie, brwi i rzęsy, masaż, gabinety.", u: "https://radomskolastminute.pl/dla-salonow/", foto: "lm-og-salony.jpg" },
+      { t: "Fryzjer i barber", o: "Odwołana wizyta? Zapełnij fotel w 30 sekund.", u: "https://radomskolastminute.pl/fryzjer-radomsko/", foto: "lm-og-fryzjer.jpg" },
+      { t: "Kosmetyczka", o: "Paznokcie, brwi, rzęsy i kosmetyka: wolne terminy last minute.", u: "https://radomskolastminute.pl/kosmetyczka-radomsko/", foto: "lm-og-kosmetyczka.jpg" },
+      { t: "Masaż i stomatolog", o: "Wolne terminy w gabinetach Radomska i okolic.", u: "https://radomskolastminute.pl/gabinety-radomsko/", foto: "lm-og-gabinety.jpg" }
+    ],
+    zalety: [
+      ["⚡", "30 sekund na termin", "Usługa z ceną albo same wolne godziny, prosto z telefonu."],
+      ["💸", "0 zł prowizji", "Bez abonamentu, bez umów, bez reklam."],
+      ["🔔", "Powiadomienia dla klientów", "Klienci, którzy obserwują salon lub branżę, dostają powiadomienie."],
+      ["📱", "Własny link i kod QR", "Etykieta do druku: klient skanuje i widzi tylko Twój salon."],
+      ["💬", "Rezerwacje i czat", "Bez wymiany numerów, odpowiedzi także głosem."],
+      ["📊", "Statystyki", "Ile osób oglądało terminy i kliknęło „Zadzwoń”."]
+    ],
+    ekrany: ["salony-ekran-dodaj.jpg", "salony-ekran-lista.jpg", "salony-ekran-czat.jpg", "salony-ekran-etykieta.jpg", "salony-ekran-statystyki.jpg"]
+  },
+
+  /* ---------- GALERIA: filmy i grafiki ----------
+     typ: "film" albo "grafika".
+     app: lastminute / smieci / wydarzenia / talerzyk / salony (do filtra).
+     okladka: zdjęcie pokazywane przed odtworzeniem filmu.
+     pion: true dla filmów i grafik pionowych (np. na status / rolkę).
+     Nowy film: wgraj plik i dopisz blok NA POCZĄTKU listy – będzie pierwszy. */
+  galeria: [
+    { typ: "film", app: "talerzyk", t: "Talerzyk – jak to działa", plik: "https://talerzyk.radomskolastminute.pl/film.mp4", okladka: "tal-okladka.jpg", pion: true },
+    { typ: "film", app: "salony", t: "Dla salonów – film 25 s", plik: "salony-film.mp4", okladka: "salony-film.jpg", pion: true },
+    { typ: "film", app: "salony", t: "Wolny termin w salonie", plik: "salony-film-salon.mp4", okladka: "salony-film-salon.jpg", pion: true },
+    { typ: "film", app: "salony", t: "Barber", plik: "salony-film-barber.mp4", okladka: "salony-film-barber.jpg" },
+    { typ: "film", app: "salony", t: "Termin z telefonu", plik: "salony-film-telefon.mp4", okladka: "salony-film-telefon.jpg", pion: true },
+    { typ: "film", app: "lastminute", t: "Last Minute – nagłówek", plik: "lm-film-naglowek.mp4", okladka: "lm-film-naglowek.jpg" },
+    { typ: "film", app: "lastminute", t: "Fryzjer", plik: "lm-film-fryzjer.mp4", okladka: "lm-film-fryzjer.jpg" },
+    { typ: "film", app: "lastminute", t: "Uroda", plik: "lm-film-uroda.mp4", okladka: "lm-film-uroda.jpg" },
+    { typ: "film", app: "lastminute", t: "Masaż", plik: "lm-film-masaz.mp4", okladka: "lm-film-masaz.jpg" },
+    { typ: "film", app: "lastminute", t: "Stomatolog", plik: "lm-film-stomatolog.mp4", okladka: "lm-film-stomatolog.jpg" },
+    { typ: "film", app: "lastminute", t: "Powitanie – fryzjer", plik: "lm-intro-fryzjer.mp4", okladka: "", pion: true },
+    { typ: "film", app: "lastminute", t: "Powitanie – uroda", plik: "lm-intro-uroda.mp4", okladka: "", pion: true },
+    { typ: "film", app: "lastminute", t: "Powitanie – masaż", plik: "lm-intro-masaz.mp4", okladka: "", pion: true },
+    { typ: "film", app: "lastminute", t: "Powitanie – stomatolog", plik: "lm-intro-stomatolog.mp4", okladka: "", pion: true },
+    { typ: "grafika", app: "wydarzenia", t: "Grafika na status WhatsApp", plik: "wyd-status.jpg", pion: true },
+    { typ: "grafika", app: "wydarzenia", t: "Post na Facebooka", plik: "wyd-post.jpg" },
+    { typ: "grafika", app: "smieci", t: "Post na Facebooka", plik: "smieci-post.jpg" },
+    { typ: "grafika", app: "smieci", t: "Podgląd linku", plik: "smieci-og.jpg" },
+    { typ: "grafika", app: "talerzyk", t: "Post na Facebooka", plik: "tal-post.jpg" },
+    { typ: "grafika", app: "talerzyk", t: "Podgląd linku", plik: "tal-og.jpg" },
+    { typ: "grafika", app: "lastminute", t: "Wolne terminy – uroda i zdrowie", plik: "lm-og-last-minute.jpg" },
+    { typ: "grafika", app: "salony", t: "Dla salonów i gabinetów", plik: "lm-og-salony.jpg" },
+    { typ: "grafika", app: "salony", t: "Kod QR na ladzie", plik: "salony-qr-lada.jpg", pion: true },
+    { typ: "grafika", app: "salony", t: "Klient w salonie", plik: "salony-klient.jpg" },
+    { typ: "grafika", app: "lastminute", t: "Brwi", plik: "lm-zabieg-brwi.jpg", pion: true },
+    { typ: "grafika", app: "lastminute", t: "Rzęsy", plik: "lm-zabieg-rzesy.jpg", pion: true },
+    { typ: "grafika", app: "lastminute", t: "Zabieg na twarz", plik: "lm-zabieg-twarz.jpg", pion: true },
+    { typ: "grafika", app: "lastminute", t: "Barber", plik: "lm-foto-barber.jpg" },
+    { typ: "grafika", app: "lastminute", t: "Masaż", plik: "lm-foto-masaz.jpg" },
+    { typ: "grafika", app: "lastminute", t: "Stomatolog", plik: "lm-foto-stomatolog.jpg" },
+    { typ: "grafika", app: "lastminute", t: "Uroda", plik: "lm-foto-uroda.jpg" },
+    { typ: "grafika", app: "lastminute", t: "Logo Fryzjer Last Minute", plik: "lm-logo-fryzjer.jpg" },
+    { typ: "grafika", app: "talerzyk", t: "Zdjęcie posiłku", plik: "tal-zdjecie.webp", pion: true },
+    { typ: "grafika", app: "talerzyk", t: "Lista jak w kasie", plik: "tal-lista.webp", pion: true },
+    { typ: "grafika", app: "talerzyk", t: "Woda i kroki", plik: "tal-woda.webp", pion: true },
+    { typ: "grafika", app: "talerzyk", t: "W restauracji", plik: "tal-restauracja.webp", pion: true },
+    { typ: "grafika", app: "talerzyk", t: "Ze znajomymi", plik: "tal-znajomi.webp", pion: true },
+    { typ: "grafika", app: "talerzyk", t: "Talerz", plik: "tal-talerz.webp" },
+    { typ: "grafika", app: "wszystkie", t: "Portal – podgląd linku", plik: "og-portal.jpg" }
+  ],
+
+  /* ---------- NOWOŚCI ----------
+     Najnowsze NA GÓRZE. data w formacie RRRR-MM-DD.
+     Osoba, która była już na stronie, zobaczy przy nowych wpisach znaczek „NOWE”. */
+  nowosci: [
+    { data: "2026-12-14", app: "wszystkie", t: "Wszystkie aplikacje w jednym miejscu", o: "Nowa strona: wywóz śmieci, wydarzenia, wolne terminy i porada Talerzyka na jednym ekranie." },
+    { data: "2026-12-14", app: "wydarzenia", t: "Wydarzenia na święta i Sylwestra", o: "Lista uzupełniona o koncerty świąteczne i zabawy sylwestrowe w regionie." },
+    { data: "2026-12-06", app: "smieci", t: "Stawki opłat za śmieci 2026", o: "W „Kiedy wywóz?” sprawdzisz aktualne stawki w swojej gminie." },
+    { data: "2026-12-01", app: "talerzyk", t: "Talerzyk 2.7", o: "Czytelniejsze okno posiłku i nowy film na stronie startowej." }
+  ],
+
+  /* ---------- PORADA DNIA (Talerzyk) ----------
+     Codziennie pokazuje się inna porada, po kolei. Dopisuj nowe na końcu listy. */
+  porady: [
+    "Szklanka wody przed posiłkiem pomaga zjeść spokojniej i mniej.",
+    "Połowa talerza warzyw to najprostszy sposób na lżejszy obiad.",
+    "Zimą pamiętaj o witaminie D – zapytaj lekarza lub farmaceutę o suplementację.",
+    "Ryba dwa razy w tygodniu to dobre źródło kwasów omega-3.",
+    "Kolorowy talerz = więcej witamin. Dziś dorzuć coś czerwonego lub pomarańczowego.",
+    "Spacer po obiedzie, nawet 10 minut, to dodatkowe kroki bez wysiłku.",
+    "Słodkie napoje to ukryte kalorie. Spróbuj wody z cytryną.",
+    "Kasza, brązowy ryż i pełnoziarniste pieczywo dają więcej błonnika.",
+    "Na święta: najpierw mała porcja wszystkiego, dokładka dopiero po chwili.",
+    "Białko w każdym posiłku pomaga dłużej czuć sytość.",
+    "Jedz powoli – uczucie sytości przychodzi po około 20 minutach.",
+    "Kiszona kapusta i ogórki to polska witamina C na zimę."
+  ]
+};

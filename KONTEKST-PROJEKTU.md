@@ -1,0 +1,28 @@
+# Radomsko w telefonie (portal) · kontekst projektu
+
+> **Dla AI / nowej sesji:** przeczytaj ten plik i README.md, zanim cokolwiek zmienisz. Po każdej zmianie zaktualizuj sekcję „Historia”. Bez sekretów w repo.
+
+Ostatnia aktualizacja: 2026-12-14 (sw.js `portal-v1-2026-12-14`)
+
+## Czym jest
+Jedna strona PWA, która łączy 4 aplikacje właściciela:
+- Last Minute Radomsko – https://radomskolastminute.pl (repo `last-minute-radomsko`, Supabase), z podstronami `/dla-salonow/`, `/fryzjer-radomsko/`, `/kosmetyczka-radomsko/`, `/gabinety-radomsko/`;
+- Kiedy wywóz? – https://smieci.radomskolastminute.pl (repo `kiedy-wywoz-radomsko`, dane w `dane.json`);
+- Wydarzenia – https://wydarzenia.radomskolastminute.pl (repo `wydarzenia-radomsko`, dane w `events.json`);
+- Talerzyk – https://talerzyk.radomskolastminute.pl (repo `talerzyk`).
+
+Portal: repo `aplikacje-radomsko`, adres https://aplikacje.radomskolastminute.pl (DNS OVH: CNAME `aplikacje` → `radomskofryzjerlastminute-lab.github.io.`).
+
+## Architektura
+- Statyczne pliki na GitHub Pages, **wszystko w jednym folderze, bez podfolderów** (wymóg właściciela – wgrywa przez stronę GitHuba).
+- Treści w `dane-portalu.js` (aplikacje, salony, galeria, nowości, porady). Logika w `portal.js`, wygląd w `styl.css`.
+- „Dziś w Radomsku” pobiera na żywo: `dane.json` (wywozy), `events.json` (wydarzenia), Supabase REST `salons` i `slots` (klucz publiczny, tylko odczyt, zasady RLS). Gdy coś nie odpowie: kopie `zapas-*.json` albo zwykły link do aplikacji.
+- Logika numerów domów i harmonogramu przepisana z `kiedy-wywoz-radomsko/app.js` (`numMatch`, `needsNumber`, `scheduleFor`). Przy zmianie formatu `dane.json` trzeba ją zaktualizować także tutaj.
+- localStorage: `portal_smieci` (adres), `portal_miasto` (miasto wydarzeń), `portal_ostatnia` (data ostatniej wizyty – znaczek NOWE).
+- Test: `?dzis=RRRR-MM-DD` ustawia dzień.
+
+## Preferencje właściciela
+Rozmowa po polsku, instrukcje krok po kroku z nazwami przycisków. Oddawać ZIP ze wszystkimi plikami i listę zmienionych plików. Po zmianie: test 390×844, bez błędów JS i 404, podbić `CACHE` w `sw.js` i `?v=` w `index.html`.
+
+## Historia
+- 2026-12-14 – pierwsza wersja portalu: Dziś w Radomsku, 4 aplikacje, sekcja dla salonów (4 podstrony), galeria 39 filmów i grafik, nowości, kawa z QR, poleć.
