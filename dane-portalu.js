@@ -177,6 +177,8 @@ window.PORTAL = {
     { typ: "film", app: "salony", t: "Twój salon też musi tu być", plik: "https://radomskolastminute.pl/film-zglos-salon.mp4", okladka: "lm-zglos.jpg", pion: true },
     /* --- GRAFIKI: tylko gotowe do udostępnienia --- */
     { typ: "grafika", app: "wszystkie", t: "Radomsko w telefonie – wszystkie aplikacje", plik: "og-portal.jpg?v=3" },
+    { typ: "grafika", app: "czynne", t: "Czynne teraz – post", plik: "czynne-post.jpg", pion: true },
+    { typ: "grafika", app: "rozklad", t: "Kiedy odjazd? – post", plik: "rozklad-post.jpg", pion: true },
     { typ: "grafika", app: "smieci", t: "Kiedy wywóz? – post", plik: "smieci-post.jpg" },
     { typ: "grafika", app: "wydarzenia", t: "Wydarzenia – post", plik: "wyd-post.jpg" },
     { typ: "grafika", app: "wydarzenia", t: "Wydarzenia – status WhatsApp", plik: "wyd-status.jpg", pion: true },

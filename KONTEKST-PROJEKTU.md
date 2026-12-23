@@ -2,7 +2,7 @@
 
 > **Dla AI / nowej sesji:** przeczytaj ten plik i README.md, zanim cokolwiek zmienisz. Po każdej zmianie zaktualizuj sekcję „Historia”. Bez sekretów w repo.
 
-Ostatnia aktualizacja: 2026-12-23 (sw.js `portal-v9-2026-12-23`)
+Ostatnia aktualizacja: 2026-12-23 (sw.js `portal-v10-2026-12-23`)
 
 ## Czym jest
 Jedna strona PWA, która łączy 6 aplikacji właściciela:
@@ -36,3 +36,4 @@ Rozmowa po polsku, instrukcje krok po kroku z nazwami przycisków. Oddawać ZIP 
 - 2026-12-23 – w galerii film „Kiedy wywóz? – jak to działa” (`smieci-film.mp4`, okładka `smieci-film.jpg`).
 - 2026-12-23 – w galerii film „Czynne teraz – jak to działa” (`czynne-film.mp4`, okładka `czynne-film.jpg`).
 - 2026-12-23 – porządek w galerii (z 42 do 16 pozycji): tylko całe filmy z dźwiękiem i gotowe grafiki, dwa działy. Zdjęte krótkie ujęcia, zdjęcia, powtórki i stare logo; pliki zostały w repozytorium. 4 filmy Last Minute są wczytywane z radomskolastminute.pl. `og-portal.jpg` ma 6 aplikacji.
+- 2026-12-23 – w galerii grafiki `czynne-post.jpg` i `rozklad-post.jpg` (1080×1350, z kodem QR).
