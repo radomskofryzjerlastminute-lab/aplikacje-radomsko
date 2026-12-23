@@ -166,6 +166,7 @@ window.PORTAL = {
      Nowy film: wgraj plik i dopisz blok NA POCZĄTKU listy – będzie pierwszy. */
   galeria: [
     /* --- FILMY: tylko całe filmy, z dźwiękiem --- */
+    { typ: "film", app: "lastminute", t: "Kotek Minutek i masaż dla babci", plik: "minutek-babcia.mp4", okladka: "minutek-babcia.jpg", pion: true },
     { typ: "film", app: "lastminute", t: "Kotek Minutek biegnie przez Radomsko", plik: "minutek-bieg.mp4", okladka: "minutek-bieg.jpg", pion: true },
     { typ: "film", app: "lastminute", t: "Kotek Minutek u barbera", plik: "minutek-barber.mp4", okladka: "minutek-barber.jpg", pion: true },
     { typ: "film", app: "lastminute", t: "Kotek Minutek i bal Mai", plik: "minutek-bal.mp4", okladka: "minutek-bal.jpg", pion: true },
