@@ -39,3 +39,4 @@ Rozmowa po polsku, instrukcje krok po kroku z nazwami przycisków. Oddawać ZIP 
 - 2026-12-23 – w galerii grafiki `czynne-post.jpg` i `rozklad-post.jpg` (1080×1350, z kodem QR).
 - 2026-12-23 – w galerii film „Wydarzenia – jak to działa” (`wyd-film.mp4`, okładka `wyd-film.jpg`).
 - 2026-12-23 – kotek na filmach nazywa się Minutek (maskotka Radomsko Last Minute). W galerii 4 filmy: `minutek-bieg`, `minutek-barber`, `minutek-bal`, `minutek-telefon` (.mp4 + okładki .jpg).
+- 2026-12-23 – kafelek „Wywóz śmieci”: przyjmuje ulicę z numerem w jednym polu, własna lista podpowiedzi (działa na telefonach), a zamiast „Brak” podaje powód (wąski wjazd / koniec ogłoszonych terminów) i telefon. Odświeżony `zapas-dane.json`.

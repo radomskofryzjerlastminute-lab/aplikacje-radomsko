@@ -77,7 +77,7 @@
   function smAdr() { try { return JSON.parse(ls("portal_smieci") || "null"); } catch (e) { return null; } }
   function norm(s) {
     return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ł/g, "l")
-      .replace(/\bul\.?\s*/g, "").replace(/[.,\-]/g, " ").replace(/\s+/g, " ").trim();
+      .replace(/^(ulica|ul\.?)\s+/, "").replace(/^ul\./, "").replace(/[.,\-]/g, " ").replace(/\s+/g, " ").trim();
   }
   function numVal(s) { var m = String(s).match(/\d+/); return m ? +m[0] : NaN; }
   function numMatch(list, nr) {
@@ -109,6 +109,23 @@
   }
   function smPlaces(gm) { return SM.places.filter(function (p) { return p.gm === gm; }); }
   function smFind(gm, name) { var k = norm(name), l = smPlaces(gm); for (var i = 0; i < l.length; i++) if (norm(l[i].n) === k) return l[i]; return null; }
+  /* „Andersa 5” -> ulica i numer; „anders” -> podpowiedzi */
+  function smSplit(gm, txt) {
+    var t = String(txt || "").trim();
+    if (smFind(gm, t)) return { ul: t, nr: "" };
+    var m = t.match(/^(.*[^\s,])[\s,]+(?:nr\.?\s*)?(\d+\s*[a-zA-Z]?(?:\s*\/\s*\d+[a-zA-Z]?)?)$/);
+    return m ? { ul: m[1], nr: m[2].replace(/\s+/g, "") } : { ul: t, nr: "" };
+  }
+  function smSuggest(gm, txt) {
+    var q = norm(txt), a = [], b = [];
+    if (!q) return [];
+    smPlaces(gm).forEach(function (p) {
+      var k = norm(p.n);
+      if (k.indexOf(q) === 0) a.push(p);
+      else if (k.indexOf(" " + q) >= 0) b.push(p);
+    });
+    return a.concat(b);
+  }
   function smGmina(id) { return SM.gminy.filter(function (g) { return g.id === id; })[0]; }
 
   function smForm(a) {
@@ -116,25 +133,55 @@
     var gm = a.gm || "radomsko", G = smGmina(gm) || SM.gminy[0];
     var opts = SM.gminy.map(function (g) { return '<option value="' + esc(g.id) + '"' + (g.id === G.id ? " selected" : "") + ">" + esc(g.n) + "</option>"; }).join("");
     var lab = G.typ === "ulica" ? "Ulica" : "Miejscowość";
-    var dl = smPlaces(G.id).map(function (p) { return '<option value="' + esc(p.n) + '">'; }).join("");
     $("smBody").innerHTML =
       '<p class="mut small" style="margin:0 0 8px">Wybierz adres raz – portal go zapamięta w Twoim telefonie.</p>' +
       '<div class="form"><label for="smGm">Gmina</label><select id="smGm">' + opts + "</select>" +
-      '<label for="smUl">' + lab + '</label><input id="smUl" list="smList" autocomplete="off" placeholder="Zacznij pisać…" value="' + esc(a.ul || "") + '"><datalist id="smList">' + dl + "</datalist>" +
+      '<label for="smUl">' + lab + '</label><input id="smUl" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Zacznij pisać…" value="' + esc(a.ul || "") + '"><div class="sug" id="smSug" hidden></div>' +
       '<div id="smNrBox" hidden><label for="smNr">Numer domu</label><input id="smNr" inputmode="text" placeholder="np. 12" value="' + esc(a.nr || "") + '"></div>' +
       '<button class="btn" type="button" id="smOk" style="background:var(--sm)">Pokaż moje wywozy</button>' +
       '<p class="mut small" id="smErr" style="margin:0"></p></div>';
-    function chkNr() { var p = smFind($("smGm").value, $("smUl").value); $("smNrBox").hidden = !(p && needsNumber(p)); }
+    var ul = $("smUl"), sug = $("smSug"), err = $("smErr");
+    function place() { return smFind($("smGm").value, smSplit($("smGm").value, ul.value).ul); }
+    function chkNr() {
+      var p = place(); $("smNrBox").hidden = !(p && needsNumber(p));
+      if (p) { var x = smSplit($("smGm").value, ul.value); if (x.nr) $("smNr").value = x.nr; }
+    }
+    function pick(n) { ul.value = n; sug.hidden = true; err.textContent = ""; chkNr(); if (!$("smNrBox").hidden && !$("smNr").value) $("smNr").focus(); }
+    function show() {
+      var g = $("smGm").value, l = place() ? [] : smSuggest(g, smSplit(g, ul.value).ul).slice(0, 7);
+      sug.innerHTML = l.map(function (p) { return '<button type="button" data-n="' + esc(p.n) + '">' + esc(p.n) + "</button>"; }).join("");
+      sug.hidden = !l.length;
+    }
+    sug.onclick = function (ev) {
+      var b = ev.target.closest("[data-n]"); if (!b) return;
+      var x = smSplit($("smGm").value, ul.value); if (x.nr) $("smNr").value = x.nr;
+      pick(b.getAttribute("data-n"));
+    };
     $("smGm").onchange = function () { smForm({ gm: this.value }); };
-    $("smUl").oninput = chkNr; chkNr();
+    ul.oninput = function () { err.textContent = ""; chkNr(); show(); };
+    ul.onkeydown = function (ev) { if (ev.key === "Enter") $("smOk").click(); };
+    chkNr();
     $("smOk").onclick = function () {
-      var g = $("smGm").value, p = smFind(g, $("smUl").value);
-      if (!p) { $("smErr").textContent = "Nie znalazłem takiej nazwy. Wybierz z podpowiedzi."; return; }
-      var nr = needsNumber(p) ? $("smNr").value.trim() : "";
-      if (needsNumber(p) && !nr) { $("smErr").textContent = "Na tej ulicy terminy zależą od numeru domu – wpisz numer."; return; }
+      var g = $("smGm").value, x = smSplit(g, ul.value), p = smFind(g, x.ul);
+      if (!x.ul) { err.textContent = "Wpisz nazwę: " + lab.toLowerCase() + "."; ul.focus(); return; }
+      if (!p) { var l = smSuggest(g, x.ul); if (l.length === 1) { p = l[0]; if (x.nr) $("smNr").value = x.nr; pick(p.n); } }
+      if (!p) {
+        show();
+        err.textContent = sug.hidden ? "Nie ma takiej nazwy w harmonogramie: " + (smGmina(g) || {}).n + ". Sprawdź pisownię i wybraną gminę." : "Wybierz z listy pod polem.";
+        return;
+      }
+      var nr = needsNumber(p) ? ($("smNr").value.trim() || x.nr) : "";
+      if (needsNumber(p) && !nr) { chkNr(); err.textContent = "Na tej ulicy terminy zależą od numeru domu. Wpisz numer."; $("smNr").focus(); return; }
       ls("portal_smieci", JSON.stringify({ gm: g, ul: p.n, nr: nr }));
       smRender();
     };
+  }
+  /* Dlaczego nie ma terminów – zamiast samego „Brak” */
+  function smBrak(p, G, sch) {
+    var tel = G && G.tel ? ' Zadzwoń: <a href="tel:' + esc(String(G.tel).replace(/[^\d+]/g, "")) + '"><b>' + esc(G.tel) + "</b></a>" + (G.firma ? " (" + esc(G.firma) + ")" : "") + "." : "";
+    if (p.w && p.w.indexOf("*") >= 0) return "<b>Ta ulica ma osobny harmonogram (wąski wjazd).</b> Nie mamy jego terminów." + tel;
+    if (!Object.keys(p.f).some(function (f) { return (sch[f] || []).length; })) return "<b>Dla tego numeru nie ma terminów w harmonogramie.</b> Sprawdź numer domu." + tel;
+    return "<b>Ogłoszone terminy się skończyły.</b> Nowe dodamy, gdy tylko gmina je opublikuje." + tel;
   }
   function smRender() {
     var a = smAdr();
@@ -160,7 +207,8 @@
       var f = FR[r.f] || { n: r.f, ic: "🗑️", c: "#555" }, n = diff(TODAY, r.d);
       return '<div class="row"><span class="ic" style="background:' + f.c + '">' + f.ic + '</span><span class="tx"><b>' + esc(f.n) + "</b><small>" + esc(shortDate(r.d)) + "</small></span>" +
         '<span class="badge' + (n <= 1 ? " hot" : "") + '">' + (n === 0 ? "dziś" : n === 1 ? "jutro" : "za " + n + " dni") + "</span></div>";
-    }).join("") || '<p class="mut">Brak kolejnych terminów w harmonogramie.</p>';
+    }).join("") || '<div class="alert">' + smBrak(p, G, sch) + "</div>";
+    if (rows.length && p.w && numMatch(p.w, a.nr)) h += '<div class="alert">Twój numer jest na liście adresów z wąskim wjazdem. Terminy mogą być inne.</div>';
     h += '<p style="margin:10px 0 0;display:flex;gap:14px;flex-wrap:wrap"><a class="more" style="margin:0" href="' + esc(link) + '">Przypomnienie w kalendarzu →</a> <button class="linkbtn" type="button" id="smZmien">Zmień adres</button></p>';
     $("smBody").innerHTML = h;
     $("smZmien").onclick = function () { smForm(a); };
