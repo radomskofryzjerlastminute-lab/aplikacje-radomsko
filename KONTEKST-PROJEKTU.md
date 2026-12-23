@@ -46,3 +46,4 @@ Rozmowa po polsku, instrukcje krok po kroku z nazwami przycisków. Oddawać ZIP 
 - 2026-12-23 – w galerii film „Kotek Minutek i masaż dla babci” (`minutek-babcia.mp4`, 2 minuty, okładka `minutek-babcia.jpg`), pierwszy na liście.
 
 - 2026-12-23 – dodana aplikacja Mam awarię! (razem 7).
+- 2026-12-23 – w galerii film `awaria-film.mp4` i grafiki `awaria-post.jpg`, `awaria-fachowcy.jpg`; `og-portal.jpg` pokazuje 7 aplikacji.
