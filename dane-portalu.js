@@ -16,7 +16,7 @@ window.PORTAL = {
 
   /* ---------- Ustawienia ogólne ---------- */
   adres: "https://aplikacje.radomskolastminute.pl/",
-  kawaUrl: "https://buycoffee.to/radomskolastminute",
+  kawaUrl: "https://buycoffee.to/kawadlalastminute",
   kawaQr: "kawa-qr.png",
   kontakt: "kontakt@radomskolastminute.pl",
 

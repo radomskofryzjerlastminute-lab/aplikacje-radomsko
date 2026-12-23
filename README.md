@@ -14,7 +14,7 @@ Adres: **https://aplikacje.radomskolastminute.pl**
 3. **✂️ Dla salonów** – wszystkie podstrony salonów w jednym miejscu (Dla salonów, Fryzjer i barber, Kosmetyczka, Masaż i stomatolog), film 25 s, zalety, ekrany aplikacji, przycisk „Załóż konto salonu”.
 4. **🎬 Filmy i grafiki** – wszystkie filmy i grafiki z 4 aplikacji, z filtrem. Każdy plik można obejrzeć, pobrać i udostępnić (np. na status WhatsApp).
 5. **🆕 Co nowego** – lista zmian. Kto już był na stronie, widzi znaczek „NOWE”.
-6. **☕ Postaw kawę** – przycisk buycoffee.to/radomskolastminute i Twój kod QR z filiżanką.
+6. **☕ Postaw kawę** – przycisk buycoffee.to/kawadlalastminute i Twój kod QR z filiżanką.
 7. **💜 Poleć znajomym** – WhatsApp, Facebook, SMS, kopiuj link, kod QR strony.
 
 Bez reklam, bez ciasteczek, bez logowania. Adres do wywozu zapisuje się tylko w telefonie.
