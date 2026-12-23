@@ -92,6 +92,32 @@ window.PORTAL = {
       cechy: ["Kalorie ze zdjęcia lub głosu", "Ponad 200 polskich produktów", "Woda, kroki, waga", "Witaminy i kolorowy talerz", "Bez konta, dane w telefonie"],
       ekrany: ["tal-ekran-posilki.webp", "tal-ekran-bilans.webp", "tal-ekran-plyny.webp", "tal-ekran-witaminy.webp", "tal-ekran-kolory.webp"],
       linki: []
+    },
+    {
+      id: "rozklad",
+      nazwa: "Kiedy odjazd?",
+      haslo: "Rozkład jazdy: MPK, pociągi i PKS – Radomsko i okolice",
+      opis: "Wybierz przystanek i zobacz, za ile minut masz autobus. W drugiej zakładce pociągi i PKS z Radomska oraz pociągi powrotne. Działa też bez internetu.",
+      adres: "https://rozklad.radomskolastminute.pl/",
+      ikona: "ikona-rozklad.png",
+      kolor: "#17573f", kolor2: "#1f7a58",
+      status: "dziala",
+      cechy: ["19 linii MPK", "Pociągi z Radomska i do Radomska", "PKS", "Najbliższe przystanki", "Ulubione", "Bez logowania"],
+      ekrany: ["rozklad-ekran-przystanek.jpg", "rozklad-ekran-powroty.jpg", "rozklad-ekran-linia.jpg"],
+      linki: []
+    },
+    {
+      id: "odbior",
+      nazwa: "BezUsterek",
+      haslo: "Odbiór mieszkania od dewelopera krok po kroku",
+      opis: "Aplikacja prowadzi przez odbiór pokój po pokoju. Zbierasz usterki ze zdjęciami, robisz protokół PDF, pilnujesz terminów i masz gotowe pisma do dewelopera. Wersja beta.",
+      adres: "https://odbior.radomskolastminute.pl/",
+      ikona: "ikona-odbior.png",
+      kolor: "#1f2328", kolor2: "#4b5563",
+      status: "dziala",
+      cechy: ["Lista kontrolna", "Usterki ze zdjęciami", "Protokół PDF", "Terminy 14 i 30 dni", "Gotowe pisma", "Bez konta, dane w telefonie"],
+      ekrany: ["odbior-ekran-odbior.jpg", "odbior-ekran-usterki.jpg", "odbior-ekran-plan.jpg"],
+      linki: []
     }
     /* PRZYKŁAD nowej aplikacji. Żeby go włączyć, usuń linię z ukośnikiem
        i gwiazdką nad przykładem oraz linię z gwiazdką i ukośnikiem pod nim.
@@ -184,6 +210,8 @@ window.PORTAL = {
      Najnowsze NA GÓRZE. data w formacie RRRR-MM-DD.
      Osoba, która była już na stronie, zobaczy przy nowych wpisach znaczek „NOWE”. */
   nowosci: [
+    { data: "2026-12-23", app: "rozklad", t: "Nowa aplikacja: Kiedy odjazd?", o: "Rozkład jazdy MPK, pociągów i PKS dla Radomska i okolic. Widać, za ile minut odjazd." },
+    { data: "2026-12-23", app: "odbior", t: "BezUsterek w portalu", o: "Aplikacja do odbioru mieszkania od dewelopera jest teraz razem z pozostałymi." },
     { data: "2026-12-14", app: "wszystkie", t: "Wszystkie aplikacje w jednym miejscu", o: "Nowa strona: wywóz śmieci, wydarzenia, wolne terminy i porada Talerzyka na jednym ekranie." },
     { data: "2026-12-14", app: "wydarzenia", t: "Wydarzenia na święta i Sylwestra", o: "Lista uzupełniona o koncerty świąteczne i zabawy sylwestrowe w regionie." },
     { data: "2026-12-06", app: "smieci", t: "Stawki opłat za śmieci 2026", o: "W „Kiedy wywóz?” sprawdzisz aktualne stawki w swojej gminie." },

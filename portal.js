@@ -9,7 +9,7 @@
   var DNI_K = ["nd", "pon", "wt", "śr", "czw", "pt", "sob"];
   var MIES = ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września", "października", "listopada", "grudnia"];
   var MIES_K = ["sty", "lut", "mar", "kwi", "maj", "cze", "lip", "sie", "wrz", "paź", "lis", "gru"];
-  var APP_NAZWY = { lastminute: "Last Minute", smieci: "Wywóz", wydarzenia: "Wydarzenia", talerzyk: "Talerzyk", salony: "Salony", wszystkie: "Portal" };
+  var APP_NAZWY = { lastminute: "Last Minute", smieci: "Wywóz", wydarzenia: "Wydarzenia", talerzyk: "Talerzyk", rozklad: "Rozkład", odbior: "BezUsterek", salony: "Salony", wszystkie: "Portal" };
   var APP_IKONY = { lastminute: "ikona-lm.png", smieci: "ikona-smieci.png", wydarzenia: "ikona-wydarzenia.png", talerzyk: "ikona-talerzyk.png", salony: "ikona-lm.png", wszystkie: "ikona-192.png" };
   (P.aplikacje || []).forEach(function (a) { if (!APP_NAZWY[a.id]) APP_NAZWY[a.id] = a.nazwa; if (!APP_IKONY[a.id]) APP_IKONY[a.id] = a.ikona; });
 
