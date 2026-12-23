@@ -129,7 +129,7 @@ window.PORTAL = {
       kolor: "#2f3740", kolor2: "#4a5561",
       status: "dziala",
       cechy: ["12 domowych awarii", "Pogotowie: gaz, prąd, woda", "Telefony w okolicznych gminach", "Zawory i bezpieczniki w „Mój dom”", "Działa bez internetu", "Fachowcy wpisują się za darmo"],
-      ekrany: ["awaria-ekran-start.jpg", "awaria-ekran-gaz.jpg", "awaria-ekran-numery.jpg"],
+      ekrany: ["awaria-ekran-start.jpg?v=2", "awaria-ekran-gaz.jpg?v=2", "awaria-ekran-numery.jpg?v=2"],
       linki: [
         { t: "🔧 Jesteś fachowcem? Dodaj się", u: "https://awaria.radomskolastminute.pl/#fachowcy" }
       ]
@@ -187,7 +187,7 @@ window.PORTAL = {
     { typ: "film", app: "lastminute", t: "Kotek Minutek i bal Mai", plik: "minutek-bal.mp4", okladka: "minutek-bal.jpg", pion: true },
     { typ: "film", app: "lastminute", t: "Kotek Minutek pokazuje aplikację", plik: "minutek-telefon.mp4", okladka: "minutek-telefon.jpg", pion: true },
     { typ: "film", app: "lastminute", t: "Fryzjer jeszcze dziś?", plik: "lm-fryzjer-dzis.mp4", okladka: "lm-fryzjer-dzis.jpg", pion: true },
-    { typ: "film", app: "awaria", t: "Mam awarię! – jak to działa", plik: "awaria-film.mp4", okladka: "awaria-film.jpg", pion: true },
+    { typ: "film", app: "awaria", t: "Mam awarię! – jak to działa", plik: "awaria-film.mp4?v=2", okladka: "awaria-film.jpg?v=2", pion: true },
     { typ: "film", app: "czynne", t: "Czynne teraz – jak to działa", plik: "czynne-film.mp4", okladka: "czynne-film.jpg", pion: true },
     { typ: "film", app: "smieci", t: "Kiedy wywóz? – jak to działa", plik: "smieci-film.mp4", okladka: "smieci-film.jpg", pion: true },
     { typ: "film", app: "rozklad", t: "Kiedy odjazd? – jak to działa", plik: "rozklad-film.mp4", okladka: "rozklad-film.jpg", pion: true },
@@ -200,7 +200,7 @@ window.PORTAL = {
     { typ: "film", app: "salony", t: "Twój salon też musi tu być", plik: "https://radomskolastminute.pl/film-zglos-salon.mp4", okladka: "lm-zglos.jpg", pion: true },
     /* --- GRAFIKI: tylko gotowe do udostępnienia --- */
     { typ: "grafika", app: "wszystkie", t: "Radomsko w telefonie – wszystkie aplikacje", plik: "og-portal.jpg?v=4" },
-    { typ: "grafika", app: "awaria", t: "Mam awarię! – post", plik: "awaria-post.jpg", pion: true },
+    { typ: "grafika", app: "awaria", t: "Mam awarię! – post", plik: "awaria-post.jpg?v=2", pion: true },
     { typ: "grafika", app: "awaria", t: "Mam awarię! – zaproszenie dla fachowców", plik: "awaria-fachowcy.jpg", pion: true },
     { typ: "grafika", app: "czynne", t: "Czynne teraz – post", plik: "czynne-post.jpg", pion: true },
     { typ: "grafika", app: "rozklad", t: "Kiedy odjazd? – post", plik: "rozklad-post.jpg", pion: true },
