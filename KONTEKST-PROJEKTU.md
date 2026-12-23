@@ -2,7 +2,7 @@
 
 > **Dla AI / nowej sesji:** przeczytaj ten plik i README.md, zanim cokolwiek zmienisz. Po każdej zmianie zaktualizuj sekcję „Historia”. Bez sekretów w repo.
 
-Ostatnia aktualizacja: 2026-12-23 (sw.js `portal-v7-2026-12-23`)
+Ostatnia aktualizacja: 2026-12-23 (sw.js `portal-v8-2026-12-23`)
 
 ## Czym jest
 Jedna strona PWA, która łączy 6 aplikacji właściciela:
@@ -34,3 +34,4 @@ Rozmowa po polsku, instrukcje krok po kroku z nazwami przycisków. Oddawać ZIP 
 - 2026-12-23 – dodana aplikacja Czynne teraz (razem 6).
 - 2026-12-23 – w galerii film „Kiedy odjazd? – jak to działa” (`rozklad-film.mp4`, okładka `rozklad-film.jpg`).
 - 2026-12-23 – w galerii film „Kiedy wywóz? – jak to działa” (`smieci-film.mp4`, okładka `smieci-film.jpg`).
+- 2026-12-23 – w galerii film „Czynne teraz – jak to działa” (`czynne-film.mp4`, okładka `czynne-film.jpg`).
