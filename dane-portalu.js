@@ -169,6 +169,7 @@ window.PORTAL = {
     { typ: "film", app: "czynne", t: "Czynne teraz – jak to działa", plik: "czynne-film.mp4", okladka: "czynne-film.jpg", pion: true },
     { typ: "film", app: "smieci", t: "Kiedy wywóz? – jak to działa", plik: "smieci-film.mp4", okladka: "smieci-film.jpg", pion: true },
     { typ: "film", app: "rozklad", t: "Kiedy odjazd? – jak to działa", plik: "rozklad-film.mp4", okladka: "rozklad-film.jpg", pion: true },
+    { typ: "film", app: "wydarzenia", t: "Wydarzenia – jak to działa", plik: "wyd-film.mp4", okladka: "wyd-film.jpg", pion: true },
     { typ: "film", app: "talerzyk", t: "Talerzyk – jak to działa", plik: "https://talerzyk.radomskolastminute.pl/film.mp4", okladka: "tal-okladka.jpg", pion: true },
     { typ: "film", app: "lastminute", t: "Szukam terminu – jak to działa", plik: "https://radomskolastminute.pl/film-szukam-terminu.mp4", okladka: "lm-szukam.jpg", pion: true },
     { typ: "film", app: "lastminute", t: "Kasia znalazła termin jednym dotknięciem", plik: "https://radomskolastminute.pl/film-szukam-terminu-reklama.mp4", okladka: "lm-kasia.jpg", pion: true },
