@@ -165,6 +165,7 @@ window.PORTAL = {
      pion: true dla filmów i grafik pionowych (np. na status / rolkę).
      Nowy film: wgraj plik i dopisz blok NA POCZĄTKU listy – będzie pierwszy. */
   galeria: [
+    { typ: "film", app: "rozklad", t: "Kiedy odjazd? – jak to działa", plik: "rozklad-film.mp4", okladka: "rozklad-film.jpg", pion: true },
     { typ: "film", app: "talerzyk", t: "Talerzyk – jak to działa", plik: "https://talerzyk.radomskolastminute.pl/film.mp4", okladka: "tal-okladka.jpg", pion: true },
     { typ: "film", app: "salony", t: "Dla salonów – film 25 s", plik: "salony-film.mp4", okladka: "salony-film.jpg", pion: true },
     { typ: "film", app: "salony", t: "Wolny termin w salonie", plik: "salony-film-salon.mp4", okladka: "salony-film-salon.jpg", pion: true },

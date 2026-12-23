@@ -2,7 +2,7 @@
 
 > **Dla AI / nowej sesji:** przeczytaj ten plik i README.md, zanim cokolwiek zmienisz. Po każdej zmianie zaktualizuj sekcję „Historia”. Bez sekretów w repo.
 
-Ostatnia aktualizacja: 2026-12-23 (sw.js `portal-v5-2026-12-23`)
+Ostatnia aktualizacja: 2026-12-23 (sw.js `portal-v6-2026-12-23`)
 
 ## Czym jest
 Jedna strona PWA, która łączy 6 aplikacji właściciela:
@@ -32,3 +32,4 @@ Rozmowa po polsku, instrukcje krok po kroku z nazwami przycisków. Oddawać ZIP 
 - 2026-12-23 – dodane aplikacje Kiedy odjazd? i BezUsterek (razem 6), nagłówek w układzie 3 × 2.
 - 2026-12-23 – aplikacja do odbioru mieszkań zdjęta z portalu na życzenie właściciela (zostaje 5). Pod własnym adresem działa dalej. Plików `odbior-*` i `ikona-odbior.png` portal już nie używa.
 - 2026-12-23 – dodana aplikacja Czynne teraz (razem 6).
+- 2026-12-23 – w galerii film „Kiedy odjazd? – jak to działa” (`rozklad-film.mp4`, okładka `rozklad-film.jpg`).
