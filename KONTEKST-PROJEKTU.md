@@ -40,3 +40,5 @@ Rozmowa po polsku, instrukcje krok po kroku z nazwami przycisków. Oddawać ZIP 
 - 2026-12-23 – w galerii film „Wydarzenia – jak to działa” (`wyd-film.mp4`, okładka `wyd-film.jpg`).
 - 2026-12-23 – kotek na filmach nazywa się Minutek (maskotka Radomsko Last Minute). W galerii 4 filmy: `minutek-bieg`, `minutek-barber`, `minutek-bal`, `minutek-telefon` (.mp4 + okładki .jpg).
 - 2026-12-23 – kafelek „Wywóz śmieci”: przyjmuje ulicę z numerem w jednym polu, własna lista podpowiedzi (działa na telefonach), a zamiast „Brak” podaje powód (wąski wjazd / koniec ogłoszonych terminów) i telefon. Odświeżony `zapas-dane.json`.
+- 2026-12-23 – maskotka: kotek Minutek na ekranie startowym (`minutek.webp` – ruchomy, `minutek-stoi.webp` – dla osób z wyłączonymi animacjami). Po dotknięciu podskakuje.
+- 2026-12-23 – w galerii film „Fryzjer jeszcze dziś?” (`lm-fryzjer-dzis.mp4`). Kafelek „Wolne terminy” nie pokazuje liczb równych 0 (życzenie właściciela).

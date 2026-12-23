@@ -276,8 +276,10 @@
       });
       var dzis = sl.filter(function (x) { return x.date === TODAY; }).length;
       var jutro = sl.filter(function (x) { return x.date === addDays(TODAY, 1); }).length;
-      var h = '<div class="stats"><div><div class="big">' + dzis + '</div><small class="mut">dziś</small></div><div><div class="big">' + jutro + '</div><small class="mut">jutro</small></div><div><div class="big">' + sl.length + '</div><small class="mut">w 14 dni</small></div></div>';
-      if (!sl.length) h += '<p>Teraz nie ma wolnych terminów. Włącz powiadomienia w aplikacji, a dowiesz się pierwszy, gdy salon doda okienko.</p>';
+      /* liczby pokazujemy tylko, gdy są większe od zera */
+      var licz = [[dzis, "dziś"], [jutro, "jutro"], [sl.length, "w 14 dni"]].filter(function (x) { return x[0] > 0; });
+      var h = licz.length ? '<div class="stats">' + licz.map(function (x) { return '<div><div class="big">' + x[0] + '</div><small class="mut">' + x[1] + "</small></div>"; }).join("") + "</div>" : "";
+      if (!sl.length) h += '<p>Tu pojawiają się wolne okienka w salonach. Włącz powiadomienia w aplikacji, a dowiesz się pierwszy.</p>';
       h += sl.slice(0, 3).map(function (x) {
         var s = sal[x.salon_id], cat = String(s.category || "").split(",")[0];
         var href = "https://radomskolastminute.pl/" + (s.slug ? "#s/" + encodeURIComponent(s.slug) : (cat ? "#" + cat : ""));

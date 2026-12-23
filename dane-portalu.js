@@ -170,6 +170,7 @@ window.PORTAL = {
     { typ: "film", app: "lastminute", t: "Kotek Minutek u barbera", plik: "minutek-barber.mp4", okladka: "minutek-barber.jpg", pion: true },
     { typ: "film", app: "lastminute", t: "Kotek Minutek i bal Mai", plik: "minutek-bal.mp4", okladka: "minutek-bal.jpg", pion: true },
     { typ: "film", app: "lastminute", t: "Kotek Minutek pokazuje aplikację", plik: "minutek-telefon.mp4", okladka: "minutek-telefon.jpg", pion: true },
+    { typ: "film", app: "lastminute", t: "Fryzjer jeszcze dziś?", plik: "lm-fryzjer-dzis.mp4", okladka: "lm-fryzjer-dzis.jpg", pion: true },
     { typ: "film", app: "czynne", t: "Czynne teraz – jak to działa", plik: "czynne-film.mp4", okladka: "czynne-film.jpg", pion: true },
     { typ: "film", app: "smieci", t: "Kiedy wywóz? – jak to działa", plik: "smieci-film.mp4", okladka: "smieci-film.jpg", pion: true },
     { typ: "film", app: "rozklad", t: "Kiedy odjazd? – jak to działa", plik: "rozklad-film.mp4", okladka: "rozklad-film.jpg", pion: true },
