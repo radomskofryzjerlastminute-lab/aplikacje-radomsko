@@ -118,6 +118,21 @@ window.PORTAL = {
       cechy: ["35 aptek w Radomsku i powiecie", "Odległość od Ciebie", "Lekarz w nocy i w święta", "SOR i dentysta dyżurny", "Zadzwoń jednym dotknięciem", "Bez logowania"],
       ekrany: ["czynne-ekran-teraz.jpg", "czynne-ekran-swieto.jpg", "czynne-ekran-lekarz.jpg"],
       linki: []
+    },
+    {
+      id: "awaria",
+      nazwa: "Mam awarię!",
+      haslo: "Cieknie rura, nie ma prądu, czuć gaz? Co zrobić i gdzie dzwonić",
+      opis: "Wybierz, co się stało, a zobaczysz krok po kroku, co zrobić najpierw i do kogo zadzwonić. Fachowcy z Radomska i okolic mogą dodać się za darmo.",
+      adres: "https://awaria.radomskolastminute.pl/",
+      ikona: "ikona-awaria.png",
+      kolor: "#2f3740", kolor2: "#4a5561",
+      status: "dziala",
+      cechy: ["12 domowych awarii", "Pogotowie: gaz, prąd, woda", "Telefony w okolicznych gminach", "Zawory i bezpieczniki w „Mój dom”", "Działa bez internetu", "Fachowcy wpisują się za darmo"],
+      ekrany: ["awaria-ekran-start.jpg", "awaria-ekran-gaz.jpg", "awaria-ekran-numery.jpg"],
+      linki: [
+        { t: "🔧 Jesteś fachowcem? Dodaj się", u: "https://awaria.radomskolastminute.pl/#fachowcy" }
+      ]
     }
     /* PRZYKŁAD nowej aplikacji. Żeby go włączyć, usuń linię z ukośnikiem
        i gwiazdką nad przykładem oraz linię z gwiazdką i ukośnikiem pod nim.
@@ -198,6 +213,7 @@ window.PORTAL = {
      Najnowsze NA GÓRZE. data w formacie RRRR-MM-DD.
      Osoba, która była już na stronie, zobaczy przy nowych wpisach znaczek „NOWE”. */
   nowosci: [
+    { data: "2026-12-23", app: "awaria", t: "Nowa aplikacja: Mam awarię!", o: "Co zrobić, gdy cieknie woda, czuć gaz albo nie ma prądu. Numery pogotowi pod ręką." },
     { data: "2026-12-23", app: "czynne", t: "Nowa aplikacja: Czynne teraz", o: "Która apteka jest teraz otwarta i gdzie przyjmuje lekarz w nocy i w święta." },
     { data: "2026-12-23", app: "rozklad", t: "Nowa aplikacja: Kiedy odjazd?", o: "Rozkład jazdy MPK, pociągów i PKS dla Radomska i okolic. Widać, za ile minut odjazd." },
     { data: "2026-12-14", app: "wszystkie", t: "Wszystkie aplikacje w jednym miejscu", o: "Nowa strona: wywóz śmieci, wydarzenia, wolne terminy i porada Talerzyka na jednym ekranie." },

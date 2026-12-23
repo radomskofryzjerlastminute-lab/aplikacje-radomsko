@@ -5,13 +5,14 @@
 Ostatnia aktualizacja: 2026-12-23 (sw.js `portal-v11-2026-12-23`)
 
 ## Czym jest
-Jedna strona PWA, która łączy 6 aplikacji właściciela:
+Jedna strona PWA, która łączy 7 aplikacji właściciela:
 - Last Minute Radomsko – https://radomskolastminute.pl (repo `last-minute-radomsko`, Supabase), z podstronami `/dla-salonow/`, `/fryzjer-radomsko/`, `/kosmetyczka-radomsko/`, `/gabinety-radomsko/`;
 - Kiedy wywóz? – https://smieci.radomskolastminute.pl (repo `kiedy-wywoz-radomsko`, dane w `dane.json`);
 - Wydarzenia – https://wydarzenia.radomskolastminute.pl (repo `wydarzenia-radomsko`, dane w `events.json`);
 - Talerzyk – https://talerzyk.radomskolastminute.pl (repo `talerzyk`);
 - Kiedy odjazd? – https://rozklad.radomskolastminute.pl (repo `kiedy-odjazd-radomsko`);
 - Czynne teraz – https://czynne.radomskolastminute.pl (repo `czynne-teraz-radomsko`).
+- Mam awarię! – https://awaria.radomskolastminute.pl (repo `mam-awarie`, osobna baza Supabase z kontami fachowców).
 
 Portal: repo `aplikacje-radomsko`, adres https://aplikacje.radomskolastminute.pl (DNS OVH: CNAME `aplikacje` → `radomskofryzjerlastminute-lab.github.io.`).
 
@@ -43,3 +44,5 @@ Rozmowa po polsku, instrukcje krok po kroku z nazwami przycisków. Oddawać ZIP 
 - 2026-12-23 – maskotka: kotek Minutek na ekranie startowym (`minutek.webp` – ruchomy, `minutek-stoi.webp` – dla osób z wyłączonymi animacjami). Po dotknięciu podskakuje.
 - 2026-12-23 – w galerii film „Fryzjer jeszcze dziś?” (`lm-fryzjer-dzis.mp4`). Kafelek „Wolne terminy” nie pokazuje liczb równych 0 (życzenie właściciela).
 - 2026-12-23 – w galerii film „Kotek Minutek i masaż dla babci” (`minutek-babcia.mp4`, 2 minuty, okładka `minutek-babcia.jpg`), pierwszy na liście.
+
+- 2026-12-23 – dodana aplikacja Mam awarię! (razem 7).
