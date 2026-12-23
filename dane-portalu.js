@@ -105,6 +105,19 @@ window.PORTAL = {
       cechy: ["19 linii MPK", "Pociągi z Radomska i do Radomska", "PKS", "Najbliższe przystanki", "Ulubione", "Bez logowania"],
       ekrany: ["rozklad-ekran-przystanek.jpg", "rozklad-ekran-powroty.jpg", "rozklad-ekran-linia.jpg"],
       linki: []
+    },
+    {
+      id: "czynne",
+      nazwa: "Czynne teraz",
+      haslo: "Otwarta apteka, lekarz w nocy i w święta, pilna pomoc",
+      opis: "Zobacz, która apteka jest teraz otwarta i do której godziny. Telefon i dojazd do nocnej pomocy lekarskiej, SOR, dyżurnego dentysty i weterynarza.",
+      adres: "https://czynne.radomskolastminute.pl/",
+      ikona: "ikona-czynne.png",
+      kolor: "#123f6d", kolor2: "#1c5a99",
+      status: "dziala",
+      cechy: ["35 aptek w Radomsku i powiecie", "Odległość od Ciebie", "Lekarz w nocy i w święta", "SOR i dentysta dyżurny", "Zadzwoń jednym dotknięciem", "Bez logowania"],
+      ekrany: ["czynne-ekran-teraz.jpg", "czynne-ekran-swieto.jpg", "czynne-ekran-lekarz.jpg"],
+      linki: []
     }
     /* PRZYKŁAD nowej aplikacji. Żeby go włączyć, usuń linię z ukośnikiem
        i gwiazdką nad przykładem oraz linię z gwiazdką i ukośnikiem pod nim.
@@ -197,6 +210,7 @@ window.PORTAL = {
      Najnowsze NA GÓRZE. data w formacie RRRR-MM-DD.
      Osoba, która była już na stronie, zobaczy przy nowych wpisach znaczek „NOWE”. */
   nowosci: [
+    { data: "2026-12-23", app: "czynne", t: "Nowa aplikacja: Czynne teraz", o: "Która apteka jest teraz otwarta i gdzie przyjmuje lekarz w nocy i w święta." },
     { data: "2026-12-23", app: "rozklad", t: "Nowa aplikacja: Kiedy odjazd?", o: "Rozkład jazdy MPK, pociągów i PKS dla Radomska i okolic. Widać, za ile minut odjazd." },
     { data: "2026-12-14", app: "wszystkie", t: "Wszystkie aplikacje w jednym miejscu", o: "Nowa strona: wywóz śmieci, wydarzenia, wolne terminy i porada Talerzyka na jednym ekranie." },
     { data: "2026-12-14", app: "wydarzenia", t: "Wydarzenia na święta i Sylwestra", o: "Lista uzupełniona o koncerty świąteczne i zabawy sylwestrowe w regionie." },
