@@ -1,7 +1,7 @@
 {
   "name": "Radomsko w telefonie",
   "short_name": "Radomsko",
-  "description": "Rozkład jazdy, wolne terminy, wywóz śmieci, wydarzenia, Talerzyk i BezUsterek – wszystkie aplikacje Radomsko Last Minute.",
+  "description": "Rozkład jazdy, wolne terminy, wywóz śmieci, wydarzenia i Talerzyk – wszystkie aplikacje Radomsko Last Minute.",
   "lang": "pl",
   "start_url": "./?zrodlo=ikona",
   "scope": "./",

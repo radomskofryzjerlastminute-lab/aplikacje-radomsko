@@ -10,7 +10,7 @@ Adres: **https://aplikacje.radomskolastminute.pl**
    - **Wydarzenia**: liczba wydarzeń dziś i w weekend oraz 5 najbliższych, z wyborem miasta. Dane z `wydarzenia.radomskolastminute.pl/events.json`.
    - **Wolne terminy**: liczba wolnych terminów dziś i jutro oraz 3 najbliższe, prosto z bazy Last Minute (klucz publiczny, tylko odczyt).
    - **Porada dnia** z Talerzyka – codziennie inna.
-2. **📱 Nasze aplikacje** – 6 kart: opis, cechy, zrzuty ekranu, przyciski Otwórz, Poleć, Kod QR.
+2. **📱 Nasze aplikacje** – 5 kart: opis, cechy, zrzuty ekranu, przyciski Otwórz, Poleć, Kod QR.
 3. **✂️ Dla salonów** – wszystkie podstrony salonów w jednym miejscu (Dla salonów, Fryzjer i barber, Kosmetyczka, Masaż i stomatolog), film 25 s, zalety, ekrany aplikacji, przycisk „Załóż konto salonu”.
 4. **🎬 Filmy i grafiki** – wszystkie filmy i grafiki z 4 aplikacji, z filtrem. Każdy plik można obejrzeć, pobrać i udostępnić (np. na status WhatsApp).
 5. **🆕 Co nowego** – lista zmian. Kto już był na stronie, widzi znaczek „NOWE”.
