@@ -38,3 +38,4 @@ Rozmowa po polsku, instrukcje krok po kroku z nazwami przycisków. Oddawać ZIP 
 - 2026-12-23 – porządek w galerii (z 42 do 16 pozycji): tylko całe filmy z dźwiękiem i gotowe grafiki, dwa działy. Zdjęte krótkie ujęcia, zdjęcia, powtórki i stare logo; pliki zostały w repozytorium. 4 filmy Last Minute są wczytywane z radomskolastminute.pl. `og-portal.jpg` ma 6 aplikacji.
 - 2026-12-23 – w galerii grafiki `czynne-post.jpg` i `rozklad-post.jpg` (1080×1350, z kodem QR).
 - 2026-12-23 – w galerii film „Wydarzenia – jak to działa” (`wyd-film.mp4`, okładka `wyd-film.jpg`).
+- 2026-12-23 – kotek na filmach nazywa się Minutek (maskotka Radomsko Last Minute). W galerii 4 filmy: `minutek-bieg`, `minutek-barber`, `minutek-bal`, `minutek-telefon` (.mp4 + okładki .jpg).
