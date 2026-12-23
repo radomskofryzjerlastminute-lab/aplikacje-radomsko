@@ -296,21 +296,22 @@
   }
 
   /* ================= GALERIA ================= */
-  var galF = "all", galAll = false, GAL_LIMIT = 8;
+  var galF = "all", galAll = false, GAL_LIMIT = 40;
   function galeria() {
     var G = P.galeria || [];
     var ids = []; G.forEach(function (g) { if (ids.indexOf(g.app) < 0) ids.push(g.app); });
     var chips = [["all", "Wszystko"], ["film", "🎬 Filmy"], ["grafika", "🖼️ Grafiki"]].concat(ids.map(function (i) { return [i, APP_NAZWY[i] || i]; }));
     function draw() {
       $("galFiltr").innerHTML = chips.map(function (c) { return '<button type="button" class="chip' + (c[0] === galF ? " on" : "") + '" data-f="' + esc(c[0]) + '">' + esc(c[1]) + "</button>"; }).join("");
-      var shown = 0, total = 0;
+      var shown = 0, total = 0, grupa = "";
       $("gal").innerHTML = G.map(function (g, i) {
         if (galF !== "all" && g.typ !== galF && g.app !== galF) return "";
         total++; if (!galAll && shown >= GAL_LIMIT) return ""; shown++;
         var thumb = g.typ === "film"
           ? (g.okladka ? '<img src="' + esc(g.okladka) + '" alt="" loading="lazy">' : '<video src="' + esc(g.plik) + '#t=0.8" preload="metadata" muted playsinline></video>')
-          : '<img src="' + esc(g.plik) + '" alt="" loading="lazy">';
-        return '<button type="button" class="gi' + (g.pion ? " pion" : "") + '" data-i="' + i + '">' + thumb +
+          : '<img src="' + esc(g.plik) + '" alt="" loading="lazy" style="object-fit:contain;background:#241046;padding:32px 0 40px">';
+        var nag = ""; if (galF === "all" && g.typ !== grupa) { grupa = g.typ; nag = '<h3 style="grid-column:1/-1;margin:10px 0 0;font-size:1.1rem">' + (g.typ === "film" ? "🎬 Filmy" : "🖼️ Grafiki do udostępnienia") + "</h3>"; }
+        return nag + '<button type="button" class="gi' + (g.pion ? " pion" : "") + '" data-i="' + i + '">' + thumb +
           '<span class="ty">' + (g.typ === "film" ? "🎬 film" : "🖼️ " + esc(APP_NAZWY[g.app] || "")) + "</span>" +
           (g.typ === "film" ? '<span class="pl">▶</span>' : "") + '<span class="t">' + esc(g.t) + "</span></button>";
       }).join("");
