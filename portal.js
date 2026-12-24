@@ -309,8 +309,9 @@
     $("apps").innerHTML = (P.aplikacje || []).map(function (a) {
       var soon = a.status === "wkrotce";
       return '<article class="app' + (soon ? " soon" : "") + '" id="app-' + esc(a.id) + '">' +
-        '<div class="app-top" style="background:linear-gradient(135deg,' + esc(a.kolor) + "," + esc(a.kolor2 || a.kolor) + ')"><img src="' + esc(a.ikona) + '" alt="" loading="lazy"><div><h3>' + esc(a.nazwa) + "</h3><p>" + esc(a.haslo) + "</p></div></div>" +
-        '<div class="app-body"><p>' + esc(a.opis) + "</p>" +
+        '<div class="app-row">' + (soon ? '<span class="app-top">' : '<a class="app-top" href="' + esc(a.adres) + '">') + '<img src="' + esc(a.ikona) + '" alt="" loading="lazy"><span><b>' + esc(a.nazwa) + "</b><small>" + esc(a.haslo) + "</small></span>" + (soon ? "</span>" : "</a>") +
+        '<button type="button" class="app-i" data-wiecej="' + esc(a.id) + '" aria-expanded="false" aria-label="Więcej: ' + esc(a.nazwa) + '"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.500 6 6 6-6"/></svg></button></div>' +
+        '<div class="app-body" hidden><p>' + esc(a.opis) + "</p>" +
         (a.cechy && a.cechy.length ? '<ul class="tags">' + a.cechy.map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("") + "</ul>" : "") +
         (a.ekrany && a.ekrany.length ? '<div class="strip">' + a.ekrany.map(function (e) { return '<img src="' + esc(src(e)) + '" alt="' + esc(a.nazwa) + '" loading="lazy" data-zoom="' + esc(src(e)) + '">'; }).join("") + "</div>" : "") +
         (a.linki && a.linki.length ? '<div class="app-links">' + a.linki.map(function (l) { return '<a href="' + esc(l.u) + '">' + esc(l.t) + "</a>"; }).join("") + "</div>" : "") +
@@ -320,7 +321,8 @@
         "</div></div></article>";
     }).join("");
     $("apps").onclick = function (ev) {
-      var t = ev.target, id, a;
+      var t = ev.target, id, a, w = t.closest("[data-wiecej]");
+      if (w) { var ot = w.getAttribute("aria-expanded") !== "true"; w.setAttribute("aria-expanded", ot); w.closest(".app").querySelector(".app-body").hidden = !ot; return; }
       if ((id = t.getAttribute("data-share"))) { a = appById(id); share(a.nazwa, a.haslo, a.adres); }
       else if ((id = t.getAttribute("data-qrbtn"))) {
         a = appById(id); var box = document.querySelector('[data-qr="' + id + '"]');
@@ -346,7 +348,7 @@
   }
 
   /* ================= GALERIA ================= */
-  var galF = "all", galAll = false, GAL_LIMIT = 40;
+  var galF = "all", galAll = false, GAL_LIMIT = 6;
   function galeria() {
     var G = P.galeria || [];
     var ids = []; G.forEach(function (g) { if (ids.indexOf(g.app) < 0) ids.push(g.app); });
@@ -360,7 +362,7 @@
         var thumb = g.typ === "film"
           ? (g.okladka ? '<img src="' + esc(g.okladka) + '" alt="" loading="lazy">' : '<video src="' + esc(g.plik) + '#t=0.8" preload="metadata" muted playsinline></video>')
           : '<img src="' + esc(g.plik) + '" alt="" loading="lazy" style="object-fit:contain;background:#241046;padding:32px 0 40px">';
-        var nag = ""; if (galF === "all" && g.typ !== grupa) { grupa = g.typ; nag = '<h3 style="grid-column:1/-1;margin:10px 0 0;font-size:1.1rem">' + (g.typ === "film" ? "🎬 Filmy" : "🖼️ Grafiki do udostępnienia") + "</h3>"; }
+        var nag = ""; if (galF === "all" && galAll && g.typ !== grupa) { grupa = g.typ; nag = '<h3 style="grid-column:1/-1;margin:10px 0 0;font-size:1.1rem">' + (g.typ === "film" ? "🎬 Filmy" : "🖼️ Grafiki do udostępnienia") + "</h3>"; }
         return nag + '<button type="button" class="gi' + (g.pion ? " pion" : "") + '" data-i="' + i + '">' + thumb +
           '<span class="ty">' + (g.typ === "film" ? "🎬 film" : "🖼️ " + esc(APP_NAZWY[g.app] || "")) + "</span>" +
           (g.typ === "film" ? '<span class="pl">▶</span>' : "") + '<span class="t">' + esc(g.t) + "</span></button>";
@@ -411,7 +413,8 @@
       var d = dt(n.data), nowe = n.data > granica || (!prev && n.data >= granica);
       return '<li><img src="' + esc(APP_IKONY[n.app] || "ikona-192.png") + '" alt=""><div><time datetime="' + esc(n.data) + '">' + d.getDate() + " " + MIES[d.getMonth()] + " " + d.getFullYear() + "</time>" +
         "<b>" + esc(n.t) + (nowe ? '<span class="new">NOWE</span>' : "") + "</b><p>" + esc(n.o) + "</p></div></li>";
-    }).join("");
+    }).map(function (x, i) { return i < 3 ? x : x.replace("<li>", "<li hidden>"); }).join("") + (L.length > 3 ? '<li class="nw"><button type="button" class="btn ghost" id="newsBtn">Starsze</button></li>' : "");
+    if ($("newsBtn")) $("newsBtn").onclick = function () { $("news").querySelectorAll("li[hidden]").forEach(function (x) { x.hidden = false; }); this.parentNode.remove(); };
     ls("portal_ostatnia", TODAY);
   }
 

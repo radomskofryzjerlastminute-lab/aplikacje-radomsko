@@ -103,7 +103,7 @@ window.PORTAL = {
       kolor: "#17573f", kolor2: "#1f7a58",
       status: "dziala",
       cechy: ["19 linii MPK", "Pociągi z Radomska i do Radomska", "PKS", "Najbliższe przystanki", "Ulubione", "Bez logowania"],
-      ekrany: ["rozklad-ekran-przystanek.jpg", "rozklad-ekran-powroty.jpg", "rozklad-ekran-linia.jpg"],
+      ekrany: ["rozklad-ekran-przystanek.jpg?v=2", "rozklad-ekran-powroty.jpg?v=2", "rozklad-ekran-linia.jpg?v=2"],
       linki: []
     },
     {
@@ -116,7 +116,7 @@ window.PORTAL = {
       kolor: "#123f6d", kolor2: "#1c5a99",
       status: "dziala",
       cechy: ["35 aptek w Radomsku i powiecie", "Odległość od Ciebie", "Lekarz w nocy i w święta", "SOR i dentysta dyżurny", "Zadzwoń jednym dotknięciem", "Bez logowania"],
-      ekrany: ["czynne-ekran-teraz.jpg", "czynne-ekran-swieto.jpg", "czynne-ekran-lekarz.jpg"],
+      ekrany: ["czynne-ekran-teraz.jpg?v=2", "czynne-ekran-swieto.jpg?v=2", "czynne-ekran-lekarz.jpg?v=2"],
       linki: []
     },
     {
@@ -129,7 +129,7 @@ window.PORTAL = {
       kolor: "#2f3740", kolor2: "#4a5561",
       status: "dziala",
       cechy: ["12 domowych awarii", "Pogotowie: gaz, prąd, woda", "Telefony w okolicznych gminach", "Zawory i bezpieczniki w „Mój dom”", "Działa bez internetu", "Fachowcy wpisują się za darmo"],
-      ekrany: ["awaria-ekran-start.jpg?v=2", "awaria-ekran-gaz.jpg?v=2", "awaria-ekran-numery.jpg?v=2"],
+      ekrany: ["awaria-ekran-start.jpg?v=3", "awaria-ekran-gaz.jpg?v=3", "awaria-ekran-numery.jpg?v=3"],
       linki: [
         { t: "🔧 Jesteś fachowcem? Dodaj się", u: "https://awaria.radomskolastminute.pl/#fachowcy" }
       ]
@@ -157,7 +157,7 @@ window.PORTAL = {
       kolor: "#0f2038", kolor2: "#1173c7",
       status: "dziala",
       cechy: ["Sprawdza Twój adres", "Radomsko i powiat", "Dane PGE i PGK", "Dodaj do kalendarza", "Bez logowania"],
-      ekrany: ["prad-ekran-adres.jpg", "prad-ekran-ok.jpg", "prad-ekran-lista.jpg"],
+      ekrany: ["prad-ekran-adres.jpg?v=2", "prad-ekran-ok.jpg?v=2", "prad-ekran-lista.jpg?v=2"],
       linki: []
     }
     ,{

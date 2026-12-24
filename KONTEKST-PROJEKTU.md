@@ -2,7 +2,7 @@
 
 > **Dla AI / nowej sesji:** przeczytaj ten plik i README.md, zanim cokolwiek zmienisz. Po każdej zmianie zaktualizuj sekcję „Historia”. Bez sekretów w repo.
 
-Ostatnia aktualizacja: 2026-12-24 (sw.js `portal-v22-2026-12-24`)
+Ostatnia aktualizacja: 2026-12-24 (sw.js `portal-v23-2026-12-24`)
 
 ## Czym jest
 Jedna strona PWA, która łączy 11 aplikacji właściciela:
