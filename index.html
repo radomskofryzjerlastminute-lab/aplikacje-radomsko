@@ -20,7 +20,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="styl.css?v=6">
+<link rel="stylesheet" href="styl.css?v=7">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ItemList","name":"Aplikacje Radomsko Last Minute","itemListElement":[
 {"@type":"ListItem","position":1,"item":{"@type":"SoftwareApplication","name":"Last Minute Radomsko","url":"https://radomskolastminute.pl/","applicationCategory":"LifestyleApplication","operatingSystem":"Android, iOS, przeglądarka","offers":{"@type":"Offer","price":"0","priceCurrency":"PLN"}}},
@@ -44,16 +44,17 @@
     <p class="brand"><img src="ikona-192.png" alt="" width="34" height="34"> Radomsko Last Minute</p>
     <h1>Radomsko w telefonie</h1>
     <p class="lead">11 darmowych aplikacji dla Radomska i okolic. Bez reklam, bez zakładania kont.</p>
+    <button class="mk-pole" type="button" id="mkPole"><img src="minutek-stoi.webp" alt="" width="34" height="49"><span><b>Zapytaj Minutka</b><small>Np. otwarta apteka</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-5 16-3.500-6.500z"/></svg></button>
     <div class="hero-apps" id="heroApps"></div>
     <div class="powitanie">
       <div class="pow-l">
-        <p class="dymek">Cześć, jestem Minutek! 👋<br>Pokażę Ci, co dziś w Radomsku.</p>
+        <p class="dymek">Cześć, jestem Minutek! 👋<br>Zapytaj mnie o Radomsko.</p>
     <div class="hero-btns">
       <a class="btn gold" href="#dzis">☀️ Co dziś w Radomsku?</a>
       <button class="btn glass" type="button" id="btnInstall" hidden>📲 Dodaj do telefonu</button>
     </div>
       </div>
-      <button class="minutek" type="button" aria-label="Kotek Minutek – dotknij, podskoczy" onclick="var m=this;m.classList.remove('hop');void m.offsetWidth;m.classList.add('hop')"><picture><source media="(prefers-reduced-motion: reduce)" srcset="minutek-stoi.webp"><img src="minutek.webp" alt="" width="280" height="402"></picture></button>
+      <button class="minutek" type="button" id="mkKot" aria-label="Zapytaj Minutka"><picture><source media="(prefers-reduced-motion: reduce)" srcset="minutek-stoi.webp"><img src="minutek.webp" alt="" width="280" height="402"></picture></button>
     </div>
   </div>
 </header>
@@ -206,8 +207,9 @@
 </div>
 <div class="toast" id="toast" hidden></div>
 
-<script src="dane-portalu.js?v=21"></script>
+<script src="dane-portalu.js?v=22"></script>
 <script src="qrcode.js"></script>
-<script src="portal.js?v=12"></script>
+<script src="portal.js?v=13"></script>
+<script src="minutek.js?v=1"></script>
 </body>
 </html>

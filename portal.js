@@ -214,7 +214,7 @@
     $("smZmien").onclick = function () { smForm(a); };
   }
   function smieci() {
-    getWithFallback(Z.smieci, Z.smieciZapas).then(function (d) { SM = d; smRender(); }).catch(function () {
+    SM_P = getWithFallback(Z.smieci, Z.smieciZapas).then(function (d) { SM = d; smRender(); }).catch(function () {
       $("smBody").innerHTML = '<p>Nie udało się wczytać harmonogramu.</p><a class="btn" style="background:var(--sm)" href="https://smieci.radomskolastminute.pl/">Otwórz „Kiedy wywóz?”</a>';
     });
   }
@@ -252,18 +252,19 @@
   function wydarzenia() {
     $("wydMiasta").onclick = function (ev) { var b = ev.target.closest("[data-m]"); if (!b) return; miasto = b.getAttribute("data-m"); ls("portal_miasto", miasto); wydRender(); };
     wydRender();
-    getWithFallback(Z.wydarzenia, Z.wydarzeniaZapas).then(function (d) { EV = d.events || []; wydRender(); }).catch(function () {
+    EV_P = getWithFallback(Z.wydarzenia, Z.wydarzeniaZapas).then(function (d) { EV = d.events || []; wydRender(); }).catch(function () {
       $("wydBody").innerHTML = '<p>Nie udało się wczytać wydarzeń.</p>';
     });
   }
 
   /* ================= WOLNE TERMINY (Last Minute) ================= */
   var BR = { fryzjer: "✂️", uroda: "💅", masaz: "💆", stomatolog: "🦷" };
+  var LM_DANE = null, LM_P = null, SM_P = null, EV_P = null;
   function lastMinute() {
     if (!Z.supabaseUrl || !Z.supabaseKey) return lmFallback();
     var H = { apikey: Z.supabaseKey };
     var base = Z.supabaseUrl.replace(/\/$/, "") + "/rest/v1/";
-    Promise.all([
+    LM_P = Promise.all([
       getJSON(base + "salons?select=*&approved=eq.true", 9000, H),
       getJSON(base + "slots?select=*&date=gte." + TODAY + "&order=date.asc,time.asc&limit=500", 9000, H)
     ]).then(function (r) {
@@ -274,6 +275,7 @@
         if (x.date === TODAY && x.time && String(x.time).slice(0, 5) < now) return false;
         return true;
       });
+      LM_DANE = { s: sal, l: sl };
       var dzis = sl.filter(function (x) { return x.date === TODAY; }).length;
       var jutro = sl.filter(function (x) { return x.date === addDays(TODAY, 1); }).length;
       /* liczby pokazujemy tylko, gdy są większe od zera */
@@ -463,6 +465,17 @@
 
   hero(); porada(); apps(); salony(); galeria(); nowosci(); kawaPolec(); install(); tabbar();
   smieci(); wydarzenia(); lastMinute();
+
+  /* Dane i funkcje dla „Zapytaj Minutka” (minutek.js) */
+  function gotowe(p, f) { return Promise.resolve(p).then(function () { var x = f(); if (!x) throw new Error("brak danych"); return x; }); }
+  window.PORTAL_API = {
+    esc: esc, getJSON: getJSON, smieci: function () { return SM; }, gmina: smGmina, adres: smAdr, miejsce: smFind, potrzebaNr: needsNumber, terminy: scheduleFor, numerNa: numMatch,
+    odpad: function (f) { return FR[f] || { n: f, ic: "🗑️" }; },
+    zapamietaj: function (a) { ls("portal_smieci", JSON.stringify(a)); if (SM) smRender(); },
+    smieciGotowe: function () { return gotowe(SM_P, function () { return SM; }); },
+    wydarzeniaGotowe: function () { return gotowe(EV_P, function () { return EV; }); },
+    terminyLm: function () { return gotowe(LM_P, function () { return LM_DANE; }); }
+  };
 
   if ("serviceWorker" in navigator && location.protocol === "https:" && /radomskolastminute\.pl$|github\.io$/.test(location.hostname)) {
     navigator.serviceWorker.register("sw.js").catch(function () { });

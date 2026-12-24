@@ -274,6 +274,7 @@ window.PORTAL = {
      Najnowsze NA GÓRZE. data w formacie RRRR-MM-DD.
      Osoba, która była już na stronie, zobaczy przy nowych wpisach znaczek „NOWE”. */
   nowosci: [
+    { data: "2026-12-24", app: "wszystkie", t: "Zapytaj Minutka", o: "Napisz krótkie pytanie, a kotek poszuka odpowiedzi: apteka, śmieci, pociąg, wydarzenia." },
     { data: "2026-12-24", app: "zguby", t: "Nowa aplikacja: Zguby i zwierzaki", o: "Dodaj ogłoszenie o zaginionym zwierzaku albo znalezionej rzeczy. Bez zakładania konta." },
     { data: "2026-12-24", app: "fachowcy", t: "Nowa aplikacja: Fachowcy", o: "Wolne terminy mechaników, ekip remontowych i innych. Fachowcy dodają się za darmo." },
     { data: "2026-12-24", app: "spacer", t: "Nowa aplikacja: Spacer z Minutkiem", o: "Gra miejska dla dzieci. 8 zagadek po centrum Radomska i dyplom na mecie." },
