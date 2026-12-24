@@ -175,6 +175,19 @@ window.PORTAL = {
         { t: "🔧 Masz firmę? Dodaj się", u: "https://fachowcy.radomskolastminute.pl/#konto" }
       ]
     }
+    ,{
+      id: "zguby",
+      nazwa: "Zguby i zwierzaki",
+      haslo: "Zaginiony kot lub pies, zgubione i znalezione rzeczy",
+      opis: "Dodaj ogłoszenie ze zdjęciem albo sprawdź, czy ktoś już znalazł Twoją zgubę. W zakładce „Co robić?” jest telefon do schroniska. Każde ogłoszenie sprawdzamy przed publikacją.",
+      adres: "https://zguby.radomskolastminute.pl/",
+      ikona: "ikona-zguby.png",
+      kolor: "#4a2a8c", kolor2: "#6f45c4",
+      status: "dziala",
+      cechy: ["Zwierzaki i rzeczy", "Ze zdjęciem", "Bez zakładania konta", "Telefon do schroniska", "Radomsko i okolice"],
+      ekrany: ["zguby-ekran-lista.jpg", "zguby-ekran-dodaj.jpg", "zguby-ekran-corobic.jpg"],
+      linki: []
+    }
     /* PRZYKŁAD nowej aplikacji. Żeby go włączyć, usuń linię z ukośnikiem
        i gwiazdką nad przykładem oraz linię z gwiazdką i ukośnikiem pod nim.
     ,{
@@ -241,6 +254,7 @@ window.PORTAL = {
     { typ: "film", app: "salony", t: "Twój salon też musi tu być", plik: "https://radomskolastminute.pl/film-zglos-salon.mp4", okladka: "lm-zglos.jpg", pion: true },
     /* --- GRAFIKI: tylko gotowe do udostępnienia --- */
     { typ: "grafika", app: "wszystkie", t: "Radomsko w telefonie – wszystkie aplikacje", plik: "og-portal.jpg?v=4" },
+    { typ: "grafika", app: "zguby", t: "Zguby i zwierzaki – post", plik: "zguby-post.jpg", pion: true },
     { typ: "grafika", app: "fachowcy", t: "Fachowcy – post", plik: "fachowcy-post.jpg", pion: true },
     { typ: "grafika", app: "spacer", t: "Spacer z Minutkiem – post", plik: "spacer-post.jpg", pion: true },
     { typ: "grafika", app: "prad", t: "Brak prądu lub wody – post", plik: "prad-post.jpg", pion: true },
@@ -260,6 +274,7 @@ window.PORTAL = {
      Najnowsze NA GÓRZE. data w formacie RRRR-MM-DD.
      Osoba, która była już na stronie, zobaczy przy nowych wpisach znaczek „NOWE”. */
   nowosci: [
+    { data: "2026-12-24", app: "zguby", t: "Nowa aplikacja: Zguby i zwierzaki", o: "Dodaj ogłoszenie o zaginionym zwierzaku albo znalezionej rzeczy. Bez zakładania konta." },
     { data: "2026-12-24", app: "fachowcy", t: "Nowa aplikacja: Fachowcy", o: "Wolne terminy mechaników, ekip remontowych i innych. Fachowcy dodają się za darmo." },
     { data: "2026-12-24", app: "spacer", t: "Nowa aplikacja: Spacer z Minutkiem", o: "Gra miejska dla dzieci. 8 zagadek po centrum Radomska i dyplom na mecie." },
     { data: "2026-12-24", app: "prad", t: "Nowa aplikacja: Brak prądu lub wody", o: "Sprawdź, czy PGE zapowiedziało wyłączenie pod Twoim adresem." },
