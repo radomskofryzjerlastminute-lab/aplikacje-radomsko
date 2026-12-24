@@ -405,11 +405,12 @@
     ["wydarzenia", new RegExp(KAT.map(function (x) { return x[1].source; }).join("|")), wydarzenia],
     ["", /dodac do (telefon|ekran)|zainstal|na ekran/, prosto("W aplikacji dotknij „Dodaj do telefonu”. Pokażę wtedy, co nacisnąć. Bez sklepu i bez zakładania konta.", BAZA + "#aplikacje", "Nasze aplikacje")],
     ["", /kto (cie|to) (zrobil|stworzyl)|kontakt|napisac do was|zglosic blad/, prosto('Napisz do nas: <a href="mailto:kontakt@radomskolastminute.pl">kontakt@radomskolastminute.pl</a>')],
-    ["", /kim jestes|kto ty|co (umiesz|potrafisz)|\bpomoc\b|sztuczn\w* intelig|\bai\b|jestes robot/, function () { return Promise.resolve(odp("Jestem Minutek, kotek z Radomska. Szukam odpowiedzi w naszych aplikacjach. Nie jestem sztuczną inteligencją, więc pytaj krótko.", [], "", START)); }],
+    ["", /kim jestes|kto ty|co (umiesz|potrafisz)|\bpomoc\b|sztuczn\w* intelig|\bai\b|jestes robot/, function () { return Promise.resolve(odp("Jestem Minutek, kotek z Radomska. Szukam odpowiedzi w naszych aplikacjach. Nie jestem sztuczną inteligencją, więc pytaj krótko.", [], "", start())); }],
     ["", /pogod|deszcz|temperatur/, prosto("Pogody nie znam. Zapytaj mnie o coś innego.", "", "", START)],
     ["", /^(dziek|dzieki|super|fajn|ok\b|spoko)/, prosto("Miau, proszę bardzo! 🐾")],
-    ["", /^(czesc|hej|hejka|siema|witaj|witam|dzien dobry|dobry wieczor|halo|miau)/, function () { return Promise.resolve(odp("Miau! W czym pomóc?", [], "", START)); }]
+    ["", /^(czesc|hej|hejka|siema|witaj|witam|dzien dobry|dobry wieczor|halo|miau)/, function () { return Promise.resolve(odp("Miau! W czym pomóc?", [], "", start())); }]
   ];
+  var APKA = (/(\w+)\.radomskolastminute\.pl$/.exec(location.hostname) || [])[1] || window.MINUTEK_APP;
   /* Podpowiedzi: w każdej aplikacji tylko jej temat (tak chce właściciel). W portalu ogólne. */
   var START = {
     smieci: ["Kiedy śmieci?", "Kiedy bio?", "Kiedy szkło i plastik?", "Kiedy popiół?", "Kiedy gabaryty?"],
@@ -421,7 +422,127 @@
     fachowcy: ["Mechanik", "Hydraulik", "Elektryk", "Remont", "Malarz", "Naprawa pralki"],
     zguby: ["Zaginął mi pies", "Zaginął mi kot", "Zgubiłem klucze", "Znalazłem portfel"],
     spacer: ["Gdzie zaczyna się spacer?", "Ile trwa spacer?", "Co jest na mecie?"]
-  }[(/(\w+)\.radomskolastminute\.pl$/.exec(location.hostname) || [])[1] || window.MINUTEK_APP] || ["Otwarta apteka", "Kiedy śmieci?", "Co robić w weekend?", "Pociąg do Częstochowy", "Brak prądu", "Wolny fryzjer", "Lekarz w nocy"];
+  }[APKA] || ["Otwarta apteka", "Kiedy śmieci?", "Co robić w weekend?", "Pociąg do Częstochowy", "Brak prądu", "Wolny fryzjer", "Lekarz w nocy"];
+
+  /* Kto pyta: konta mają tylko fachowcy („Fachowcy” i „Mam awarię”). Sprawdzamy samo zalogowanie, bez czytania danych. */
+  function fachowiecZalogowany() { if (!/^(fachowcy|awaria)$/.test(APKA)) return false; try { return Object.keys(localStorage).some(function (k) { return /^sb-.*-auth-token$/.test(k); }); } catch (x) { return false; } }
+  var STARTF = { fachowcy: ["Dodaj wolny termin", "Zlecenia od klientów", "Mam urlop", "Zmień mój wpis", "Termin zajęty"], awaria: ["Mam urlop", "Zmień mój wpis", "Zmień hasło", "Nie ma prądu", "Nie ma wody"] };
+  function start() { return fachowiecZalogowany() ? STARTF[APKA] : START; }
+
+  /* ================= WIEDZA O KAŻDEJ APLIKACJI =================
+     [warunek, odpowiedź, odnośnik (opcjonalnie), nazwa odnośnika, "f" = tylko dla zalogowanego fachowca]
+     Treści muszą zgadzać się z Pomocą w aplikacji. */
+  var WLOG = "Najpierw zaloguj się w zakładce „Dla fachowca”. Potem: ", WIEDZA = {
+    smieci: [
+      [/(ile|jak\w*) .*(kosztuj|plac|oplat|stawk)|oplat\w* za (smiec|odpad)|cen\w* (smiec|wywoz)/, "Opłatę ustala każda gmina, płaci się miesięcznie od osoby. Kwoty są w zakładce „Pomoc”, w części „Ile kosztuje wywóz śmieci?”."],
+      [/przypomn|powiadom|alarm/, "Wybierz gminę i ulicę, a potem dotknij „Przypomnij”. Telefon zapisze terminy w kalendarzu i da znać, na przykład dzień wcześniej o 20:00."],
+      [/(o ktorej|do ktorej|kiedy|gdzie) (mam |trzeba )?(wystaw|postaw)|wystawic (kosz|worek|worki|kubel|pojemnik)/, "Wystaw pojemniki i zawiązane worki przed posesję w dniu wywozu. W Radomsku i większości gmin do 6:00. Godzinę dla Twojej gminy pokazujemy przy terminie."],
+      [/gruz|budowlan|styropian|karton gips|pszok|remontow/, "Gruz, płytki i styropian budowlany oddasz bezpłatnie w PSZOK swojej gminy. Dla Radomska: Płoszów, ul. Jeżynowa 40."],
+      [/(jaki|ktory|ktorego|jakiego|jakim|kolor) (kolor\w* )?(work|pojemnik|kosz)|kolor\w* work|gdzie wyrzuc/, "Zmieszane: czarny. Plastik i metal: żółty. Papier: niebieski. Szkło: zielony. Bio: brązowy. Popiół: szary."],
+      [/(zglos|zamow)\w* .*(gabaryt|mebl|elektro|opon)|(gabaryt|mebl|elektro|opon)\w* .*(zglos|zamow)/, "Gabaryty odbierają zwykle po zgłoszeniu, najpóźniej dzień wcześniej do 14:00. Zgłoszenie przyjmuje firma odbierająca odpady albo urząd gminy."],
+      [/\bblok(u|ach)?\b|wspolnot|altan/, "W bloku śmieci wyrzucasz do altanki, a terminów pilnuje zarządca. W Radomsku pokazujemy też odbiór mebli sprzed bloków: „Mieszkasz w bloku?”."],
+      [/nie ma (mojej|mojego|na liscie)|brak\w* (mojej|mojego)|moja wies/, "Są wszystkie gminy powiatu radomszczańskiego oraz Kłomnice i Kruszyna. Sprawdź, czy wybrana jest właściwa gmina, albo dotknij „Wolisz wpisać nazwę?” i podaj początek nazwy."],
+      [/skad .*(termin|dane|harmonogram)|aktualn|czy .*pewne/, "Terminy bierzemy z harmonogramów gmin i firm odbierających odpady. Gdy coś się nie zgadza, ważny jest harmonogram ogłoszony przez gminę."]],
+    wydarzenia: [
+      [/przypomn|kalendarz|powiadom/, "Otwórz wydarzenie i dotknij „Przypomnij”. Trafi do kalendarza w telefonie z alarmem."],
+      [/(zapis\w*|ulubion\w*|gwiazdk\w*)/, "Gwiazdka przy wydarzeniu zapisuje je na tym telefonie. Znajdziesz je w zakładce „Zapisane”."],
+      [/(zglos|dodac|dodaj|wpisac|opublik|usun)\w* .*(wydarzen|imprez|koncert)|organizuj/, "Dotknij zakładki „Dodaj” i wypełnij formularz. Potrzebny jest link do ogłoszenia organizatora. Błąd lub usunięcie zgłoś na kontakt@radomskolastminute.pl."],
+      [/(kup|zarezerw|gdzie)\w* .*bilet|bilet\w* kup/, "Biletów nie sprzedajemy. Otwórz wydarzenie, a zobaczysz szczegóły i link do organizatora."],
+      [/odleglos|jak daleko|blisko mnie|w poblizu/, "W zakładce Start ustaw, skąd liczyć odległość. Lokalizacja zostaje w telefonie."],
+      [/skad .*(wydarzen|dane|info)/, "Z oficjalnych stron instytucji kultury, sportu i urzędów w Radomsku, Bełchatowie, Piotrkowie i Częstochowie. Szczegóły sprawdź u organizatora."]],
+    rozklad: [
+      [/na zywo|spozni|opozni|gdzie (jest|jedzie) (autobus|pociag)/, "Pokazuję godziny z rozkładu, a nie położenie na żywo. O opóźnieniach powie przewoźnik."],
+      [/(ile|cen|gdzie|jak)\w* .*bilet|bilet\w* (mpk|ulgow|miesieczn|kosztuj)|^bilety$/, "Ceny i rodzaje biletów są w zakładce „Bilety”.", "#bilety=", "Bilety"],
+      [/(powrot|z powrotem|wroc)\w* .*pks|pks .*(powrot|wroc)|prywatn\w* bus/, "Nie mamy powrotów PKS Radomsko ani prywatnych busów. Zapytaj o nie przewoźnika."],
+      [/\blini[aei]\b/, "Wszystkie linie MPK z trasami są w zakładce „Linie”.", "#linie=", "Linie MPK"],
+      [/skad .*(godzin|dane|rozklad)|aktualn/, "To godziny z rozkładów przewoźników. Przed ważną podróżą sprawdź ich komunikaty."]],
+    awaria: [
+      [/zawor|bezpiecznik|moj dom|zapisz numer|polis/, "W „Mój dom” zapiszesz, gdzie są zawory i bezpieczniki oraz ważne telefony. Dane zostają tylko w tym telefonie.", "#dom", "Mój dom"],
+      [/(wazne|wszystkie) numer|spoldzielni|administracj/, "Numery pogotowia, spółdzielni i wodociągów w gminach są w zakładce „Numery”.", "#numery-tel", "Ważne numery"],
+      [/urlop|niedostepn|ukry\w* (moj )?wpis|nie odbieram/, "W swoim wpisie wybierz „Niedostępny”. Wpis zniknie z listy, dopóki nie wrócisz na „Dostępny”.", "#konto", "Twój wpis", "f"],
+      [/(zmien|popraw|edyt)\w* .*(wpis|telefon|numer|godzin|opis|branz)/, "W swoim wpisie dotknij „Zmień wpis”.", "#konto", "Twój wpis", "f"],
+      [/(zmien|zmian)\w* .*hasl/, "W swoim wpisie rozwiń „Zmień hasło”.", "#konto", "Twój wpis", "f"],
+      [/(usun|skasow|zlikwid|zrezygn)\w* .*(kont|wpis)/, "W swoim wpisie rozwiń „Usuń konto”. Wpis i konto znikną od razu i nie da się tego cofnąć.", "#konto", "Twój wpis", "f"],
+      [/jestem (fachow|hydraul|elektr|slusarz|majstr)|(zostac|dolaczyc|zapisac sie|dodac sie|zarejestr|zaloz)\w*|dodac (moj|swoj|firm)/, "Załóż konto i wpisz telefon, branżę i zasięg. Po sprawdzeniu numeru pokażemy wpis. Bez opłat i prowizji.", "#konto", "Załóż konto"],
+      [/(nie pamiet|zapomnial)\w* hasl/, "Napisz na kontakt@radomskolastminute.pl i podaj swój login."],
+      [/zalogow|logowan/, "Fachowiec loguje się tutaj. Mieszkańcy nie potrzebują konta.", "#konto", "Zaloguj się"]],
+    czynne: [
+      [/najbliz|blisko mnie|odleglos|w poblizu/, "W zakładce „Teraz” włącz położenie, a pokażę, co jest najbliżej. Położenie nie wychodzi z telefonu.", "#z-teraz", "Czynne teraz"],
+      [/skad .*(dane|godzin)|czy .*pewne|aktualn/, "Apteki: Rejestr Aptek. Lekarz i SOR: strona szpitala. Dentysta: wykaz NFZ. Przed wyjazdem zadzwoń, bo godziny mogą się zmienić."]],
+    prad: [
+      [/przypomn|powiadom|alarm/, "Wpisz swój adres i dotknij „Sprawdź”. Przy zapowiedzianej przerwie dodasz przypomnienie do kalendarza.", "#z-adres", "Mój adres"],
+      [/skad .*(dane|info)|czy .*pewne|aktualn/, "Prąd: wykaz PGE Dystrybucja, pobierany przy każdym otwarciu. Woda i ciepło: aktualności PGK Radomsko. Nagłej awarii nikt nie zapowie."],
+      [/wod\w* .*(gmin|wsi|wies)|(gmin|wies|wsi)\w* .*wod/, "Komunikaty o wodzie dotyczą miasta Radomska. W innych gminach zapytaj urząd gminy."]],
+    fachowcy: [
+      [/(usun|zrezygn|rezygn|anul|wycof|zamkn|odwol|skasow)\w* .*(zlecen|ogloszen|prosb)|zlecen\w* .*(nieaktualn|zalatwion)/, "Otwórz link, który dostałeś po wysłaniu zlecenia, i dotknij „Załatwione, usuń zlecenie”. Bez tego zniknie samo po 14 dniach."],
+      [/(dodac|dodaj|wystaw|opisac|zlozyc|wyslac|nowe|napisac)\w* .*zlecen|jak .*zlecen\w* dod/, "Wybierz branżę, opisz pracę i podaj telefon. Fachowcy z tej branży zobaczą zlecenie i oddzwonią. Zniknie po 14 dniach.", "#zlecenie", "Opisz zlecenie"],
+      [/kto (widzi|zobaczy|zna)|czy .*(widoczn|widac).*(numer|telefon)|moj\w* (numer|telefon) .*(widoczn|widac)/, "Twój telefon ze zlecenia widzą tylko sprawdzeni fachowcy z wybranej branży i administrator. Telefon we wpisie fachowca jest publiczny."],
+      [/(dodac|dodaj|wpisac|wpisz|opublik|wystaw|mam)\w* .*(woln\w* )?(termin|okienk)|jak .*termin\w* dod/, "Wybierz dzień i godziny w „Dodaj wolny termin” i opublikuj. Klient dzwoni prosto do Ciebie.", "#konto", "Dla fachowca", "f"],
+      [/(termin\w*|juz) .*zajet|zajet\w* .*termin|(usun|zdjac|skasow)\w* .*termin/, "Przy swoim terminie dotknij „Zajęty”, a zniknie z listy.", "#konto", "Dla fachowca", "f"],
+      [/urlop|ukry\w* (moj )?wpis|nie przyjmuj|niedostepn/, "Wyłącz „Widoczny dla klientów”. Po urlopie włącz z powrotem.", "#konto", "Dla fachowca", "f"],
+      [/pilne|od reki|na dzis\b/, "Włącz „Przyjmę dziś pilne zlecenie”. Wyłączy się samo o północy.", "#konto", "Dla fachowca", "f"],
+      [/zlecenia (od )?(klient)?|(gdzie|pokaz|sa|nowe) .*zlecen/, "Zlecenia od klientów z Twojej branży są w zakładce „Dla fachowca”, pod Twoimi terminami.", "#konto", "Dla fachowca", "f"],
+      [/(zmien|popraw|edyt)\w* .*(wpis|telefon|numer|godzin|opis|branz)/, "Na dole zakładki „Dla fachowca” dotknij „Zmień wpis”. Możesz mieć od 1 do 5 branż.", "#konto", "Dla fachowca", "f"],
+      [/czeka na sprawdz|(nie widac|nie widza|kiedy pokaz)\w*/, "Nowy wpis najpierw sprawdzamy telefonicznie, dopiero potem widzą go klienci. Terminy możesz dodawać już teraz.", "#konto", "Dla fachowca", "f"],
+      [/(usun|skasow|zlikwid|zrezygn|rezygn)\w* .*kont/, "Wpis usuniesz na dole zakładki „Dla fachowca”. Całe konto usuniesz w aplikacji „Mam awarię!”, bo jest wspólne.", "https://awaria.radomskolastminute.pl/#konto", "Mam awarię!", "f"],
+      [/(usun|skasow|zrezygn)\w* .*wpis/, "Na dole zakładki „Dla fachowca” dotknij „Usuń mój wpis”.", "#konto", "Dla fachowca", "f"],
+      [/jestem (fachow|mechan|hydraul|elektr|majstr|malarz)|(zostac|dolaczyc|zapisac sie|dodac sie|zarejestr|zaloz)\w*|dodac (moj|swoj|firm)|reklam/, "Załóż konto w zakładce „Dla fachowca” i uzupełnij wpis. Zadzwonimy, żeby sprawdzić numer, i pokażemy Cię klientom. Bez opłat i prowizji.", "#konto", "Dla fachowca"],
+      [/(nie pamiet|zapomnial)\w* hasl/, "Napisz na kontakt@radomskolastminute.pl i podaj swój login."],
+      [/(zmien|zmian)\w* .*hasl/, "Hasło zmienisz w aplikacji „Mam awarię!”, w swoim wpisie. Konto jest wspólne.", "https://awaria.radomskolastminute.pl/#konto", "Mam awarię!", "f"],
+      [/zalogow|logowan|wylog/, "Fachowiec loguje się i wylogowuje w zakładce „Dla fachowca”. Klient nie potrzebuje konta.", "#konto", "Dla fachowca"]],
+    zguby: [
+      [/(usun|zrezygn|rezygn|anul|wycof|zamkn|skasow|popraw|przedluz|zmien)\w* .*(ogloszen|wpis|zguby)|(znalazl|odnalaz)\w* sie|\bsie (znalazl|odnalazl)|juz (jest|wrocil)/, "Otwórz swój link, który dostałeś po wysłaniu ogłoszenia. Oznaczysz nim „Odnalezione”, przedłużysz albo usuniesz ogłoszenie."],
+      [/(zgubil|nie mam|gdzie jest|stracil)\w* .*link/, "Napisz na kontakt@radomskolastminute.pl i podaj tytuł ogłoszenia. Bez tego zniknie samo po 30 dniach."],
+      [/(dodac|dodaj|wystaw|napisac|zamiesc|nowe)\w* .*ogloszen/, "Wybierz, co się stało, podaj miejsce, datę i telefon. Zdjęcie bardzo pomaga. Bezpłatnie i bez konta.", "#z-dodaj", "Dodaj ogłoszenie"],
+      [/(dlaczego|czemu|kiedy|nie) .*(widac|widze|pojawi|ukaze|opublik)/, "Każde ogłoszenie najpierw sprawdzamy, dopiero potem je widać."],
+      [/jak dlugo|ile dni|kiedy zniknie|wygasa/, "Ogłoszenie jest widoczne 30 dni. Możesz je przedłużyć swoim linkiem."],
+      [/oszust|blik|przelew|zaplac\w* z gory|okup/, "Nie płać z góry za „odnalezienie”. Oszuści dzwonią do osób, które dały ogłoszenie, i proszą o przelew lub kod BLIK."],
+      [/schronisk/, 'Schronisko w Radomsku, ul. Spacerowa 118, w godzinach pracy: <a href="tel:+48501272431">501 272 431</a>, <a href="tel:+48515866954">515 866 954</a>.', "#z-corobic", "Co robić?"],
+      [/bezdomn|blaka|bezpansk/, 'W Radomsku zgłoś to do Urzędu Miasta: <a href="tel:+48446810000">44 681 00 00</a>. Schronisko przyjeżdża na jego zlecenie. Poza miastem zadzwoń do urzędu swojej gminy.', "#z-corobic", "Co robić?"],
+      [/biuro rzeczy|(oddac|zaniesc|zwrocic)\w* .*(rzecz|portfel|klucz|znalez)|dowod|prawo jazdy/, 'Rzeczy przyjmuje Biuro Rzeczy Znalezionych, ul. Leszka Czarnego 22, I piętro, <a href="tel:+48446858925">44 685 89 25</a>. Dowód, kartę lub prawo jazdy oddaj na policję albo do urzędu.', "#z-corobic", "Co robić?"]],
+    spacer: [
+      [/przerw|dokoncz|innego dnia/, "Możesz przerwać i dokończyć innego dnia. Telefon pamięta, które zagadki są zrobione."],
+      [/internet|offline|zasieg/, "Po pierwszym otwarciu spacer działa też bez internetu."],
+      [/od nowa|zacznij jeszcze|wyczysc|drugi raz/, "W zakładce „Dla rodzica” dotknij „Zacznij spacer od nowa”.", "#z-pomoc", "Dla rodzica"],
+      [/dyplom/, "Po ostatniej zagadce wpisz imię i zapisz dyplom.", "#z-dyplom", "Dyplom"],
+      [/\bmap[aey]\b|gdzie (sa|jest) (przystan|zagad)/, "Wszystkie przystanki są w zakładce „Mapa”.", "#z-trasa", "Mapa"],
+      [/bezpieczn|sam\w* (isc|pojsc)|ile lat|jaki wiek/, "Dzieci idą z dorosłym, bo trasa przechodzi przez ulice. Zagadki czytajcie dopiero na chodniku."]]
+  };
+  /* w portalu tylko pytania, które jasno wskazują jedną aplikację */
+  var WSPOLNE = [
+    [/prywatn|podsluch|nagryw|kto (to )?(slyszy|slucha|widzi moje pyt)|gdzie (ida|trafiaja) (pytani|dane)|moje dane/, "Napisane pytania zostają w Twoim telefonie i nigdzie ich nie zapisujemy. Głos zamienia na tekst przeglądarka, na przykład przez serwery Google lub Apple."],
+    [/(ile|czy) .*(aplikacj\w* .*(kosztuj|platn|darmow)|(kosztuj|platn|darmow)\w* .*aplikacj)|czy (to )?(jest )?(platne|darmowe|za darmo)|^ile to kosztuje$|cos kosztuje/, "Nasze aplikacje są darmowe i bez reklam."],
+    [/(musz|trzeba|potrzeb)\w* .*(kont|rejestr|zalog)|bez (konta|rejestracji)/, "Nie potrzebujesz konta. Zakładają je tylko fachowcy i salony, a klient dopiero wtedy, gdy rezerwuje wizytę w aplikacji."],
+    [/(ciemn|jasn)\w* (tryb|motyw|tlo)|zmien\w* (wyglad|kolor)/, "Aplikacje dopasowują się do ustawień telefonu. Jeśli aplikacja ma przycisk palety, wygląd zmienisz nim na górze ekranu."]
+  ];
+  function wiedza(q) {
+    var l = WIEDZA[APKA] || [], i, x, f = fachowiecZalogowany(); if (!APKA || !WIEDZA[APKA]) ["zguby", "fachowcy"].forEach(function (n) { WIEDZA[n].forEach(function (y) { if (/ogloszen|zlecen/.test(q) && y[0].test(q) && y[4] !== "f") l = l.concat([y.slice(0, 2).concat(y[2] && y[2][0] === "#" ? [(n === "zguby" ? U.zguby : U.fach) + y[2], y[3]] : [y[2], y[3]])]); }); });
+    for (i = 0; i < l.length; i++) if (l[i][0].test(q)) { x = l[i]; return odp((x[4] === "f" && !f ? WLOG + x[1].charAt(0).toLowerCase() + x[1].slice(1) : x[1]), [], x[2] ? link(x[2][0] === "#" ? location.origin + location.pathname + x[2] : x[2], x[3]) : "", x[4] === "f" && !f ? [] : []); }
+    for (i = 0; i < WSPOLNE.length; i++) if (WSPOLNE[i][0].test(q)) return odp(WSPOLNE[i][1]);
+    return null;
+  }
+
+  /* ---- grzecznościowe wstępy: „chciałbym”, „czy możesz mi powiedzieć”… ---- */
+  function bezWst(q) {
+    var p, s = q; do { p = s; s = s.replace(/^(a|no|to|ale|hej|czesc|dzien dobry|minutku?|prosze( cie)?|przepraszam|sluchaj)( mi)? (?=\S)/, "").replace(/^(czy )?(mozesz|moglbys|moglabys|potrafisz|umiesz|wiesz)( mi)? (?=\S)/, "").replace(/^(chce|chcialbym|chcialabym|chcialam|chcialem|musze|potrzebuje|interesuje mnie)( sie)? (?=\S)/, "").replace(/^(powiedz|powiedziec|podpowiedz|sprawdz|sprawdzic|zobacz|zobaczyc|dowiedziec sie|wiedziec|pokaz|pokazac|znajdz|znalezc)( mi)? (?=\S)/, ""); } while (s !== p);
+    return s;
+  }
+  /* ---- polecenia dotyczące poprzedniej odpowiedzi ---- */
+  var LAST = null;
+  function wyjmij(sel) { if (!LAST) return []; var d = document.createElement("div"); d.innerHTML = LAST.h; return [].map.call(d.querySelectorAll(sel), function (x) { return x.outerHTML; }).filter(function (x, i, l) { return l.indexOf(x) === i; }); }
+  function polecenie(q) {
+    var a, d;
+    if (/^(to )?(zrob|zrobic|zalatw|zalatwic|umow|zadzwon|zadzwonic|zamow|zglos)( to| tam| do nich| mnie)?( za mnie| dla mnie)?$/.test(q)) { a = wyjmij("a.mk-tel, a.mk-link").slice(0, 4); return a.length ? odp("Tego nie zrobię za Ciebie, ale wystarczy jedno dotknięcie:", [], '<div class="mk-dol">' + a.join("") + "</div>") : odp("Powiedz, czego potrzebujesz, na przykład:", [], "", start()); }
+    if (/^(otworz|pokaz|przejdz|wejdz|wiecej|dalej)( to| tam| aplikacje| wiecej| wszystk\w*)?$/.test(q)) { a = wyjmij("a.mk-link").slice(0, 2); if (a.length) return odp("Proszę:", [], a.join("")); }
+    if (/^(podaj |jaki (to |jest )?)?(numer|telefon)( do nich| telefonu)?$/.test(q)) { a = wyjmij('a[href^="tel:"]').slice(0, 4); if (a.length) return odp("Dotknij, żeby zadzwonić:", [], '<div class="mk-dol">' + a.join("") + "</div>"); }
+    if (/^(powtorz|jeszcze raz|co mowiles)$/.test(q) && LAST) return LAST;
+    if (/^(zapamietaj|zapisz)( (moj|ten|to))?( adres)?$/.test(q)) {
+      a = wyjmij("[data-zap]")[0]; if (a) { d = document.createElement("div"); d.innerHTML = a; var ad = JSON.parse(d.firstChild.dataset.zap); A.zapamietaj(ad); return odp("Zapamiętane na tym telefonie: <b>" + e(gdzie(ad)) + "</b>."); }
+      if (/^(smieci|prad|aplikacje)?$/.test(APKA || "")) return czekaj("smieci", "Podaj ulicę i numer, na przykład „Reymonta 12”. Potem dotknij „Zapamiętaj ten adres”.");
+    }
+    if (/^(zmien|zmienic|popraw|inny|nowy|podaj)( moj| nowy| inny)? adres$/.test(q)) return czekaj("smieci", "Podaj nową ulicę i numer. Potem dotknij „Zapamiętaj ten adres”.");
+    return null;
+  }
 
   /* literówki: jedno złe, brakujące, dodatkowe albo przestawione znaki w ważnych słowach */
   var SLOWA = "apteka apteki lekarz dentysta weterynarz smieci wywoz gabaryty popiol pociag autobus fryzjer kosmetyczka paznokcie masaz koncert wystawa spektakl wydarzenia weekend mechanik hydraulik elektryk remont szpital awaria kaloryfer spacer kalorie zaginal zgubilem".split(" ");
@@ -436,8 +557,12 @@
   var OST = null, CZEKA = null;
   function czekaj(t, tx, ul, f) { CZEKA = { t: t, u: ul || "", f: f ? " " + f[0] : "" }; return odp(tx); }
   function wgId(id) { return TEMATY.filter(function (x) { return x[0] === id; })[0]; }
-  function odpowiedz(tekst) {
-    var q = norm(tekst), T = temat(q), c = CZEKA; CZEKA = null;
+  var PILNE = 8; /* pierwsze tematy to zagrożenie życia: zawsze najpierw i na całym zdaniu, bez skracania */
+  function odpowiedz(tekst) { return odpowiedz0(tekst).then(function (o) { if (o && !o.c) LAST = o; return o; }); }
+  function odpowiedz0(tekst) {
+    var q = norm(tekst), T = temat(q), c = CZEKA, w; CZEKA = null;
+    if (T && TEMATY.indexOf(T) < PILNE) { OST = null; return T[2](q); }
+    q = bezWst(q) || q; if (!(c && /\d/.test(q))) { if ((w = polecenie(q))) return Promise.resolve(w); if ((w = wiedza(q))) { OST = null; return Promise.resolve(w); } } T = temat(q);
     if (!T) { var p = popraw(q); if ((T = temat(p))) q = p; }
     /* odpowiedź na moje pytanie o adres albo numer */
     if (c && !T && (/\d/.test(q) || (q.split(" ").length < 4 && !/\b(gdzie|kto|ile|jak|czy|co|kup\w*)\b/.test(q)))) { var pe = c.u ? norm(c.u) + " " + q.replace(/^(nr|numer) /, "").replace(/^(\d+) ([a-z])$/, "$1$2") : q; OST = { t: c.t, q: "" }; return wgId(c.t)[2](pe + c.f); }
@@ -451,8 +576,8 @@
     }
     if (!T) {
       var ad = szukajAdresu(q); if (ad && !ad.bez && /\d/.test(q) && ad.l.length === 1) return Promise.resolve(odp("Co sprawdzić dla adresu <b>" + e(ad.l[0].n + (ad.nr ? " " + ad.nr : "")) + "</b>?", [], "", [{ t: "Wywóz śmieci", q: "Śmieci " + ad.l[0].n + " " + ad.nr }, { t: "Przerwy w prądzie", q: "Prąd " + ad.l[0].n + " " + ad.nr }]));
-      var nie = odp("Tego jeszcze nie wiem. Spróbuj krócej albo wybierz:", [], "", START);
-      return q && q.split(" ").length < 4 ? wydarzenia(q, true).then(function (o) { return o || nie; }) : Promise.resolve(nie);
+      var nie = odp("Tego jeszcze nie wiem. Spróbuj krócej albo wybierz:", [], "", start());
+      return q && q.split(" ").length < 4 && (OGOLNE || APKA === "wydarzenia") ? wydarzenia(q, true).then(function (o) { return o || nie; }) : Promise.resolve(nie);
     }
     OST = T[0] ? { t: T[0], q: q } : null; return T[2](q);
   }
@@ -467,12 +592,12 @@
   function chipy(p) { return p && p.length ? '<div class="mk-c">' + p.map(function (x) { return '<button type="button" data-q="' + e(x.q || x) + '">' + e(x.t || x) + "</button>"; }).join("") + "</div>" : ""; }
   /* podpowiedzi pod odpowiedzią też tylko z tematu aplikacji */
   var OGOLNE = START.indexOf("Wolny fryzjer") >= 0, MOJE = START.map(function (x) { return (temat(norm(x)) || [])[0]; });
-  function naTemat(p) { return OGOLNE ? p : (p || []).filter(function (x) { var T = temat(norm(x.q || x)); return T && MOJE.indexOf(T[0]) >= 0; }); }
+  function naTemat(p) { return OGOLNE ? p : (p || []).filter(function (x) { var n = norm(x.q || x), T = temat(n); return T && MOJE.indexOf(T[0]) >= 0 || start().indexOf(x) >= 0; }); }
   var NR = 0;
   function zapytaj(t) {
     t = String(t).trim(); if (!t) return; var nr = ++NR; babel(e(t), "ja"); var b = babel('<span class="mk-kr"><i></i><i></i><i></i></span><span class="mk-uk">Szukam</span>', "on"); L.scrollTop = L.scrollHeight;
     var r = Promise.race([A.smieciGotowe().catch(function () { }), new Promise(function (f) { setTimeout(f, 2500); })]).then(function () { return odpowiedz(t); });
-    r.catch(function () { return odp("Coś mi uciekło spod łapki. Spróbuj jeszcze raz.", [], "", START); }).then(function (o) { b.innerHTML = o.h + chipy(naTemat(o.p)); if (nr === NR) L.scrollTop = Math.min(L.scrollHeight, b.offsetTop - L.offsetTop - 64); });
+    r.catch(function () { return odp("Coś mi uciekło spod łapki. Spróbuj jeszcze raz.", [], "", start()); }).then(function (o) { b.innerHTML = o.h + chipy(naTemat(o.p)); if (nr === NR) L.scrollTop = Math.min(L.scrollHeight, b.offsetTop - L.offsetTop - 64); });
   }
   /* ---- głos: jak w Talerzyku, rozpoznaje go przeglądarka ---- */
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition, rec = null, slowa = "";
@@ -496,7 +621,8 @@
   function otworz(pisz, el) {
     if (otw) return; otw = true; var kol = el && el.getAttribute("kolor"); if (kol) { D.style.setProperty("--p1", kol); D.style.setProperty("--p2", kol); D.style.setProperty("--pink", kol); }
     if (D.showModal) D.showModal(); else D.setAttribute("open", ""); document.documentElement.style.overflow = "hidden"; A.smieciGotowe().catch(function () { });
-    if (!L.firstChild) { babel("<p>Miau! O co chcesz zapytać?</p>" + chipy(START) + '<p class="mk-pr">Napisane pytania zostają w Twoim telefonie. Głos zamienia na tekst przeglądarka, na przykład przez serwery Google lub Apple.</p>', "on"); }
+    var kto = fachowiecZalogowany() ? "f" : "g"; if (L.firstChild && L.dataset.kto !== kto) { L.innerHTML = ""; LAST = OST = CZEKA = null; } L.dataset.kto = kto; /* po zalogowaniu i wylogowaniu zaczynamy od nowa */
+    if (!L.firstChild) babel("<p>" + (kto === "f" ? "Miau! Jesteś zalogowany jako fachowiec. W czym pomóc?" : "Miau! O co chcesz zapytać?") + "</p>" + chipy(start()), "on");
     if (location.hash !== "#minutek") { try { if (PORT) history.pushState({ mk: 1 }, "", "#minutek"); else history.pushState(history.state, ""); PCH = true; } catch (x) { } }
     if (pisz) Q.focus(); else D.querySelector(".mk-x").focus({ preventScroll: true }); wys();
   }
