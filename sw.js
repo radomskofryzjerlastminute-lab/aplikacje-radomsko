@@ -1,5 +1,5 @@
 /* Praca offline. Po KAŻDEJ zmianie plików podbij numer CACHE (np. portal-v2). */
-var CACHE = "portal-v20-2026-12-24";
+var CACHE = "portal-v21-2026-12-24";
 var START = ["./", "index.html", "styl.css?v=5", "portal.js?v=10", "dane-portalu.js?v=19", "qrcode.js",
   "ikona-192.png", "ikona-lm.png", "ikona-smieci.png", "ikona-wydarzenia.png", "ikona-talerzyk.png", "ikona-rozklad.png", "ikona-czynne.png", "ikona-awaria.png", "ikona-spacer.png", "ikona-prad.png", "ikona-fachowcy.png",
   "zapas-dane.json", "zapas-events.json", "kawa-qr.png"];
