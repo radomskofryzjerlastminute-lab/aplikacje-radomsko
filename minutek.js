@@ -63,10 +63,10 @@
     gabaryty: { n: "Gabaryty i elektrośmieci", ic: "🛋️", c: "#b45309" }
   };
     function raz(p, ust, f) { var x = p(); if (!x) { x = f(); ust(x); x.catch(function () { ust(null); }); } return x; }
-    function adres() { try { var a = JSON.parse(ls("portal_smieci") || "null"); if (a) return a; a = JSON.parse(ls("awarie_adres") || "null"); return a && norm(a.m) === "radomsko" && a.u && SM && smFind("radomsko", a.u) ? { gm: "radomsko", ul: smFind("radomsko", a.u).n, nr: a.nr || "" } : null; } catch (e) { return null; } }
+    function adres() { try { if (ls("smieci_ulica")) return { gm: ls("smieci_gm") || "radomsko", ul: ls("smieci_ulica"), nr: ls("smieci_nr") || "" }; /* adres z „Kiedy wywóz?” */ var a = JSON.parse(ls("portal_smieci") || "null"); if (a) return a; a = JSON.parse(ls("awarie_adres") || "null"); return a && norm(a.m) === "radomsko" && a.u && SM && smFind("radomsko", a.u) ? { gm: "radomsko", ul: smFind("radomsko", a.u).n, nr: a.nr || "" } : null; } catch (e) { return null; } }
     return {
       esc: esc, getJSON: getJSON, smieci: function () { return SM; }, gmina: smGmina, adres: adres, miejsce: smFind, potrzebaNr: needsNumber, terminy: scheduleFor, numerNa: numMatch,
-      odpad: function (f) { return FR[f] || { n: f, ic: "🗑️" }; }, zapamietaj: function (a) { ls("portal_smieci", JSON.stringify(a)); },
+      odpad: function (f) { return FR[f] || { n: f, ic: "🗑️" }; }, zapamietaj: function (a) { ls("portal_smieci", JSON.stringify(a)); if (/^smieci\./.test(location.hostname)) { ls("smieci_gm", a.gm); ls("smieci_ulica", a.ul); ls("smieci_nr", a.nr || null); } },
       smieciGotowe: function () { return raz(function () { return P1; }, function (x) { P1 = x; }, function () { return getJSON("https://smieci.radomskolastminute.pl/dane.json", 9000).then(function (d) { SM = d; return d; }); }); },
       wydarzeniaGotowe: function () { return raz(function () { return P2; }, function (x) { P2 = x; }, function () { return getJSON("https://wydarzenia.radomskolastminute.pl/events.json", 9000).then(function (d) { return d.events || []; }); }); },
       terminyLm: function () {
@@ -231,12 +231,12 @@
   function smieci(q) {
     return A.smieciGotowe().then(function (S) {
       var z = szukajAdresu(q), a = moj(), f = FR.filter(function (x) { return x[1].test(q); })[0];
-      if (z && z.bez) return czekaj("smieci", e(z.bez) + ": terminy zależą od ulicy. Jaka to ulica?", z.bez);
+      if (z && z.bez) return czekaj("smieci", e(z.bez) + ": terminy zależą od ulicy. Jaka to ulica?", z.bez, f);
       if (z && z.l.length > 1) return odp("Która to miejscowość albo ulica?", [], "", z.l.slice(0, 6).map(function (p) { return { t: p.n + (p.gm === "radomsko" ? ", Radomsko" : ", " + A.gmina(p.gm).n), q: "Śmieci " + p.n + " " + z.nr + " gmina " + A.gmina(p.gm).n.replace(/^(Miasto i Gmina|Miasto|Gmina) /, "") }; }));
       if (z) { a = { gm: z.l[0].gm, ul: z.l[0].n, nr: z.nr }; }
-      if (!a) return czekaj("smieci", "Podaj mi ulicę i numer, na przykład „Reymonta 12”. Poza Radomskiem wystarczy miejscowość.");
-      var p = A.miejsce(a.gm, a.ul); if (!p) return czekaj("smieci", "Nie znam tego adresu. Napisz ulicę i numer.");
-      if (A.potrzebaNr(p) && !a.nr) return czekaj("smieci", e(p.n) + ": terminy zależą od numeru domu. Jaki numer?", p.n);
+      if (!a) return czekaj("smieci", "Podaj mi ulicę i numer, na przykład „Reymonta 12”. Poza Radomskiem wystarczy miejscowość.", "", f);
+      var p = A.miejsce(a.gm, a.ul); if (!p) return czekaj("smieci", "Nie znam tego adresu. Napisz ulicę i numer.", "", f);
+      if (A.potrzebaNr(p) && !a.nr) return czekaj("smieci", e(p.n) + ": terminy zależą od numeru domu. Jaki numer?", p.n, f);
       if (!A.potrzebaNr(p)) a.nr = z ? z.nr : a.nr;
       var h = A.terminy(p, a.nr), d = dzis(), w = [];
       Object.keys(h).forEach(function (x) { if (f && x !== f[0]) return; var n = h[x].filter(function (y) { return y >= d; }); if (n[0]) w.push({ f: x, d: n[0] }); });
@@ -399,18 +399,29 @@
     ["odjazdy", /pociag|autobus|\bpks\b|\bmpk\b|\bbus|odjazd|odjezdza|rozklad jazdy|dojad|dojech|jechac|dworz|dworc|\bpkp\b|przystan|\bbilet\w* (do|na) (pociag|autobus|pks)/, odjazdy],
     ["fachowiec", new RegExp(FA.map(function (x) { return x[1].source; }).join("|") + "|fachow|majster|napraw"), fachowiec],
     ["terminy", /fryzj|barber|strzyz|\bwlos|\bbrod[ayey]|masaz|fizjo|paznok|kosmety|\brzes|\bbrwi|manicur|pedicur|makijaz|depilac|salon|wolne termin|wolny termin/, terminy],
-    ["spacer", /spacer|gra miejsk|z dziecmi na dwor|\bminutk\w* spac/, prosto("Przejdziesz ze mną od pomnika do parku. Po drodze zagadki, na mecie dyplom. Około godziny.", U.spacer, "Zacznij spacer")],
+    ["spacer", /spacer|gra miejsk|zagad|dyplom|\bmecie\b|\bmeta\b/, prosto("Start: <b>pomnik królowej Jadwigi, Plac 3 Maja</b>. Trasa ma 8 przystanków z zagadkami, około 1,5 km i godzinę drogi. Meta jest w Parku Świętojańskim, a na niej czeka dyplom z imieniem. Dzieci idą z dorosłym.", U.spacer, "Otwórz spacer")],
     ["kalorie", /kalor|\bdiet|talerzyk|odchudz|ile ma (pierog|jablk|chleb)/, prosto("Zrób zdjęcie posiłku, a Talerzyk policzy kalorie.", U.tal + "app.html", "Otwórz Talerzyk")],
     ["wydarzenia", /wydarz|imprez|\bdzieje|co robic|gdzie (pojsc|wyjsc)|atrakcj|jarmark|festyn|co (jest )?(dzis|jutro|w weekend|ciekawego)|^(dzis|jutro|weekend|w weekend)$|sylwest|bilet/, wydarzenia],
     ["wydarzenia", new RegExp(KAT.map(function (x) { return x[1].source; }).join("|")), wydarzenia],
     ["", /dodac do (telefon|ekran)|zainstal|na ekran/, prosto("W aplikacji dotknij „Dodaj do telefonu”. Pokażę wtedy, co nacisnąć. Bez sklepu i bez zakładania konta.", BAZA + "#aplikacje", "Nasze aplikacje")],
     ["", /kto (cie|to) (zrobil|stworzyl)|kontakt|napisac do was|zglosic blad/, prosto('Napisz do nas: <a href="mailto:kontakt@radomskolastminute.pl">kontakt@radomskolastminute.pl</a>')],
     ["", /kim jestes|kto ty|co (umiesz|potrafisz)|\bpomoc\b|sztuczn\w* intelig|\bai\b|jestes robot/, function () { return Promise.resolve(odp("Jestem Minutek, kotek z Radomska. Szukam odpowiedzi w naszych aplikacjach. Nie jestem sztuczną inteligencją, więc pytaj krótko.", [], "", START)); }],
-    ["", /pogod|deszcz|temperatur/, prosto("Pogody nie znam. Wiem za to, co się dzieje w Radomsku.", "", "", ["Co robić w weekend?", "Otwarta apteka"])],
+    ["", /pogod|deszcz|temperatur/, prosto("Pogody nie znam. Zapytaj mnie o coś innego.", "", "", START)],
     ["", /^(dziek|dzieki|super|fajn|ok\b|spoko)/, prosto("Miau, proszę bardzo! 🐾")],
     ["", /^(czesc|hej|hejka|siema|witaj|witam|dzien dobry|dobry wieczor|halo|miau)/, function () { return Promise.resolve(odp("Miau! W czym pomóc?", [], "", START)); }]
   ];
-  var START = ["Otwarta apteka", "Kiedy śmieci?", "Co robić w weekend?", "Pociąg do Częstochowy", "Brak prądu", "Wolny fryzjer", "Lekarz w nocy"];
+  /* Podpowiedzi: w każdej aplikacji tylko jej temat (tak chce właściciel). W portalu ogólne. */
+  var START = {
+    smieci: ["Kiedy śmieci?", "Kiedy bio?", "Kiedy szkło i plastik?", "Kiedy popiół?", "Kiedy gabaryty?"],
+    wydarzenia: ["Co dziś?", "Co robić w weekend?", "Koncerty", "Kino", "Teatr", "Wystawy", "Dla dzieci"],
+    rozklad: ["Pociąg do Częstochowy", "Pociąg do Łodzi", "Ostatni pociąg do Warszawy", "PKS do Bełchatowa", "Autobus do szpitala"],
+    awaria: ["Nie ma prądu", "Nie ma wody", "Nie grzeje", "Cieknie rura", "Zatrzaśnięte drzwi", "Zepsuta winda"],
+    czynne: ["Otwarta apteka", "Apteka jutro", "Lekarz w nocy", "Dentysta", "Weterynarz"],
+    prad: ["Brak prądu", "Brak wody", "Nie grzeje"],
+    fachowcy: ["Mechanik", "Hydraulik", "Elektryk", "Remont", "Malarz", "Naprawa pralki"],
+    zguby: ["Zaginął mi pies", "Zaginął mi kot", "Zgubiłem klucze", "Znalazłem portfel"],
+    spacer: ["Gdzie zaczyna się spacer?", "Ile trwa spacer?", "Co jest na mecie?"]
+  }[(/(\w+)\.radomskolastminute\.pl$/.exec(location.hostname) || [])[1] || window.MINUTEK_APP] || ["Otwarta apteka", "Kiedy śmieci?", "Co robić w weekend?", "Pociąg do Częstochowy", "Brak prądu", "Wolny fryzjer", "Lekarz w nocy"];
 
   /* literówki: jedno złe, brakujące, dodatkowe albo przestawione znaki w ważnych słowach */
   var SLOWA = "apteka apteki lekarz dentysta weterynarz smieci wywoz gabaryty popiol pociag autobus fryzjer kosmetyczka paznokcie masaz koncert wystawa spektakl wydarzenia weekend mechanik hydraulik elektryk remont szpital awaria kaloryfer spacer kalorie zaginal zgubilem".split(" ");
@@ -423,13 +434,13 @@
 
   /* ---- rozmowa ---- */
   var OST = null, CZEKA = null;
-  function czekaj(t, tx, ul) { CZEKA = { t: t, u: ul || "" }; return odp(tx); }
+  function czekaj(t, tx, ul, f) { CZEKA = { t: t, u: ul || "", f: f ? " " + f[0] : "" }; return odp(tx); }
   function wgId(id) { return TEMATY.filter(function (x) { return x[0] === id; })[0]; }
   function odpowiedz(tekst) {
     var q = norm(tekst), T = temat(q), c = CZEKA; CZEKA = null;
     if (!T) { var p = popraw(q); if ((T = temat(p))) q = p; }
     /* odpowiedź na moje pytanie o adres albo numer */
-    if (c && !T && (/\d/.test(q) || (q.split(" ").length < 4 && !/\b(gdzie|kto|ile|jak|czy|co|kup\w*)\b/.test(q)))) { var pe = c.u ? norm(c.u) + " " + q.replace(/^(nr|numer) /, "").replace(/^(\d+) ([a-z])$/, "$1$2") : q; OST = { t: c.t, q: "" }; return wgId(c.t)[2](pe); }
+    if (c && !T && (/\d/.test(q) || (q.split(" ").length < 4 && !/\b(gdzie|kto|ile|jak|czy|co|kup\w*)\b/.test(q)))) { var pe = c.u ? norm(c.u) + " " + q.replace(/^(nr|numer) /, "").replace(/^(\d+) ([a-z])$/, "$1$2") : q; OST = { t: c.t, q: "" }; return wgId(c.t)[2](pe + c.f); }
     /* dopytanie: „a jutro?”, „a do Łodzi?”, „a na Miłej 5?” */
     if (!T && OST && q.split(" ").length <= 6) {
       var bez = OST.q.replace(/\b(pojutrze|jutro|dzis|dzisiaj|teraz|weekend|sylwestra|niedziel\w*|poniedzial\w*|wtor\w*|srod\w*|czwart\w*|piat\w*|sobot\w*|w|we)\b/g, " ").replace(/\s+/g, " ").trim(), tm = wgId(OST.t);
@@ -454,11 +465,14 @@
   var D = $("mk"), L = $("mkL"), Q = $("mkQ"), otw = false, PCH = false, POLK = 0;
   function babel(h, kl) { var d = document.createElement("div"); d.className = "mk-b " + kl; d.innerHTML = h; L.appendChild(d); return d; }
   function chipy(p) { return p && p.length ? '<div class="mk-c">' + p.map(function (x) { return '<button type="button" data-q="' + e(x.q || x) + '">' + e(x.t || x) + "</button>"; }).join("") + "</div>" : ""; }
+  /* podpowiedzi pod odpowiedzią też tylko z tematu aplikacji */
+  var OGOLNE = START.indexOf("Wolny fryzjer") >= 0, MOJE = START.map(function (x) { return (temat(norm(x)) || [])[0]; });
+  function naTemat(p) { return OGOLNE ? p : (p || []).filter(function (x) { var T = temat(norm(x.q || x)); return T && MOJE.indexOf(T[0]) >= 0; }); }
   var NR = 0;
   function zapytaj(t) {
     t = String(t).trim(); if (!t) return; var nr = ++NR; babel(e(t), "ja"); var b = babel('<span class="mk-kr"><i></i><i></i><i></i></span><span class="mk-uk">Szukam</span>', "on"); L.scrollTop = L.scrollHeight;
     var r = Promise.race([A.smieciGotowe().catch(function () { }), new Promise(function (f) { setTimeout(f, 2500); })]).then(function () { return odpowiedz(t); });
-    r.catch(function () { return odp("Coś mi uciekło spod łapki. Spróbuj jeszcze raz.", [], "", START); }).then(function (o) { b.innerHTML = o.h + chipy(o.p); if (nr === NR) L.scrollTop = Math.min(L.scrollHeight, b.offsetTop - L.offsetTop - 64); });
+    r.catch(function () { return odp("Coś mi uciekło spod łapki. Spróbuj jeszcze raz.", [], "", START); }).then(function (o) { b.innerHTML = o.h + chipy(naTemat(o.p)); if (nr === NR) L.scrollTop = Math.min(L.scrollHeight, b.offsetTop - L.offsetTop - 64); });
   }
   /* ---- głos: jak w Talerzyku, rozpoznaje go przeglądarka ---- */
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition, rec = null, slowa = "";
@@ -482,7 +496,7 @@
   function otworz(pisz, el) {
     if (otw) return; otw = true; var kol = el && el.getAttribute("kolor"); if (kol) { D.style.setProperty("--p1", kol); D.style.setProperty("--p2", kol); D.style.setProperty("--pink", kol); }
     if (D.showModal) D.showModal(); else D.setAttribute("open", ""); document.documentElement.style.overflow = "hidden"; A.smieciGotowe().catch(function () { });
-    if (!L.firstChild) { var w = el && el.getAttribute("pytania"); w = w ? w.split("|") : []; babel("<p>Miau! O co chcesz zapytać?</p>" + chipy(w.concat(START.filter(function (x) { return w.indexOf(x) < 0; })).slice(0, 7)) + '<p class="mk-pr">Napisane pytania zostają w Twoim telefonie. Głos zamienia na tekst przeglądarka, na przykład przez serwery Google lub Apple.</p>', "on"); }
+    if (!L.firstChild) { babel("<p>Miau! O co chcesz zapytać?</p>" + chipy(START) + '<p class="mk-pr">Napisane pytania zostają w Twoim telefonie. Głos zamienia na tekst przeglądarka, na przykład przez serwery Google lub Apple.</p>', "on"); }
     if (location.hash !== "#minutek") { try { if (PORT) history.pushState({ mk: 1 }, "", "#minutek"); else history.pushState(history.state, ""); PCH = true; } catch (x) { } }
     if (pisz) Q.focus(); else D.querySelector(".mk-x").focus({ preventScroll: true }); wys();
   }
