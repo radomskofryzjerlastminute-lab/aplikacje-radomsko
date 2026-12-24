@@ -133,6 +133,47 @@ window.PORTAL = {
       linki: [
         { t: "🔧 Jesteś fachowcem? Dodaj się", u: "https://awaria.radomskolastminute.pl/#fachowcy" }
       ]
+    },
+    {
+      id: "spacer",
+      nazwa: "Spacer z Minutkiem",
+      haslo: "Gra miejska dla dzieci: 8 zagadek po centrum Radomska",
+      opis: "Kotek Minutek prowadzi od pomnika do parku. Na każdym przystanku czeka zagadka, a na mecie dyplom z imieniem. Około godziny spaceru.",
+      adres: "https://spacer.radomskolastminute.pl/",
+      ikona: "ikona-spacer.png",
+      kolor: "#0f6fa8", kolor2: "#2c9145",
+      status: "dziala",
+      cechy: ["8 przystanków", "Czyta na głos", "Dyplom do zapisania", "Bez logowania", "Działa bez internetu"],
+      ekrany: ["spacer-ekran-start.jpg", "spacer-ekran-mapa.jpg", "spacer-ekran-dyplom.jpg"],
+      linki: []
+    },
+    {
+      id: "prad",
+      nazwa: "Brak prądu lub wody",
+      haslo: "Planowane wyłączenia prądu, przerwy w wodzie i cieple",
+      opis: "Wpisz ulicę i numer, a zobaczysz zapowiedziane wyłączenia prądu w Radomsku i powiecie oraz komunikaty wodociągów w mieście. Telefony alarmowe pod ręką.",
+      adres: "https://prad.radomskolastminute.pl/",
+      ikona: "ikona-prad.png",
+      kolor: "#0f2038", kolor2: "#1173c7",
+      status: "dziala",
+      cechy: ["Sprawdza Twój adres", "Radomsko i powiat", "Dane PGE i PGK", "Dodaj do kalendarza", "Bez logowania"],
+      ekrany: ["prad-ekran-adres.jpg", "prad-ekran-ok.jpg", "prad-ekran-lista.jpg"],
+      linki: []
+    }
+    ,{
+      id: "fachowcy",
+      nazwa: "Fachowcy",
+      haslo: "Mechanik, remont, elektryk i inni: wolne terminy i zlecenia",
+      opis: "Znajdź fachowca z wolnym terminem albo opisz zlecenie i poczekaj na telefon. Aplikacja dopiero rusza: jeśli masz firmę usługową, dodaj się za darmo.",
+      adres: "https://fachowcy.radomskolastminute.pl/",
+      ikona: "ikona-fachowcy.png",
+      kolor: "#16323b", kolor2: "#1c7285",
+      status: "dziala",
+      cechy: ["17 branż", "Wolne terminy", "Zlecenie bez zakładania konta", "Bez prowizji", "Radomsko i okolice"],
+      ekrany: ["fachowcy-ekran-start.jpg", "fachowcy-ekran-zlecenie.jpg", "fachowcy-ekran-konto.jpg"],
+      linki: [
+        { t: "🔧 Masz firmę? Dodaj się", u: "https://fachowcy.radomskolastminute.pl/#konto" }
+      ]
     }
     /* PRZYKŁAD nowej aplikacji. Żeby go włączyć, usuń linię z ukośnikiem
        i gwiazdką nad przykładem oraz linię z gwiazdką i ukośnikiem pod nim.
@@ -200,6 +241,9 @@ window.PORTAL = {
     { typ: "film", app: "salony", t: "Twój salon też musi tu być", plik: "https://radomskolastminute.pl/film-zglos-salon.mp4", okladka: "lm-zglos.jpg", pion: true },
     /* --- GRAFIKI: tylko gotowe do udostępnienia --- */
     { typ: "grafika", app: "wszystkie", t: "Radomsko w telefonie – wszystkie aplikacje", plik: "og-portal.jpg?v=4" },
+    { typ: "grafika", app: "fachowcy", t: "Fachowcy – post", plik: "fachowcy-post.jpg", pion: true },
+    { typ: "grafika", app: "spacer", t: "Spacer z Minutkiem – post", plik: "spacer-post.jpg", pion: true },
+    { typ: "grafika", app: "prad", t: "Brak prądu lub wody – post", plik: "prad-post.jpg", pion: true },
     { typ: "grafika", app: "awaria", t: "Mam awarię! – post", plik: "awaria-post.jpg?v=2", pion: true },
     { typ: "grafika", app: "awaria", t: "Mam awarię! – zaproszenie dla fachowców", plik: "awaria-fachowcy.jpg", pion: true },
     { typ: "grafika", app: "czynne", t: "Czynne teraz – post", plik: "czynne-post.jpg", pion: true },
@@ -216,6 +260,9 @@ window.PORTAL = {
      Najnowsze NA GÓRZE. data w formacie RRRR-MM-DD.
      Osoba, która była już na stronie, zobaczy przy nowych wpisach znaczek „NOWE”. */
   nowosci: [
+    { data: "2026-12-24", app: "fachowcy", t: "Nowa aplikacja: Fachowcy", o: "Wolne terminy mechaników, ekip remontowych i innych. Fachowcy dodają się za darmo." },
+    { data: "2026-12-24", app: "spacer", t: "Nowa aplikacja: Spacer z Minutkiem", o: "Gra miejska dla dzieci. 8 zagadek po centrum Radomska i dyplom na mecie." },
+    { data: "2026-12-24", app: "prad", t: "Nowa aplikacja: Brak prądu lub wody", o: "Sprawdź, czy PGE zapowiedziało wyłączenie pod Twoim adresem." },
     { data: "2026-12-23", app: "awaria", t: "Nowa aplikacja: Mam awarię!", o: "Co zrobić, gdy cieknie woda, czuć gaz albo nie ma prądu. Numery pogotowi pod ręką." },
     { data: "2026-12-23", app: "czynne", t: "Nowa aplikacja: Czynne teraz", o: "Która apteka jest teraz otwarta i gdzie przyjmuje lekarz w nocy i w święta." },
     { data: "2026-12-23", app: "rozklad", t: "Nowa aplikacja: Kiedy odjazd?", o: "Rozkład jazdy MPK, pociągów i PKS dla Radomska i okolic. Widać, za ile minut odjazd." },

@@ -2,16 +2,19 @@
 
 > **Dla AI / nowej sesji:** przeczytaj ten plik i README.md, zanim cokolwiek zmienisz. Po każdej zmianie zaktualizuj sekcję „Historia”. Bez sekretów w repo.
 
-Ostatnia aktualizacja: 2026-12-23 (sw.js `portal-v11-2026-12-23`)
+Ostatnia aktualizacja: 2026-12-24 (sw.js `portal-v20-2026-12-24`)
 
 ## Czym jest
-Jedna strona PWA, która łączy 7 aplikacji właściciela:
+Jedna strona PWA, która łączy 10 aplikacji właściciela:
 - Last Minute Radomsko – https://radomskolastminute.pl (repo `last-minute-radomsko`, Supabase), z podstronami `/dla-salonow/`, `/fryzjer-radomsko/`, `/kosmetyczka-radomsko/`, `/gabinety-radomsko/`;
 - Kiedy wywóz? – https://smieci.radomskolastminute.pl (repo `kiedy-wywoz-radomsko`, dane w `dane.json`);
 - Wydarzenia – https://wydarzenia.radomskolastminute.pl (repo `wydarzenia-radomsko`, dane w `events.json`);
 - Talerzyk – https://talerzyk.radomskolastminute.pl (repo `talerzyk`);
 - Kiedy odjazd? – https://rozklad.radomskolastminute.pl (repo `kiedy-odjazd-radomsko`);
 - Czynne teraz – https://czynne.radomskolastminute.pl (repo `czynne-teraz-radomsko`).
+- Spacer z Minutkiem – https://spacer.radomskolastminute.pl (repo `spacer-z-minutkiem-radomsko`);
+- Brak prądu lub wody – https://prad.radomskolastminute.pl (repo `awarie-radomsko`, dane pobiera GitHub Actions);
+- Fachowcy – https://fachowcy.radomskolastminute.pl (repo `fachowcy-radomsko`, baza i konta wspólne z „Mam awarię!”);
 - Mam awarię! – https://awaria.radomskolastminute.pl (repo `mam-awarie`, osobna baza Supabase z kontami fachowców).
 
 Portal: repo `aplikacje-radomsko`, adres https://aplikacje.radomskolastminute.pl (DNS OVH: CNAME `aplikacje` → `radomskofryzjerlastminute-lab.github.io.`).
@@ -47,3 +50,4 @@ Rozmowa po polsku, instrukcje krok po kroku z nazwami przycisków. Oddawać ZIP 
 
 - 2026-12-23 – dodana aplikacja Mam awarię! (razem 7).
 - 2026-12-23 – w galerii film `awaria-film.mp4` i grafiki `awaria-post.jpg`, `awaria-fachowcy.jpg`; `og-portal.jpg` pokazuje 7 aplikacji.
+- 2026-12-24 – dodane Spacer z Minutkiem, Brak prądu lub wody i Fachowcy (razem 10), 2 grafiki w galerii, lżejszy `minutek.webp`. `og-portal.jpg` pokazuje jeszcze 7 aplikacji.
