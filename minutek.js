@@ -3,8 +3,83 @@
    To nie jest sztuczna inteligencja, tylko rozpoznawanie słów. Nowy temat = nowy wpis w tablicy TEMATY. */
 (function () {
   "use strict";
-  var A = window.PORTAL_API; if (!A) return;
-  var $ = function (i) { return document.getElementById(i); }, e = A.esc;
+  if (window.MINUTEK) return;
+  /* Poza portalem (w innych aplikacjach) Minutek sam pobiera dane. Funkcje takie same jak w portal.js. */
+  var BAZA = "https://aplikacje.radomskolastminute.pl/", PORT = !!window.PORTAL_API;
+  try { if (/^(127\.0\.0\.1|localhost)$/.test(location.hostname)) BAZA = new URL(".", document.currentScript.src).href; } catch (x) { }
+  function samodzielny() {
+    var SM = null, P1 = null, P2 = null, P3 = null, SB = "https://mqocnmjzvysidskgoxrn.supabase.co/rest/v1/", KL = "sb_publishable_evKfPLuliY64gf7bnxFNXw_PtV1FUQr";
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
+  function getJSON(url, timeout, headers) {
+    var ctl = window.AbortController ? new AbortController() : null;
+    var t = ctl ? setTimeout(function () { ctl.abort(); }, timeout || 8000) : null;
+    return fetch(url, { cache: "no-cache", signal: ctl ? ctl.signal : undefined, headers: headers || {} }).then(function (r) {
+      if (t) clearTimeout(t);
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    });
+  }
+  function norm(s) {
+    return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ł/g, "l")
+      .replace(/^(ulica|ul\.?)\s+/, "").replace(/^ul\./, "").replace(/[.,\-]/g, " ").replace(/\s+/g, " ").trim();
+  }
+  function numVal(s) { var m = String(s).match(/\d+/); return m ? +m[0] : NaN; }
+  function numMatch(list, nr) {
+    if (!nr) return false;
+    var N = nr.toUpperCase().replace(/\s+/g, "");
+    for (var i = 0; i < list.length; i++) {
+      var x = String(list[i]).toUpperCase().replace(/\s+/g, "");
+      if (x === "*" || x === N) return true;
+      var r = x.match(/^(\d+)[A-Z]?[-–](\d+)[A-Z]?$/);
+      if (r) { var v = numVal(N); if (v >= +r[1] && v <= +r[2]) return true; }
+    }
+    return false;
+  }
+  function needsNumber(e) {
+    if (e.w && e.w.indexOf("*") < 0) return true;
+    for (var f in e.f) if (e.f[f].some(function (v) { return v[1].length; })) return true;
+    return false;
+  }
+  function scheduleFor(e, nr) {
+    var out = {};
+    Object.keys(e.f).forEach(function (f) {
+      var vars = e.f[f], pick = vars.filter(function (v) { return v[1].length && numMatch(v[1], nr); });
+      if (!pick.length) pick = vars.filter(function (v) { return !v[1].length; });
+      var set = {};
+      pick.forEach(function (v) { (SM.groups[v[0]] || []).forEach(function (x) { set[x] = 1; }); });
+      out[f] = Object.keys(set).sort();
+    });
+    return out;
+  }
+  function smPlaces(gm) { return SM.places.filter(function (p) { return p.gm === gm; }); }
+  function smFind(gm, name) { var k = norm(name), l = smPlaces(gm); for (var i = 0; i < l.length; i++) if (norm(l[i].n) === k) return l[i]; return null; }
+  function smGmina(id) { return SM.gminy.filter(function (g) { return g.id === id; })[0]; }
+  var FR = {
+    zmieszane: { n: "Zmieszane", ic: "🗑️", c: "#374151" },
+    segregowane: { n: "Szkło, papier, plastik", ic: "♻️", c: "#2563eb" },
+    bio: { n: "Bio i zielone", ic: "🍂", c: "#92400e" },
+    popiol: { n: "Popiół", ic: "🔥", c: "#78716c" },
+    gabaryty: { n: "Gabaryty i elektrośmieci", ic: "🛋️", c: "#b45309" }
+  };
+    function raz(p, ust, f) { var x = p(); if (!x) { x = f(); ust(x); x.catch(function () { ust(null); }); } return x; }
+    function adres() { try { var a = JSON.parse(ls("portal_smieci") || "null"); if (a) return a; a = JSON.parse(ls("awarie_adres") || "null"); return a && norm(a.m) === "radomsko" && a.u && SM && smFind("radomsko", a.u) ? { gm: "radomsko", ul: smFind("radomsko", a.u).n, nr: a.nr || "" } : null; } catch (e) { return null; } }
+    return {
+      esc: esc, getJSON: getJSON, smieci: function () { return SM; }, gmina: smGmina, adres: adres, miejsce: smFind, potrzebaNr: needsNumber, terminy: scheduleFor, numerNa: numMatch,
+      odpad: function (f) { return FR[f] || { n: f, ic: "🗑️" }; }, zapamietaj: function (a) { ls("portal_smieci", JSON.stringify(a)); },
+      smieciGotowe: function () { return raz(function () { return P1; }, function (x) { P1 = x; }, function () { return getJSON("https://smieci.radomskolastminute.pl/dane.json", 9000).then(function (d) { SM = d; return d; }); }); },
+      wydarzeniaGotowe: function () { return raz(function () { return P2; }, function (x) { P2 = x; }, function () { return getJSON("https://wydarzenia.radomskolastminute.pl/events.json", 9000).then(function (d) { return d.events || []; }); }); },
+      terminyLm: function () {
+        var H = { apikey: KL }, d = dzis(), m = hm(gm(teraz())).padStart(5, "0");
+        return Promise.all([getJSON(SB + "salons?select=*&approved=eq.true", 9000, H), getJSON(SB + "slots?select=*&date=gte." + d + "&order=date.asc,time.asc&limit=500", 9000, H)]).then(function (r) {
+          var s = {}; r[0].forEach(function (x) { if (!x.hidden) s[x.id] = x; });
+          return { s: s, l: r[1].filter(function (x) { return s[x.salon_id] && !x.taken && !(x.date === d && x.time && String(x.time).slice(0, 5) < m); }) };
+        });
+      }
+    };
+  }
+  var A = window.PORTAL_API || samodzielny();
+  var KORZEN = null, $ = function (i) { return KORZEN.getElementById(i); }, e = A.esc;
   var DOBA = 864e5, DNI = ["niedziela", "poniedziałek", "wtorek", "środa", "czwartek", "piątek", "sobota"], W_DNI = ["w niedzielę", "w poniedziałek", "we wtorek", "w środę", "w czwartek", "w piątek", "w sobotę"];
   var U = { czynne: "https://czynne.radomskolastminute.pl/", prad: "https://prad.radomskolastminute.pl/", rozklad: "https://rozklad.radomskolastminute.pl/", awaria: "https://awaria.radomskolastminute.pl/", fach: "https://fachowcy.radomskolastminute.pl/", zguby: "https://zguby.radomskolastminute.pl/", spacer: "https://spacer.radomskolastminute.pl/", smieci: "https://smieci.radomskolastminute.pl/", wyd: "https://wydarzenia.radomskolastminute.pl/", lm: "https://radomskolastminute.pl/", tal: "https://talerzyk.radomskolastminute.pl/" };
 
@@ -328,7 +403,7 @@
     ["kalorie", /kalor|\bdiet|talerzyk|odchudz|ile ma (pierog|jablk|chleb)/, prosto("Zrób zdjęcie posiłku, a Talerzyk policzy kalorie.", U.tal + "app.html", "Otwórz Talerzyk")],
     ["wydarzenia", /wydarz|imprez|\bdzieje|co robic|gdzie (pojsc|wyjsc)|atrakcj|jarmark|festyn|co (jest )?(dzis|jutro|w weekend|ciekawego)|^(dzis|jutro|weekend|w weekend)$|sylwest|bilet/, wydarzenia],
     ["wydarzenia", new RegExp(KAT.map(function (x) { return x[1].source; }).join("|")), wydarzenia],
-    ["", /dodac do (telefon|ekran)|zainstal|na ekran/, prosto("W aplikacji dotknij „Dodaj do telefonu”. Pokażę wtedy, co nacisnąć. Bez sklepu i bez zakładania konta.", "#aplikacje", "Nasze aplikacje")],
+    ["", /dodac do (telefon|ekran)|zainstal|na ekran/, prosto("W aplikacji dotknij „Dodaj do telefonu”. Pokażę wtedy, co nacisnąć. Bez sklepu i bez zakładania konta.", BAZA + "#aplikacje", "Nasze aplikacje")],
     ["", /kto (cie|to) (zrobil|stworzyl)|kontakt|napisac do was|zglosic blad/, prosto('Napisz do nas: <a href="mailto:kontakt@radomskolastminute.pl">kontakt@radomskolastminute.pl</a>')],
     ["", /kim jestes|kto ty|co (umiesz|potrafisz)|\bpomoc\b|sztuczn\w* intelig|\bai\b|jestes robot/, function () { return Promise.resolve(odp("Jestem Minutek, kotek z Radomska. Szukam odpowiedzi w naszych aplikacjach. Nie jestem sztuczną inteligencją, więc pytaj krótko.", [], "", START)); }],
     ["", /pogod|deszcz|temperatur/, prosto("Pogody nie znam. Wiem za to, co się dzieje w Radomsku.", "", "", ["Co robić w weekend?", "Otwarta apteka"])],
@@ -371,18 +446,19 @@
     OST = T[0] ? { t: T[0], q: q } : null; return T[2](q);
   }
 
-  /* ---- okno ---- */
-  var D = document.createElement("dialog"); D.className = "mk"; D.id = "mk"; D.setAttribute("aria-label", "Zapytaj Minutka");
-  D.innerHTML = '<div class="mk-g"><img src="minutek-stoi.webp" alt="" width="34" height="48"><b>Zapytaj Minutka</b><button type="button" class="mk-x" aria-label="Zamknij">✕</button></div><div class="mk-l" id="mkL" role="log" aria-live="polite" tabindex="0" aria-label="Rozmowa"></div><form class="mk-f"><input id="mkQ" type="text" enterkeyhint="send" autocomplete="off" maxlength="160" aria-label="Twoje pytanie" placeholder="Napisz pytanie…"><button type="button" class="mk-mik" id="mkMik" aria-label="Powiedz pytanie" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button type="submit" aria-label="Zapytaj"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-5 16-3.500-6.500z"/></svg></button></form>';
-  document.body.appendChild(D);
-  var L = $("mkL"), Q = $("mkQ"), otw = false;
+  /* ---- okno (w „shadow DOM”, żeby style aplikacji się nie mieszały) ---- */
+  var STYL = ":host{all:initial;font-family:Poppins,system-ui,-apple-system,\"Segoe UI\",Roboto,Arial,sans-serif}*{box-sizing:border-box}[hidden]{display:none!important}.mk{--p1:#4c1d95;--p2:#7c3aed;--pink:#db2777;--or:#f97316;--gold:#fde047;--bg:#f6f3fb;--ink:#1e1b2e;--mut:#5f5a75;--line:#e7e2f1;font-size:16px;line-height:1.5}button,input{font-family:inherit}\n.mk{width:min(100vw,460px);max-width:none;height:min(720px,92vh);max-height:none;margin:auto;padding:0;border:0;border-radius:24px;background:var(--bg);color:var(--ink);overflow:hidden;box-shadow:0 24px 70px rgba(20,5,50,.45)}\n.mk[open]{display:flex;flex-direction:column}\n.mk::backdrop{background:rgba(25,10,55,.6)}\n.mk-g{display:flex;align-items:center;gap:10px;padding:8px 8px 0 16px;background:linear-gradient(120deg,var(--p1),var(--p2) 70%,var(--pink));color:#fff;font-size:1.12rem}\n.mk-g img{align-self:flex-end;width:36px;height:auto}\n.mk-g b{flex:1}\n.mk-x{width:48px;height:48px;border:0;border-radius:50%;background:none;color:#fff;font-size:1.15rem;cursor:pointer}\n.mk-l{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px 14px;display:flex;flex-direction:column;gap:12px;position:relative}\n.mk-b{max-width:94%;border-radius:20px;padding:11px 14px;line-height:1.4;overflow-wrap:anywhere}\n.mk-b.on{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:6px;min-width:120px}\n.mk-b.ja{align-self:flex-end;background:var(--p1);color:#fff;border-bottom-right-radius:6px}\n.mk-b p{margin:0}.mk-b p+p{margin-top:10px}\n.mk-b ul{list-style:none;margin:8px 0 0;padding:0}\n.mk-k{padding:10px 0;border-top:1px solid var(--line)}\n.mk-k b{display:block;font-size:1rem}.mk-k small{display:block;color:var(--mut);font-size:.88rem}\n.mk-st{float:right;margin:0 0 2px 10px;padding:2px 10px;border-radius:99px;background:#efeaf8;color:var(--p1);font-size:.83rem;font-weight:700}\n.mk-st.tak{background:#d9f5e3;color:#0b5a2d}.mk-st.moze{background:#fff0c2;color:#6b4300}.mk-st.nie{background:#eeedf2;color:#565168}\n.mk-w a{display:block;color:inherit;text-decoration:none}\n.mk-dol{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}\n.mk-tel{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:99px;background:#12733a;color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}\n.mk-uw{margin-top:10px!important;padding:9px 12px;border-radius:12px;background:#fff6dc;color:#4f3500;font-size:.88rem}\n.mk-uw .mk-tel{min-height:34px;padding:0 11px;margin-left:3px;font-size:.88rem}\n.mk-uw a:not(.mk-tel){color:#4f3500;font-weight:700;display:inline-block;padding:4px 2px}\n.mk-link{display:flex;align-items:center;min-height:44px;margin-top:4px;color:var(--p1);font-weight:700;text-decoration:none}\n.mk-dol .mk-link{margin:0}\n.mk-zap{display:block;min-height:44px;margin-top:10px;padding:0 14px;border:1px solid var(--p2);border-radius:99px;background:#fff;color:var(--p1);font:inherit;font-weight:700;cursor:pointer}\n.mk-c{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}\n.mk-c button{min-height:44px;padding:6px 15px;border:0;border-radius:99px;background:#efeaf8;color:var(--p1);font:inherit;font-weight:700;font-size:.93rem;text-align:left;cursor:pointer}\n.mk-pr{color:var(--mut);font-size:.82rem}\n.mk-f{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}\n.mk-f input{flex:1;min-width:0;height:50px;padding:0 17px;border:1.5px solid #8d85a5;border-radius:99px;background:#fff;color:var(--ink);font:inherit;font-size:1rem}\n.mk-f button svg{flex:none;border-radius:50%;background:#fde047;fill:#3b0764}.mk-f button{flex:none;padding:0 0 0;border:0;background:none;cursor:pointer}.mk-f button svg{display:block;width:50px;height:50px;padding:12px}\n.mk-kr{display:inline-flex;gap:5px;padding:5px 0}.mk-kr i{width:8px;height:8px;border-radius:50%;background:var(--p2);animation:mkkr 1s infinite alternate}.mk-kr i:nth-child(2){animation-delay:.2s}.mk-kr i:nth-child(3){animation-delay:.4s}\n@keyframes mkkr{from{opacity:.25}to{opacity:1}}\n.mk-uk{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}\n.mk :focus-visible{outline:3px solid var(--or);outline-offset:2px}\n@media(max-width:639px){.mk{width:100%;height:100dvh;margin:0;inset:0;border-radius:0}}\n@media(prefers-reduced-motion:reduce){.mk-kr i{animation:none}}\n.mk-f .mk-mik svg{background:#efeaf8;color:var(--p1);fill:currentColor}.mk-f .mk-mik.rec svg{background:#c81e3a;color:#fff;animation:mkmik 1s infinite alternate}@keyframes mkmik{from{box-shadow:0 0 0 0 rgba(200,30,58,.45)}to{box-shadow:0 0 0 7px rgba(200,30,58,.12)}}@media(prefers-reduced-motion:reduce){.mk-f .mk-mik.rec svg{animation:none}}.mk-f input{padding:0 14px}.mk-w .mk-st{float:none;display:inline-block;margin:0 0 4px}\n";
+  var GOSP = document.createElement("div"); KORZEN = GOSP.attachShadow({ mode: "open" });
+  KORZEN.innerHTML = "<style>" + STYL + '</style><dialog class="mk" id="mk" aria-label="Zapytaj Minutka"><div class="mk-g"><img src="' + BAZA + 'minutek-stoi.webp" alt="" width="34" height="48"><b>Zapytaj Minutka</b><button type="button" class="mk-x" aria-label="Zamknij">✕</button></div><div class="mk-l" id="mkL" role="log" aria-live="polite" tabindex="0" aria-label="Rozmowa"></div><form class="mk-f"><input id="mkQ" type="text" enterkeyhint="send" autocomplete="off" maxlength="160" aria-label="Twoje pytanie" placeholder="Napisz pytanie…"><button type="button" class="mk-mik" id="mkMik" aria-label="Powiedz pytanie" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button type="submit" aria-label="Zapytaj"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-5 16-3.500-6.500z"/></svg></button></form></dialog>';
+  document.body.appendChild(GOSP);
+  var D = $("mk"), L = $("mkL"), Q = $("mkQ"), otw = false, PCH = false, POLK = 0;
   function babel(h, kl) { var d = document.createElement("div"); d.className = "mk-b " + kl; d.innerHTML = h; L.appendChild(d); return d; }
   function chipy(p) { return p && p.length ? '<div class="mk-c">' + p.map(function (x) { return '<button type="button" data-q="' + e(x.q || x) + '">' + e(x.t || x) + "</button>"; }).join("") + "</div>" : ""; }
   var NR = 0;
   function zapytaj(t) {
     t = String(t).trim(); if (!t) return; var nr = ++NR; babel(e(t), "ja"); var b = babel('<span class="mk-kr"><i></i><i></i><i></i></span><span class="mk-uk">Szukam</span>', "on"); L.scrollTop = L.scrollHeight;
-    var r; try { r = odpowiedz(t); } catch (x) { r = Promise.reject(x); }
-    Promise.resolve(r).catch(function () { return odp("Coś mi uciekło spod łapki. Spróbuj jeszcze raz.", [], "", START); }).then(function (o) { b.innerHTML = o.h + chipy(o.p); if (nr === NR) L.scrollTop = Math.min(L.scrollHeight, b.offsetTop - L.offsetTop - 64); });
+    var r = Promise.race([A.smieciGotowe().catch(function () { }), new Promise(function (f) { setTimeout(f, 2500); })]).then(function () { return odpowiedz(t); });
+    r.catch(function () { return odp("Coś mi uciekło spod łapki. Spróbuj jeszcze raz.", [], "", START); }).then(function (o) { b.innerHTML = o.h + chipy(o.p); if (nr === NR) L.scrollTop = Math.min(L.scrollHeight, b.offsetTop - L.offsetTop - 64); });
   }
   /* ---- głos: jak w Talerzyku, rozpoznaje go przeglądarka ---- */
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition, rec = null, slowa = "";
@@ -403,27 +479,44 @@
     Q.value = ""; Q.blur(); try { r.start(); mik(true); } catch (x) { rec = null; mik(false); Q.focus(); }
   }
   function wys() { var v = window.visualViewport; if (v && otw && innerWidth < 640) { D.style.height = v.height + "px"; D.style.top = v.offsetTop + "px"; } else { D.style.height = D.style.top = ""; } }
-  function otworz(pisz) {
-    if (otw) return; otw = true; if (D.showModal) D.showModal(); else D.setAttribute("open", ""); document.documentElement.style.overflow = "hidden";
-    if (!L.firstChild) babel("<p>Miau! O co chcesz zapytać?</p>" + chipy(START) + '<p class="mk-pr">Napisane pytania zostają w Twoim telefonie. Głos zamienia na tekst przeglądarka, na przykład przez serwery Google lub Apple.</p>', "on");
-    if (location.hash !== "#minutek") { try { history.pushState({ mk: 1 }, "", "#minutek"); } catch (x) { } } if (pisz) Q.focus(); else D.querySelector(".mk-x").focus({ preventScroll: true }); wys();
+  function otworz(pisz, el) {
+    if (otw) return; otw = true; var kol = el && el.getAttribute("kolor"); if (kol) { D.style.setProperty("--p1", kol); D.style.setProperty("--p2", kol); D.style.setProperty("--pink", kol); }
+    if (D.showModal) D.showModal(); else D.setAttribute("open", ""); document.documentElement.style.overflow = "hidden"; A.smieciGotowe().catch(function () { });
+    if (!L.firstChild) { var w = el && el.getAttribute("pytania"); w = w ? w.split("|") : []; babel("<p>Miau! O co chcesz zapytać?</p>" + chipy(w.concat(START.filter(function (x) { return w.indexOf(x) < 0; })).slice(0, 7)) + '<p class="mk-pr">Napisane pytania zostają w Twoim telefonie. Głos zamienia na tekst przeglądarka, na przykład przez serwery Google lub Apple.</p>', "on"); }
+    if (location.hash !== "#minutek") { try { if (PORT) history.pushState({ mk: 1 }, "", "#minutek"); else history.pushState(history.state, ""); PCH = true; } catch (x) { } }
+    if (pisz) Q.focus(); else D.querySelector(".mk-x").focus({ preventScroll: true }); wys();
   }
   function zamknij(zHist) {
     if (!otw) return; otw = false; cisza(); if (D.close) D.close(); else D.removeAttribute("open"); document.documentElement.style.overflow = ""; wys();
-    if (!zHist && location.hash === "#minutek") { if (history.state && history.state.mk) history.back(); else history.replaceState(null, "", location.pathname + location.search); }
+    if (!zHist) { if (PCH) { POLK = 1; history.back(); } else if (location.hash === "#minutek") history.replaceState(null, "", location.pathname + location.search); } PCH = false;
   }
   D.addEventListener("cancel", function (x) { x.preventDefault(); zamknij(); });
   D.addEventListener("click", function (x) {
     if (x.target === D) return zamknij(); if (x.target.closest(".mk-x")) return zamknij();
-    var b = x.target.closest("[data-q]"), z = x.target.closest("[data-zap]"), h = x.target.closest('a[href^="#"]');
-    if (b) zapytaj(b.dataset.q); else if (z) { A.zapamietaj(JSON.parse(z.dataset.zap)); z.disabled = true; z.textContent = "✓ Zapamiętane"; } else if (h) { x.preventDefault(); zamknij(true); location.hash = h.getAttribute("href"); }
+    var b = x.target.closest("[data-q]"), z = x.target.closest("[data-zap]"), h = x.target.closest('a[href^="http"]');
+    if (b) zapytaj(b.dataset.q); else if (z) { A.zapamietaj(JSON.parse(z.dataset.zap)); z.disabled = true; z.textContent = "✓ Zapamiętane"; } else if (h && !h.target && h.origin === location.origin) { x.preventDefault(); zamknij(true); location.href = h.href; }
   });
   D.querySelector("form").addEventListener("submit", function (x) { x.preventDefault(); cisza(); var t = Q.value; Q.value = ""; zapytaj(t); });
   $("mkMik").addEventListener("click", mow);
   if (window.visualViewport) { visualViewport.addEventListener("resize", wys); visualViewport.addEventListener("scroll", wys); }
-  window.addEventListener("popstate", function () { if (location.hash === "#minutek") otworz(); else zamknij(true); });
-  $("mkPole").addEventListener("click", function () { otworz(true); });
-  $("mkKot").addEventListener("click", function () { var m = this; m.classList.remove("hop"); void m.offsetWidth; m.classList.add("hop"); setTimeout(otworz, matchMedia("(prefers-reduced-motion:reduce)").matches ? 0 : 450); });
-  if (location.hash === "#minutek") otworz();
+  window.addEventListener("popstate", function (x) {
+    if (POLK) { POLK = 0; x.stopImmediatePropagation(); return; }
+    if (otw) { PCH = false; zamknij(true); x.stopImmediatePropagation(); } else if (PORT && location.hash === "#minutek") otworz();
+  }, true);
+
+  /* ---- duży kotek z chmurką: <minutek-okno tekst="…" pole="…" pytania="a|b" kolor="#…" tlo="#…"> ---- */
+  var KS = ":host{display:block}*{box-sizing:border-box}.w{display:flex;align-items:center;gap:6px;max-width:560px;margin:0 auto;font-size:16px;line-height:1.3;text-align:left}\n.kot{flex:none;width:104px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.kot img{display:block;width:100%;height:auto;transform-origin:50% 100%}.kot.hop img{animation:h .7s ease-out}\n@keyframes h{0%{transform:scale(1.06,.9)}35%{transform:translateY(-18px) scale(.97,1.04)}65%{transform:translateY(0) scale(1.05,.93)}100%{transform:none}}\n.ch{position:relative;flex:1;min-width:0;padding:12px;border-radius:20px;background:var(--tlo,#fff);color:#1e1b2e;box-shadow:0 2px 4px rgba(20,10,40,.06),0 6px 18px rgba(20,10,40,.12)}:host([tlo]) .ch{box-shadow:none}\n.ch::before{content:\"\";position:absolute;left:-9px;top:50%;margin-top:-9px;border:9px solid transparent;border-left:0;border-right-color:var(--tlo,#fff)}\np{margin:0 0 9px 3px;font-weight:700;font-size:16px;line-height:1.3}\n.r{display:flex;gap:7px}.pole{flex:1;min-width:0;height:48px;padding:0 14px;border:1.5px solid #8d85a5;border-radius:99px;background:#fff;color:#5a556e;font:inherit;font-size:15px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:text}\n.mik{flex:none;width:48px;height:48px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:var(--kol,#4c1d95);color:#fff;cursor:pointer}.mik svg{width:25px;height:25px;fill:currentColor}\n:focus-visible{outline:3px solid #f97316;outline-offset:2px}@media(max-width:350px){.kot{width:82px}.ch{padding:10px}.pole{padding:0 11px;font-size:14px}}@media(prefers-reduced-motion:reduce){.kot.hop img{animation:none}}";
+  if (window.customElements && !customElements.get("minutek-okno")) customElements.define("minutek-okno", class extends HTMLElement {
+    static get observedAttributes() { return ["tekst"]; }
+    connectedCallback() {
+      if (this.shadowRoot) return; var h = this, s = h.attachShadow({ mode: "open" }), kol = h.getAttribute("kolor"), tlo = h.getAttribute("tlo");
+      s.innerHTML = "<style>" + KS + '</style><div class="w"' + (kol || tlo ? ' style="' + (kol ? "--kol:" + e(kol) + ";" : "") + (tlo ? "--tlo:" + e(tlo) : "") + '"' : "") + '><button type="button" class="kot" aria-label="Zapytaj Minutka"><picture><source media="(prefers-reduced-motion: reduce)" srcset="' + BAZA + 'minutek-stoi.webp"><img src="' + BAZA + 'minutek.webp" alt="" width="280" height="402"></picture></button><div class="ch"><p></p><div class="r"><button type="button" class="pole"></button><button type="button" class="mik" aria-label="Powiedz pytanie"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div></div></div>';
+      s.querySelector("p").textContent = h.getAttribute("tekst") || "Zapytaj mnie o Radomsko."; s.querySelector(".pole").textContent = h.getAttribute("pole") || "Napisz pytanie…";
+      s.querySelector(".pole").onclick = function () { otworz(true, h); }; s.querySelector(".mik").onclick = function () { otworz(false, h); mow(); };
+      s.querySelector(".kot").onclick = function () { var m = this; m.classList.remove("hop"); void m.offsetWidth; m.classList.add("hop"); setTimeout(function () { otworz(false, h); }, matchMedia("(prefers-reduced-motion:reduce)").matches ? 0 : 450); };
+    }
+    attributeChangedCallback(n, a, b) { if (this.shadowRoot) this.shadowRoot.querySelector("p").textContent = b; }
+  });
+  if (PORT && location.hash === "#minutek") otworz();
   window.MINUTEK = { odpowiedz: odpowiedz, zapytaj: zapytaj };
 })();
