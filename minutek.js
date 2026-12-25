@@ -81,7 +81,7 @@
   var A = window.PORTAL_API || samodzielny();
   var KORZEN = null, $ = function (i) { return KORZEN.getElementById(i); }, e = A.esc;
   var DOBA = 864e5, DNI = ["niedziela", "poniedziałek", "wtorek", "środa", "czwartek", "piątek", "sobota"], W_DNI = ["w niedzielę", "w poniedziałek", "we wtorek", "w środę", "w czwartek", "w piątek", "w sobotę"];
-  var U = { czynne: "https://czynne.radomskolastminute.pl/", prad: "https://prad.radomskolastminute.pl/", rozklad: "https://rozklad.radomskolastminute.pl/", awaria: "https://awaria.radomskolastminute.pl/", fach: "https://fachowcy.radomskolastminute.pl/", zguby: "https://zguby.radomskolastminute.pl/", spacer: "https://spacer.radomskolastminute.pl/", smieci: "https://smieci.radomskolastminute.pl/", wyd: "https://wydarzenia.radomskolastminute.pl/", lm: "https://radomskolastminute.pl/", tal: "https://talerzyk.radomskolastminute.pl/", kilo: "https://kilowatek.radomskolastminute.pl/" };
+  var U = { czynne: "https://czynne.radomskolastminute.pl/", prad: "https://prad.radomskolastminute.pl/", rozklad: "https://rozklad.radomskolastminute.pl/", awaria: "https://awaria.radomskolastminute.pl/", fach: "https://fachowcy.radomskolastminute.pl/", zguby: "https://zguby.radomskolastminute.pl/", spacer: "https://spacer.radomskolastminute.pl/", smieci: "https://smieci.radomskolastminute.pl/", wyd: "https://wydarzenia.radomskolastminute.pl/", lm: "https://radomskolastminute.pl/", tal: "https://talerzyk.radomskolastminute.pl/", kilo: "https://kilowatek.radomskolastminute.pl/", term: "https://terminy.radomskolastminute.pl/" };
 
   /* ---- czas polski jako „udawane UTC” ---- */
   function teraz() {
@@ -387,6 +387,7 @@
     ["apteka", /aptek|aptec|\bleki?\b|\blekow\b|recept/, apteka],
     ["odjazdy", /pociag|autobus|\bmpk\b|\bpks\b|dojad|dojech|\bwroc|\bpowrot/, odjazdy],
     ["lekarz", /lekar|doktor|przychodn|szpital|\bsor\b|nocna pomoc|goraczk|wymiot|chor[ya]\b|przezieb|pediatr/, lekarz],
+    ["terminy", /(przypomn|zapamietaj|pilnuj|zapisz|zanotuj).*(termin|przeglad|\boc\b|polis|dowod|paszport|gwaranc|wizyt|dentyst|komin|dat[aey]\b)|(kiedy|konczy).*(moj|mam|mi sie).*(przeglad|\boc\b|polis|dowod|paszport|gwaranc)|pamietnik\w* termin|moje terminy/, prosto("Zapisz to w Pamiętniku terminów: powiedz na przykład „przegląd auta 14 marca” albo zrób zdjęcie polisy.", U.term, "Otwórz „Pamiętnik terminów”", ["Kilowatek"])],
     ["kilowatek", /(rachun|faktur|oszcz|taryf|zuzyc|zuzyw|zjada|kosztuj|bierze).*(prad|energi)|(prad|energi)\w* .*(rachun|oszcz|taryf|zuzyc|zuzyw|kosztuj|bierze)|\bkwh\b|kilowat|\bg12w?\b/, prosto("Policzysz to w Kilowatku: zaznacz urządzenia albo dodaj rachunek, a zobaczysz, co bierze prąd i gdzie oszczędzić.", U.kilo, "Otwórz „Kilowatek”", ["Brak prądu"])],
     ["prad", /\bprad|energi|\bpge\b|nie ma swiatla|wylaczeni/, prad],
     ["cieknie", /ciekn|zalan|zalewa|peknieta rura|peknela rura/, awaria("woda", "Zakręć główny zawór wody. Do prądu podchodź tylko suchą stopą.", ["Pogotowie wodociągowe PGK", "446824644"])],

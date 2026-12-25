@@ -1,7 +1,7 @@
 /* Praca offline. Po KAŻDEJ zmianie plików podbij numer CACHE (np. portal-v2). */
-var CACHE = "portal-v30-2026-12-25";
-var START = ["./", "index.html", "styl.css?v=8", "portal.js?v=15", "minutek.js?v=6", "minutek-stoi.webp", "minutek.webp", "dane-portalu.js?v=23", "qrcode.js",
-  "ikona-192.png", "ikona-lm.png", "ikona-smieci.png", "ikona-wydarzenia.png", "ikona-talerzyk.png", "ikona-rozklad.png", "ikona-czynne.png", "ikona-awaria.png", "ikona-spacer.png", "ikona-prad.png", "ikona-fachowcy.png", "ikona-zguby.png", "ikona-kilowatek.png",
+var CACHE = "portal-v31-2026-12-25";
+var START = ["./", "index.html", "styl.css?v=8", "portal.js?v=16", "minutek.js?v=7", "minutek-stoi.webp", "minutek.webp", "dane-portalu.js?v=24", "qrcode.js",
+  "ikona-192.png", "ikona-lm.png", "ikona-smieci.png", "ikona-wydarzenia.png", "ikona-talerzyk.png", "ikona-rozklad.png", "ikona-czynne.png", "ikona-awaria.png", "ikona-spacer.png", "ikona-prad.png", "ikona-fachowcy.png", "ikona-zguby.png", "ikona-kilowatek.png", "ikona-terminy.png",
   "zapas-dane.json", "zapas-events.json", "kawa-qr.png"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(START); }).then(function () { return self.skipWaiting(); }));

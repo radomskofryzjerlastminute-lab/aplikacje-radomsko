@@ -201,6 +201,19 @@ window.PORTAL = {
       ekrany: ["kilowatek-ekran-dom.jpg", "kilowatek-ekran-urzadzenia.jpg", "kilowatek-ekran-minutek.jpg"],
       linki: []
     }
+    ,{
+      id: "terminy",
+      nazwa: "Pamiętnik terminów",
+      haslo: "Przegląd auta, OC, dowód, dentysta",
+      opis: "Powiedz datę albo zrób zdjęcie polisy, a Minutek zapisze termin. Dodasz go do kalendarza w telefonie, który przypomni na czas.",
+      adres: "https://terminy.radomskolastminute.pl/",
+      ikona: "ikona-terminy.png",
+      kolor: "#7d0c11", kolor2: "#b8161c",
+      status: "dziala",
+      cechy: ["Data ze zdjęcia", "Zapis głosem", "Dodawanie do kalendarza", "Działa bez internetu", "Bez zakładania konta"],
+      ekrany: ["terminy-ekran-lista.jpg", "terminy-ekran-zdjecie.jpg", "terminy-ekran-miesiac.jpg"],
+      linki: []
+    }
     /* PRZYKŁAD nowej aplikacji. Żeby go włączyć, usuń linię z ukośnikiem
        i gwiazdką nad przykładem oraz linię z gwiazdką i ukośnikiem pod nim.
     ,{
@@ -287,6 +300,7 @@ window.PORTAL = {
      Najnowsze NA GÓRZE. data w formacie RRRR-MM-DD.
      Osoba, która była już na stronie, zobaczy przy nowych wpisach znaczek „NOWE”. */
   nowosci: [
+    { data: "2026-12-25", app: "terminy", t: "Nowa aplikacja: Pamiętnik terminów", o: "Przegląd auta, OC, dowód, dentysta. Powiedz datę, a Minutek ją zapamięta." },
     { data: "2026-12-25", app: "kilowatek", t: "Nowa aplikacja: Kilowatek", o: "Sprawdź, co w domu bierze najwięcej prądu i gdzie możesz oszczędzić." },
     { data: "2026-12-25", app: "talerzyk", t: "Talerzyk 2.9: asystent Minutek", o: "Powiedz, co jesz, a Minutek zapisze posiłek, pochwali i podpowie, co zjeść." },
     { data: "2026-12-24", app: "wszystkie", t: "Zapytaj Minutka", o: "Napisz krótkie pytanie, a kotek poszuka odpowiedzi: apteka, śmieci, pociąg, wydarzenia." },
