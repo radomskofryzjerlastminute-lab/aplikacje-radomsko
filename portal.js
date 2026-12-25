@@ -59,7 +59,7 @@
   /* ================= NAGŁÓWEK ================= */
   function hero() {
     $("heroApps").innerHTML = (P.aplikacje || []).filter(function (a) { return a.status !== "wkrotce"; }).map(function (a) {
-      return '<a href="#app-' + esc(a.id) + '"><img src="' + esc(a.ikona) + '" alt="" width="76" height="76">' + esc(a.nazwa) + "</a>";
+      return '<a href="' + esc(!a.adres || a.wkrotce || a.status === "wkrotce" ? "#app-" + a.id : a.adres) + '"><img src="' + esc(a.ikona) + '" alt="" width="76" height="76">' + esc(a.nazwa) + "</a>";
     }).join("");
     var d = dt(TODAY);
     $("dzisData").textContent = DNI[d.getDay()].replace(/^./, function (c) { return c.toUpperCase(); }) + ", " + d.getDate() + " " + MIES[d.getMonth()] + " " + d.getFullYear();

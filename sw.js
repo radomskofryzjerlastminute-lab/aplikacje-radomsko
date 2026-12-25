@@ -1,6 +1,6 @@
 /* Praca offline. Po KAŻDEJ zmianie plików podbij numer CACHE (np. portal-v2). */
-var CACHE = "portal-v28-2026-12-24";
-var START = ["./", "index.html", "styl.css?v=8", "portal.js?v=14", "minutek.js?v=5", "minutek-stoi.webp", "minutek.webp", "dane-portalu.js?v=23", "qrcode.js",
+var CACHE = "portal-v29-2026-12-25";
+var START = ["./", "index.html", "styl.css?v=8", "portal.js?v=15", "minutek.js?v=5", "minutek-stoi.webp", "minutek.webp", "dane-portalu.js?v=23", "qrcode.js",
   "ikona-192.png", "ikona-lm.png", "ikona-smieci.png", "ikona-wydarzenia.png", "ikona-talerzyk.png", "ikona-rozklad.png", "ikona-czynne.png", "ikona-awaria.png", "ikona-spacer.png", "ikona-prad.png", "ikona-fachowcy.png", "ikona-zguby.png", "ikona-kilowatek.png",
   "zapas-dane.json", "zapas-events.json", "kawa-qr.png"];
 self.addEventListener("install", function (e) {
