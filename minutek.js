@@ -81,7 +81,7 @@
   var A = window.PORTAL_API || samodzielny();
   var KORZEN = null, $ = function (i) { return KORZEN.getElementById(i); }, e = A.esc;
   var DOBA = 864e5, DNI = ["niedziela", "poniedziałek", "wtorek", "środa", "czwartek", "piątek", "sobota"], W_DNI = ["w niedzielę", "w poniedziałek", "we wtorek", "w środę", "w czwartek", "w piątek", "w sobotę"];
-  var U = { czynne: "https://czynne.radomskolastminute.pl/", prad: "https://prad.radomskolastminute.pl/", rozklad: "https://rozklad.radomskolastminute.pl/", awaria: "https://awaria.radomskolastminute.pl/", fach: "https://fachowcy.radomskolastminute.pl/", zguby: "https://zguby.radomskolastminute.pl/", spacer: "https://spacer.radomskolastminute.pl/", smieci: "https://smieci.radomskolastminute.pl/", wyd: "https://wydarzenia.radomskolastminute.pl/", lm: "https://radomskolastminute.pl/", tal: "https://talerzyk.radomskolastminute.pl/" };
+  var U = { czynne: "https://czynne.radomskolastminute.pl/", prad: "https://prad.radomskolastminute.pl/", rozklad: "https://rozklad.radomskolastminute.pl/", awaria: "https://awaria.radomskolastminute.pl/", fach: "https://fachowcy.radomskolastminute.pl/", zguby: "https://zguby.radomskolastminute.pl/", spacer: "https://spacer.radomskolastminute.pl/", smieci: "https://smieci.radomskolastminute.pl/", wyd: "https://wydarzenia.radomskolastminute.pl/", lm: "https://radomskolastminute.pl/", tal: "https://talerzyk.radomskolastminute.pl/", kilo: "https://kilowatek.radomskolastminute.pl/" };
 
   /* ---- czas polski jako „udawane UTC” ---- */
   function teraz() {
@@ -387,6 +387,7 @@
     ["apteka", /aptek|aptec|\bleki?\b|\blekow\b|recept/, apteka],
     ["odjazdy", /pociag|autobus|\bmpk\b|\bpks\b|dojad|dojech|\bwroc|\bpowrot/, odjazdy],
     ["lekarz", /lekar|doktor|przychodn|szpital|\bsor\b|nocna pomoc|goraczk|wymiot|chor[ya]\b|przezieb|pediatr/, lekarz],
+    ["kilowatek", /(rachun|faktur|oszcz|taryf|zuzyc|zuzyw|zjada|kosztuj|bierze).*(prad|energi)|(prad|energi)\w* .*(rachun|oszcz|taryf|zuzyc|zuzyw|kosztuj|bierze)|\bkwh\b|kilowat|\bg12w?\b/, prosto("Policzysz to w Kilowatku: zaznacz urządzenia albo dodaj rachunek, a zobaczysz, co bierze prąd i gdzie oszczędzić.", U.kilo, "Otwórz „Kilowatek”", ["Brak prądu"])],
     ["prad", /\bprad|energi|\bpge\b|nie ma swiatla|wylaczeni/, prad],
     ["cieknie", /ciekn|zalan|zalewa|peknieta rura|peknela rura/, awaria("woda", "Zakręć główny zawór wody. Do prądu podchodź tylko suchą stopą.", ["Pogotowie wodociągowe PGK", "446824644"])],
     ["kanal", /zapchan|zatkan|\bkanaliz|sciek/, awaria("kanal", "Podpowiem, co zrobić samemu, a kiedy dzwonić.")],
@@ -509,6 +510,12 @@
       [/bezpieczn|sam\w* (isc|pojsc)|ile lat|jaki wiek/, "Dzieci idą z dorosłym, bo trasa przechodzi przez ulice. Zagadki czytajcie dopiero na chodniku."]]
   };
   /* w portalu tylko pytania, które jasno wskazują jedną aplikację */
+  function dlaczego() {
+    var l = { smieci: ["Znam terminy w Radomsku i 15 gminach", "Telefon przypomni Ci o wywozie", "Powiem, co do którego worka"], wydarzenia: ["Kino, koncerty, teatr i wystawy w jednym miejscu", "Zapiszesz wydarzenie i dodasz je do kalendarza"], rozklad: ["MPK, pociągi i PKS w jednym miejscu", "Zobaczysz też ceny biletów"], awaria: ["Powiem krok po kroku, co robić przy awarii", "Ważne numery są zawsze pod ręką", "Zapiszesz, gdzie są zawory i bezpieczniki"], czynne: ["Od razu widać, która apteka jest otwarta", "Znajdziesz lekarza w nocy i weterynarza"], prad: ["Sprawdzisz zapowiedziane przerwy na swojej ulicy", "Dodasz przypomnienie do kalendarza"], fachowcy: ["Widzisz wolne terminy fachowców", "Opisujesz zlecenie, a fachowcy oddzwaniają"], zguby: ["Dodasz ogłoszenie ze zdjęciem bez konta", "Każde ogłoszenie najpierw sprawdzamy"], spacer: ["8 zagadek w centrum Radomska i dyplom na mecie", "Działa też bez internetu"] }[APKA];
+    if (l) return odp("Dlaczego warto?", l.concat(["Za darmo i bez reklam"]).map(function (x) { return k(x); }));
+    return odp("Dlaczego warto mieć Radomsko Last Minute?", [k("Wszystko o Radomsku w jednym miejscu", "", "Apteki, śmieci, odjazdy, wydarzenia, awarie"), k("Wolne terminy u fryzjera i kosmetyczki", "", "Zadzwonisz albo zarezerwujesz w aplikacji"), k("Za darmo i bez reklam", "", "Większość rzeczy sprawdzisz bez konta"), k("Zawsze pod ręką", "", "Dodasz do ekranu telefonu, bez sklepu z aplikacjami")], link("https://radomskolastminute.pl/", "Wolne terminy") + link(BAZA + "#aplikacje", "Wszystkie aplikacje"));
+  }
+  var WARTO = /^(?!.*\bnie\b).*((dlaczego|czemu|po co|czy|co) .*(warto (miec|korzyst|pobra|instal|uzyw|sciagn)|(mam|mialb\w*|powinien\w*|powinnam) (to )?(korzyst|pobra|instal|uzyw|sciagn|miec))|dlaczego warto$|^po co (mi |nam )?(ta |wasza |taka )?aplikacj|\bzalet[ay]?\b|korzysci|co (mi )?(to|ta aplikacja) daje|co to (jest )?(radomsko )?last ?minute)|^(radomsko )?last ?minute( radomsko)?$/;
   var WSPOLNE = [
     [/prywatn|podsluch|nagryw|kto (to )?(slyszy|slucha|widzi moje pyt)|gdzie (ida|trafiaja) (pytani|dane)|moje dane/, "Napisane pytania zostają w Twoim telefonie i nigdzie ich nie zapisujemy. Głos zamienia na tekst przeglądarka, na przykład przez serwery Google lub Apple."],
     [/(ile|czy) .*(aplikacj\w* .*(kosztuj|platn|darmow)|(kosztuj|platn|darmow)\w* .*aplikacj)|czy (to )?(jest )?(platne|darmowe|za darmo)|^ile to kosztuje$|cos kosztuje/, "Nasze aplikacje są darmowe i bez reklam."],
@@ -516,7 +523,7 @@
     [/(ciemn|jasn)\w* (tryb|motyw|tlo)|zmien\w* (wyglad|kolor)/, "Aplikacje dopasowują się do ustawień telefonu. Jeśli aplikacja ma przycisk palety, wygląd zmienisz nim na górze ekranu."]
   ];
   function wiedza(q) {
-    var l = WIEDZA[APKA] || [], i, x, f = fachowiecZalogowany(); if (!APKA || !WIEDZA[APKA]) ["zguby", "fachowcy"].forEach(function (n) { WIEDZA[n].forEach(function (y) { if (/ogloszen|zlecen/.test(q) && y[0].test(q) && y[4] !== "f") l = l.concat([y.slice(0, 2).concat(y[2] && y[2][0] === "#" ? [(n === "zguby" ? U.zguby : U.fach) + y[2], y[3]] : [y[2], y[3]])]); }); });
+    if (WARTO.test(q)) return dlaczego(); var l = WIEDZA[APKA] || [], i, x, f = fachowiecZalogowany(); if (!APKA || !WIEDZA[APKA]) ["zguby", "fachowcy"].forEach(function (n) { WIEDZA[n].forEach(function (y) { if (/ogloszen|zlecen/.test(q) && y[0].test(q) && y[4] !== "f") l = l.concat([y.slice(0, 2).concat(y[2] && y[2][0] === "#" ? [(n === "zguby" ? U.zguby : U.fach) + y[2], y[3]] : [y[2], y[3]])]); }); });
     for (i = 0; i < l.length; i++) if (l[i][0].test(q)) { x = l[i]; return odp((x[4] === "f" && !f ? WLOG + x[1].charAt(0).toLowerCase() + x[1].slice(1) : x[1]), [], x[2] ? link(x[2][0] === "#" ? location.origin + location.pathname + x[2] : x[2], x[3]) : "", x[4] === "f" && !f ? [] : []); }
     for (i = 0; i < WSPOLNE.length; i++) if (WSPOLNE[i][0].test(q)) return odp(WSPOLNE[i][1]);
     return null;
@@ -645,7 +652,35 @@
   }, true);
 
   /* ---- duży kotek z chmurką: <minutek-okno tekst="…" pole="…" pytania="a|b" kolor="#…" tlo="#…"> ---- */
-  var KS = ":host{display:block}*{box-sizing:border-box}.w{display:flex;align-items:center;gap:6px;max-width:560px;margin:0 auto;font-size:16px;line-height:1.3;text-align:left}\n.kot{flex:none;width:104px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.kot img{display:block;width:100%;height:auto;transform-origin:50% 100%}.kot.hop img{animation:h .7s ease-out}\n@keyframes h{0%{transform:scale(1.06,.9)}35%{transform:translateY(-18px) scale(.97,1.04)}65%{transform:translateY(0) scale(1.05,.93)}100%{transform:none}}\n.ch{position:relative;flex:1;min-width:0;padding:12px;border-radius:20px;background:var(--tlo,#fff);color:#1e1b2e;box-shadow:0 2px 4px rgba(20,10,40,.06),0 6px 18px rgba(20,10,40,.12)}:host([tlo]) .ch{box-shadow:none}\n.ch::before{content:\"\";position:absolute;left:-9px;top:50%;margin-top:-9px;border:9px solid transparent;border-left:0;border-right-color:var(--tlo,#fff)}\np{margin:0 0 9px 3px;font-weight:700;font-size:16px;line-height:1.3}\n.r{display:flex;gap:7px}.pole{flex:1;min-width:0;height:48px;padding:0 14px;border:1.5px solid #8d85a5;border-radius:99px;background:#fff;color:#5a556e;font:inherit;font-size:15px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:text}\n.mik{flex:none;width:48px;height:48px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:var(--kol,#4c1d95);color:#fff;cursor:pointer}.mik svg{width:25px;height:25px;fill:currentColor}\n:focus-visible{outline:3px solid #f97316;outline-offset:2px}@media(max-width:350px){.kot{width:82px}.ch{padding:10px}.pole{padding:0 11px;font-size:14px}}@media(prefers-reduced-motion:reduce){.kot.hop img{animation:none}}";
+  var KS = "p{transition:opacity .25s}p.zn{opacity:0}:host{display:block}*{box-sizing:border-box}.w{display:flex;align-items:center;gap:6px;max-width:560px;margin:0 auto;font-size:16px;line-height:1.3;text-align:left}\n.kot{flex:none;width:104px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.kot img{display:block;width:100%;height:auto;transform-origin:50% 100%}.kot.hop img{animation:h .7s ease-out}\n@keyframes h{0%{transform:scale(1.06,.9)}35%{transform:translateY(-18px) scale(.97,1.04)}65%{transform:translateY(0) scale(1.05,.93)}100%{transform:none}}\n.ch{position:relative;flex:1;min-width:0;padding:12px;border-radius:20px;background:var(--tlo,#fff);color:#1e1b2e;box-shadow:0 2px 4px rgba(20,10,40,.06),0 6px 18px rgba(20,10,40,.12)}:host([tlo]) .ch{box-shadow:none}\n.ch::before{content:\"\";position:absolute;left:-9px;top:50%;margin-top:-9px;border:9px solid transparent;border-left:0;border-right-color:var(--tlo,#fff)}\np{margin:0 0 9px 3px;font-weight:700;font-size:16px;line-height:1.3}\n.r{display:flex;gap:7px}.pole{flex:1;min-width:0;height:48px;padding:0 14px;border:1.5px solid #8d85a5;border-radius:99px;background:#fff;color:#5a556e;font:inherit;font-size:15px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:text}\n.mik{flex:none;width:48px;height:48px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:var(--kol,#4c1d95);color:#fff;cursor:pointer}.mik svg{width:25px;height:25px;fill:currentColor}\n:focus-visible{outline:3px solid #f97316;outline-offset:2px}@media(max-width:350px){.kot{width:82px}.ch{padding:10px}.pole{padding:0 11px;font-size:14px}}@media(prefers-reduced-motion:reduce){.kot.hop img{animation:none}}";
+  /* Co jakiś czas Minutek sam mówi w chmurce, dlaczego warto (najwyżej 4 razy na wizytę). W „Fachowcach” nie, tak chce właściciel. */
+  var POWODY = {
+    smieci: ["Ustaw przypomnienie, a nie przegapisz wywozu!", "Znam terminy w Radomsku i 15 gminach.", "Jestem za darmo i bez reklam."],
+    wydarzenia: ["Kino, koncerty i teatr w jednym miejscu.", "Zapisz wydarzenie gwiazdką, a nic Ci nie ucieknie.", "Jestem za darmo i bez reklam."],
+    rozklad: ["MPK, pociągi i PKS w jednym miejscu.", "Ceny biletów też tu znajdziesz.", "Jestem za darmo i bez reklam."],
+    awaria: ["Ważne numery masz tu zawsze pod ręką.", "Zapisz w „Mój dom”, gdzie jest zawór wody."],
+    czynne: ["Od razu widać, która apteka jest otwarta.", "Lekarza w nocy też tu znajdziesz."],
+    prad: ["Sprawdzę zapowiedziane przerwy na Twojej ulicy.", "Dodaj przypomnienie, a prąd Cię nie zaskoczy."],
+    zguby: ["Dodasz ogłoszenie za darmo i bez konta.", "Zdjęcie bardzo pomaga w poszukiwaniach."],
+    spacer: ["8 zagadek, a na mecie dyplom z imieniem!", "Spacer działa też bez internetu."],
+    fachowcy: []
+  }[APKA] || ["12 darmowych aplikacji dla Radomska. Bez reklam!", "Apteka, śmieci, pociąg? Wszystko jest tutaj.", "Wolny termin u fryzjera? Sprawdzisz go tutaj.", "Większość rzeczy sprawdzisz bez konta.", "Dodaj mnie do telefonu. Będę pod ręką!"];
+  var CZASY = window.MINUTEK_CZASY || [15e3, 8e3, 45e3], ILE = 0, KTORY = Math.floor(Math.random() * (POWODY.length || 1));
+  function gadaj(h, s) {
+    if (!POWODY.length) return; var p = s.querySelector("p"), w = s.querySelector(".w"), kot = s.querySelector(".kot"), z = 0;
+    function plan(ms) { clearTimeout(z); z = setTimeout(powiem, ms); }
+    /* tylko zdania, które mieszczą się w dwóch wierszach: chmurka nie może zmieniać wysokości strony */
+    function miesci(t) { var c = p.cloneNode(); c.textContent = t; c.style.cssText = "position:absolute;visibility:hidden;left:0;top:0;width:" + p.clientWidth + "px"; p.parentNode.appendChild(c); var w1 = c.offsetHeight; c.remove(); return w1 <= Math.max(p.offsetHeight, 44); }
+    function wybierz(l) { for (var i = 0; i < l.length; i++) { var t = l[KTORY++ % l.length]; if (miesci(t)) { p.style.minHeight = p.offsetHeight + "px"; return t; } } return ""; }
+    function podmien(t) { p.classList.add("zn"); setTimeout(function () { p.textContent = t; p.classList.remove("zn"); }, 250); }
+    function powiem() {
+      if (!h.isConnected || ILE >= 4) return; var r = h.getBoundingClientRect();
+      if (otw || document.hidden || !r.height || r.bottom < 60 || r.top > innerHeight - 60 || w.matches(":hover,:focus-within")) return plan(CZASY[1]);
+      var zd = wybierz(POWODY); if (!zd) return; ILE++; h.mowi = true; podmien(zd); kot.classList.remove("hop"); void kot.offsetWidth; kot.classList.add("hop");
+      setTimeout(function () { h.mowi = false; podmien(h.getAttribute("tekst") || "Zapytaj mnie o Radomsko."); plan(CZASY[2]); }, CZASY[1]);
+    }
+    plan(CZASY[0]);
+  }
   if (window.customElements && !customElements.get("minutek-okno")) customElements.define("minutek-okno", class extends HTMLElement {
     static get observedAttributes() { return ["tekst"]; }
     connectedCallback() {
@@ -654,8 +689,9 @@
       s.querySelector("p").textContent = h.getAttribute("tekst") || "Zapytaj mnie o Radomsko."; s.querySelector(".pole").textContent = h.getAttribute("pole") || "Napisz pytanie…";
       s.querySelector(".pole").onclick = function () { otworz(true, h); }; s.querySelector(".mik").onclick = function () { otworz(false, h); mow(); };
       s.querySelector(".kot").onclick = function () { var m = this; m.classList.remove("hop"); void m.offsetWidth; m.classList.add("hop"); setTimeout(function () { otworz(false, h); }, matchMedia("(prefers-reduced-motion:reduce)").matches ? 0 : 450); };
+      gadaj(h, s);
     }
-    attributeChangedCallback(n, a, b) { if (this.shadowRoot) this.shadowRoot.querySelector("p").textContent = b; }
+    attributeChangedCallback(n, a, b) { if (this.shadowRoot && !this.mowi) this.shadowRoot.querySelector("p").textContent = b; }
   });
   if (PORT && location.hash === "#minutek") otworz();
   window.MINUTEK = { odpowiedz: odpowiedz, zapytaj: zapytaj };

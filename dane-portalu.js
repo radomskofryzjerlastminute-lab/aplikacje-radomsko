@@ -188,6 +188,19 @@ window.PORTAL = {
       ekrany: ["zguby-ekran-lista.jpg", "zguby-ekran-dodaj.jpg", "zguby-ekran-corobic.jpg"],
       linki: []
     }
+    ,{
+      id: "kilowatek",
+      nazwa: "Kilowatek",
+      haslo: "Co w domu bierze prąd i gdzie oszczędzić",
+      opis: "Zaznacz urządzenia, a zobaczysz, ile kosztują. Dodaj rachunek ze zdjęcia i sprawdź, czy kwota się zgadza. Minutek podpowie, od czego zacząć oszczędzanie.",
+      adres: "https://kilowatek.radomskolastminute.pl/",
+      ikona: "ikona-kilowatek.png",
+      kolor: "#12203a", kolor2: "#1f5fbf",
+      status: "dziala",
+      cechy: ["Koszt każdego urządzenia", "Rachunek ze zdjęcia", "Stawki PGE", "Asystent Minutek", "Bez zakładania konta"],
+      ekrany: ["kilowatek-ekran-dom.jpg", "kilowatek-ekran-urzadzenia.jpg", "kilowatek-ekran-minutek.jpg"],
+      linki: []
+    }
     /* PRZYKŁAD nowej aplikacji. Żeby go włączyć, usuń linię z ukośnikiem
        i gwiazdką nad przykładem oraz linię z gwiazdką i ukośnikiem pod nim.
     ,{
@@ -274,6 +287,8 @@ window.PORTAL = {
      Najnowsze NA GÓRZE. data w formacie RRRR-MM-DD.
      Osoba, która była już na stronie, zobaczy przy nowych wpisach znaczek „NOWE”. */
   nowosci: [
+    { data: "2026-12-25", app: "kilowatek", t: "Nowa aplikacja: Kilowatek", o: "Sprawdź, co w domu bierze najwięcej prądu i gdzie możesz oszczędzić." },
+    { data: "2026-12-25", app: "talerzyk", t: "Talerzyk 2.9: asystent Minutek", o: "Powiedz, co jesz, a Minutek zapisze posiłek, pochwali i podpowie, co zjeść." },
     { data: "2026-12-24", app: "wszystkie", t: "Zapytaj Minutka", o: "Napisz krótkie pytanie, a kotek poszuka odpowiedzi: apteka, śmieci, pociąg, wydarzenia." },
     { data: "2026-12-24", app: "zguby", t: "Nowa aplikacja: Zguby i zwierzaki", o: "Dodaj ogłoszenie o zaginionym zwierzaku albo znalezionej rzeczy. Bez zakładania konta." },
     { data: "2026-12-24", app: "fachowcy", t: "Nowa aplikacja: Fachowcy", o: "Wolne terminy mechaników, ekip remontowych i innych. Fachowcy dodają się za darmo." },
