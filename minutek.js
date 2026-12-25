@@ -567,9 +567,41 @@
   function wgId(id) { return TEMATY.filter(function (x) { return x[0] === id; })[0]; }
   var PILNE = 8; /* pierwsze tematy to zagrożenie życia: zawsze najpierw i na całym zdaniu, bez skracania */
   function odpowiedz(tekst) { return odpowiedz0(tekst).then(function (o) { if (o && !o.c) LAST = o; return o; }); }
+  /* ---------- MINUTEK O SOBIE (v32, tylko w portalu): żartobliwa historia w odcinkach; reaguje na całe, krótkie pytania o kotka ---------- */
+  var JA_N = {}, JA_H = [
+    "Urodziłem się spóźniony. Rodzeństwo przyszło na świat równo o dwunastej, a ja minutę później. Dlatego jestem Minutek i od tamtej pory pilnuję, żeby żadna minuta się nie zmarnowała. 🐾",
+    "Pewnego dnia zajrzałem przez szybę do salonu w Radomsku. Stał tam pusty, ciepły fotel, więc wskoczyłem i zasnąłem. Obudził mnie krzyk: „Klient odwołał, a fotel zajął kot!”.",
+    "Za oknem ktoś rozpaczliwie szukał wolnego terminu, więc miauknąłem na oboje. Pięć minut później klient był ostrzyżony, a ja dostałem miskę śmietanki. Tak zacząłem pracę w Last Minute Radomsko.",
+    "Wieść się rozniosła. Sąsiadka zapytała o otwartą aptekę, sąsiad o wywóz śmieci, a pani na przystanku o pociąg. Kot nie umie odmawiać, zwłaszcza gdy drapią za uchem.",
+    "Dlatego dziś pilnuję wszystkich naszych aplikacji naraz. Pensję biorę w głaskach. Mam tylko jedną słabość: nadal nie umiem przejść obojętnie obok pustego fotela. 😺"
+  ], JA_Z = [
+    "Dlaczego kot nigdy nie spóźnia się na autobus? Bo czeka na przystanku od wczoraj. I śpi. 😹",
+    "Poprosiłem fryzjera, żeby tylko podciął końcówki. Pilnuję teraz ogona. 🙀",
+    "Pytasz, kiedy śmieci? Ja pytam, kiedy karton. Karton to nie odpad, karton to mieszkanie. 😼",
+    "Byłem na masażu. Pani masowała, ja mruczałem, a sąsiedzi pytali, kto uruchomił kosiarkę. 😹"
+  ];
+  function jaNast(n, l) { var i = JA_N[n] || 0; JA_N[n] = (i + 1) % l.length; return l[i]; }
+  function jaHist(od) { if (od != null) JA_N.h = od; var i = JA_N.h || 0; if (i >= JA_H.length) { JA_N.h = 0; return odp("To już cała moja historia. Następny odcinek napiszemy razem: Ty pytasz, a ja szukam.", [], "", ["Opowiedz od początku", "Opowiedz żart"]); } JA_N.h = i + 1; return odp(JA_H[i], [], "", i < JA_H.length - 1 ? ["Co było dalej?"] : ["Opowiedz żart", "Co potrafisz?"]); }
+  var JA = [
+    [/^((a )?(jak|co) (sie masz|tam|u ciebie( slychac)?|slychac( u ciebie)?|leci|ci (sie zyje|mija dzien)|samopoczucie|zdrowko)|wszystko (dobrze|w porzadku|ok)( u ciebie)?|jak dzien|jak zyjesz)( dzis(iaj)?)?$/, function () { return odp(jaNast("m", ["Mruczę, czyli świetnie! Drzemka zaliczona, wąsy ułożone, mogę szukać. A Ty jak się masz? 😺", "Puszyście, dziękuję! Od rana pilnuję aplikacji i tylko raz zasnąłem na klawiaturze. 🐾", "Jak kot na ciepłym parapecie, czyli doskonale. W czym pomóc?"]), [], "", ["Powiedz coś o sobie", "Co potrafisz?"]); }],
+    [/^((kim|kto|co) (ty )?(wlasciwie )?(jestes|ty jestes|ty)( ty)?|kim jest minutek|przedstaw sie|jak (masz na imie|sie nazywasz|ci na imie)|(powiedz|opowiedz|napisz)( mi)?( cos| troche| wiecej)? o sobie|cos o sobie)$/, function () { return odp("Jestem Minutek, rudy kotek z Radomska. Znajdę otwartą aptekę, wywóz śmieci, pociąg, wydarzenie albo wolny termin u fryzjera. Lubię ciepłe fotele, punktualność i drapanie za uchem. A jak tu trafiłem? To dłuższa historia…", [], "", ["Opowiedz swoją historię", "Co potrafisz?"]); }],
+    [/^((opowiedz|powiedz|jaka jest|znasz)( mi)?( o)? (swoja|twoja|swojej|twojej) histori\w*|(opowiedz|powiedz)( mi)?( jakas| ciekawa| zabawna| smieszna)* (histori\w*|bajk\w*)|(opowiedz )?(jeszcze raz )?od poczatku|skad (ty )?(sie (tu )?(wziales|wzioles)|jestes|pochodzisz)( minutku)?|jak (tu|sie tu) (trafiles|znalazles)|twoja historia|(dlaczego|czemu|skad)( masz| sie)?( na)?( imie| nazywasz( sie)?| nazwa)( sie)?( minutek)?)$/, function () { return jaHist(0); }],
+    [/^((i |a )?co (bylo|stalo sie|sie stalo) (dalej|potem|pozniej)|opowiadaj( dalej)?|opowiedz (dalej|jeszcze|wiecej))$/, function () { return jaHist(); }],
+    [/^((opowiedz|powiedz|znasz|dawaj|jeszcze( jeden)?|masz)( mi)?( jakis| jakies)?( dobry| smieszny)? (zart\w*|dowcip\w*|kawal\w*)|rozsmiesz mnie|nudzi mi sie|nudze sie|zart|jeszcze jeden)$/, function (q) { return odp(jaNast("z", JA_Z), [], "", [/^nud/.test(q) ? "Co robić w weekend?" : "Jeszcze jeden żart", "Opowiedz swoją historię"]); }],
+    [/^(ile (ty )?masz lat|w jakim jestes wieku|kiedy (sie )?(urodziles( sie)?|masz urodziny))$/, function () { return odp("W kocich latach liczę tylko minuty, a tych mam mnóstwo. Dokładnie nie powiem, bo koty nie zdradzają wieku. 😼", [], "", ["Opowiedz swoją historię"]); }],
+    [/^(gdzie (ty )?(mieszkasz|jestes|spisz)|masz dom)$/, function () { return odp("Mieszkam w tych aplikacjach, a sercem w Radomsku. Najlepiej śpi mi się na wolnym fotelu, dopóki ktoś go nie zarezerwuje. 🐾", [], "", ["Opowiedz swoją historię"]); }],
+    [/^(co (ty )?(lubisz|jesz|lubisz jesc)( najbardziej| robic)?|(jestes|nie jestes) glodny|chcesz (jesc|mleka|rybke))$/, function () { return odp("Lubię rybkę, śmietankę i ciepłe fotele. Najbardziej jednak lubię, gdy znajdziesz to, czego szukasz. 🐟", [], "", ["Opowiedz żart"]); }],
+    [/^(czy )?(ty )?jestes (prawdziwym )?(kotem|kotkiem|kot|kotek)$/, function () { return odp("Tak, rudym i bardzo punktualnym! Tyle że mieszkam w aplikacji, więc naprawdę jestem programem. Mruczę za to szczerze. 😺", [], "", ["Opowiedz swoją historię"]); }],
+    [/^(czy )?(ty )?jestes (prawdziwy|czlowiekiem|robotem|sztuczna inteligencja|programem)$/, function () { return odp("Jestem kotkiem z aplikacji, czyli programem. Szukam odpowiedzi w naszych aplikacjach, nie jestem sztuczną inteligencją.", [], "", ["Co potrafisz?"]); }],
+    [/^(co (ty )?(teraz )?robisz( teraz)?|(czy )?(ty )?spisz|obudz sie|pobudka)$/, function () { return odp("Jednym okiem drzemię, drugim pilnuję aplikacji. Już jestem cały dla Ciebie! 😺", [], "", ["Co potrafisz?", "Powiedz coś o sobie"]); }],
+    [/^((czy )?(ty )?(mnie )?(lubisz|kochasz)( mnie)?|(kocham|lubie|uwielbiam) cie|(jestes )(slodki|fajny|sliczny|uroczy|super|kochany|ladny)|dobry kotek|glaszcze( cie)?|glask\w*)$/, function () { return odp("Mrrr… to się nazywa miła wiadomość! 😻 Ogon mi się sam podniósł.", [], "", ["Opowiedz żart", "Co potrafisz?"]); }],
+    [/^(czy )?(ty )?masz (dziewczyne|zone|rodzine|rodzenstwo|dzieci|przyjaciol|kolegow)$/, function () { return odp("Mam liczne rodzeństwo, wszyscy starsi ode mnie o minutę. A przyjaciół mam w całym Radomsku. 🐾", [], "", ["Opowiedz swoją historię"]); }]
+  ];
+  function oMnie(q) { if (APKA && APKA !== "aplikacje") return null; q = q.replace(/^((czesc|hej|hejka|witaj|witam|siema|dzien dobry|dobry wieczor|halo|ok|no|minutku|minutek|kotku|kotek) )+/, "").replace(/ (minutku|kotku|kocie|kiciu|prosze)$/, ""); for (var i = 0; i < JA.length; i++) if (JA[i][0].test(q)) return JA[i][1](q); return null; }
   function odpowiedz0(tekst) {
     var q = norm(tekst), T = temat(q), c = CZEKA, w; CZEKA = null;
     if (T && TEMATY.indexOf(T) < PILNE) { OST = null; return T[2](q); }
+    var ja = oMnie(q); if (ja) { OST = null; return Promise.resolve(ja); }
     q = bezWst(q) || q; if (!(c && /\d/.test(q))) { if ((w = polecenie(q))) return Promise.resolve(w); if ((w = wiedza(q))) { OST = null; return Promise.resolve(w); } } T = temat(q);
     if (!T) { var p = popraw(q); if ((T = temat(p))) q = p; }
     /* odpowiedź na moje pytanie o adres albo numer */
