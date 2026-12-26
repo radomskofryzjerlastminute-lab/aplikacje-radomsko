@@ -410,7 +410,7 @@
     ["", /kim jestes|kto ty|co (umiesz|potrafisz)|\bpomoc\b|sztuczn\w* intelig|\bai\b|jestes robot/, function () { return Promise.resolve(odp("Jestem Minutek, kotek z Radomska. Szukam odpowiedzi w naszych aplikacjach. Nie jestem sztuczną inteligencją, więc pytaj krótko.", [], "", start())); }],
     ["", /pogod|deszcz|temperatur/, prosto("Pogody nie znam. Zapytaj mnie o coś innego.", "", "", START)],
     ["", /^(dziek|dzieki|super|fajn|ok\b|spoko)/, prosto("Miau, proszę bardzo! 🐾")],
-    ["", /^(czesc|hej|hejka|siema|witaj|witam|dzien dobry|dobry wieczor|halo|miau)/, function () { return Promise.resolve(odp("Miau! W czym pomóc?", [], "", start())); }]
+    ["", /^(czesc|hej|hejka|siema|witaj|witam|dzien dobry|dobry wieczor|halo|miau)/, function () { return Promise.resolve(odp("Miau! W czym pomóc?", [], "", startP())); }]
   ];
   var APKA = (/(\w+)\.radomskolastminute\.pl$/.exec(location.hostname) || [])[1] || window.MINUTEK_APP;
   /* Podpowiedzi: w każdej aplikacji tylko jej temat (tak chce właściciel). W portalu ogólne. */
@@ -430,6 +430,8 @@
   function fachowiecZalogowany() { if (!/^(fachowcy|awaria)$/.test(APKA)) return false; try { return Object.keys(localStorage).some(function (k) { return /^sb-.*-auth-token$/.test(k); }); } catch (x) { return false; } }
   var STARTF = { fachowcy: ["Dodaj wolny termin", "Zlecenia od klientów", "Mam urlop", "Zmień mój wpis", "Termin zajęty"], awaria: ["Mam urlop", "Zmień mój wpis", "Zmień hasło", "Nie ma prądu", "Nie ma wody"] };
   function start() { return fachowiecZalogowany() ? STARTF[APKA] : START; }
+  /* powitanie w portalu: dodatkowo historia (nigdy pod „tego nie wiem”, bo tam trafiają też zdania smutne i o bólu) */
+  function startP() { return !APKA || APKA === "aplikacje" ? start().concat(["Opowiedz historię"]) : start(); }
 
   /* ================= WIEDZA O KAŻDEJ APLIKACJI =================
      [warunek, odpowiedź, odnośnik (opcjonalnie), nazwa odnośnika, "f" = tylko dla zalogowanego fachowca]
@@ -569,7 +571,7 @@
   function odpowiedz(tekst) { return odpowiedz0(tekst).then(function (o) { if (o && !o.c) LAST = o; return o; }); }
   /* ---------- MINUTEK O SOBIE (v32, tylko w portalu): żartobliwa historia w odcinkach; reaguje na całe, krótkie pytania o kotka ---------- */
   var JA_N = {}, JA_H = [
-    "Urodziłem się spóźniony. Rodzeństwo przyszło na świat równo o dwunastej, a ja minutę później. Dlatego jestem Minutek i od tamtej pory pilnuję, żeby żadna minuta się nie zmarnowała. 🐾",
+    "Od małego byłem spóźniony. Rodzeństwo wyszło z koszyka równo o dwunastej, a ja minutę później. Dlatego jestem Minutek i od tamtej pory pilnuję, żeby żadna minuta się nie zmarnowała. 🐾",
     "Pewnego dnia zajrzałem przez szybę do salonu w Radomsku. Stał tam pusty, ciepły fotel, więc wskoczyłem i zasnąłem. Obudził mnie krzyk: „Klient odwołał, a fotel zajął kot!”.",
     "Za oknem ktoś rozpaczliwie szukał wolnego terminu, więc miauknąłem na oboje. Pięć minut później klient był ostrzyżony, a ja dostałem miskę śmietanki. Tak zacząłem pracę w Last Minute Radomsko.",
     "Wieść się rozniosła. Sąsiadka zapytała o otwartą aptekę, sąsiad o wywóz śmieci, a pani na przystanku o pociąg. Kot nie umie odmawiać, zwłaszcza gdy drapią za uchem.",
@@ -578,16 +580,60 @@
     "Dlaczego kot nigdy nie spóźnia się na autobus? Bo czeka na przystanku od wczoraj. I śpi. 😹",
     "Poprosiłem fryzjera, żeby tylko podciął końcówki. Pilnuję teraz ogona. 🙀",
     "Pytasz, kiedy śmieci? Ja pytam, kiedy karton. Karton to nie odpad, karton to mieszkanie. 😼",
-    "Byłem na masażu. Pani masowała, ja mruczałem, a sąsiedzi pytali, kto uruchomił kosiarkę. 😹"
+    "Byłem na masażu. Pani masowała, ja mruczałem, a sąsiedzi pytali, kto uruchomił kosiarkę. 😹",
+    "Dlaczego kot siada na klawiaturze? Bo słyszał, że w tej aplikacji jest mysz. 🖱️",
+    "Człowiek pyta: „Kto zrzucił kubek?”. Odpowiadam: grawitacja. Ja byłem tylko świadkiem. ☕",
+    "Zapisałem się na jogę. Znam już dwie pozycje: „śpiący kot” i „śpiący kot po drugiej stronie”. 🧘",
+    "Weterynarz zalecił mi więcej ruchu. Od dziś ziewam na stojąco. 🥱",
+    "Ile kotów trzeba, żeby wkręcić żarówkę? Żadnego. My widzimy w ciemności. 💡",
+    "Sąsiad ma psa, który przynosi gazetę. Ja przynoszę wieści: miska jest pusta. Znowu. 📰",
+    "Mój człowiek mówi, że jestem rozpieszczony. Kazałem mu to powtórzyć przy podawaniu kolacji. 😹",
+    "Złapałem czerwoną kropkę! A nie, uciekła. Dam znać, trzymajcie kciuki. 🔴",
+    "Fryzjer zapytał: „Przedziałek na środku?”. Powiedziałem, że wystarczy, jak nie ruszy wąsów. 💈",
+    "Co mówi kot, gdy pociąg się spóźni? Nic. Obraca się na drugi bok, bo peron jest ciepły. 🚆",
+    "Dzwonię do Fachowców: „Dzień dobry, drzwi do lodówki są za ciężkie dla kota”. Rozłączyli się. Zawodowcy. 🧊",
+    "Mam dziewięć żyć i w każdym zapomniałem, po co wszedłem do kuchni. 🐈"
   ];
+  /* v33: kocie historie, każda o jednej aplikacji z portalu: [słowa w pytaniu, tekst]. Bez świąt, urodzin, imienin, polityki i religii. */
+  var JA_O = [
+    [/smiec|kosz|wywoz|karton/, "Co jakiś czas wielki warczący potwór zjada z naszej ulicy wszystkie worki. Ludzie sami mu je wystawiają, i to o świcie! Długo myślałem, że to okup. Potem zajrzałem do „Kiedy wywóz?” i okazało się, że potwór ma grafik. Bardzo porządny potwór. Tylko kartonów mu nie oddam, bo ja w nich mieszkam. 📦"],
+    [/pociag|autobus|przystan|dworz|odjazd|mpk/, "Usiadłem na dworcu w Radomsku i patrzyłem na ludzi. Biegną, sapią, machają do pociągu, a pociąg nie odmachuje. Potem stoją i mówią słowa, których kot nie powtórzy. A wystarczyło sprawdzić „Kiedy odjazd?” i wyjść minutę wcześniej. Wiem, co mówię, sam jestem Minutek. 🚆"],
+    [/aptek|czynne|sklep|otwart/, "Kot stoi pod drzwiami i miauczy, aż ktoś otworzy. Człowiek stoi pod zamkniętą apteką i szarpie klamkę. Obie metody sprawdziłem i moja jest skuteczniejsza. Ale od kiedy mam „Czynne teraz”, w ogóle nie miauczę. Najpierw patrzę, co jest otwarte, a dopiero potem wstaję z kanapy. 😼"],
+    [/fryzj|salon|barber|termin u|last minute/, "Ludzie płacą, żeby ktoś im umył głowę, uczesał i pogłaskał. Ja mam to za darmo i jeszcze narzekam. Raz wskoczyłem w Radomsku na wolny fotel u fryzjera. Pani spytała: „Na kiedy pan umówiony?”. Od tamtej pory pilnuję wolnych terminów w Last Minute Radomsko, żeby żaden fotel nie był smutny. 💈"],
+    [/wydarz|koncert|kino|imprez|teatr/, "Poszedłem na koncert, bo w „Wydarzeniach” było napisane „wstęp wolny”. Wszedłem bardzo wolno, dostojnie, z uniesionym ogonem. Usiadłem na środku i zaśpiewałem swoją arię z trzeciej w nocy. Publiczność wstała! Potem wstał też ochroniarz. Artysta nigdy nie jest rozumiany we własnym mieście. 🎤"],
+    [/talerz|jedzen|obiad|misk|wod[aey]\b/, "Ludzie mają szklankę, dzbanek i kran, a zapominają się napić. Ja mam jedną miskę, a i tak piję z cudzej szklanki, bo smakuje przygodą. Dlatego lubię „Talerzyk”: przypomni Ci o wodzie. A jeśli szklanka stoi na brzegu stołu, to przypomnę ja. Łapą. 🥛"],
+    [/awari|kran|cieknie|hydraul/, "O północy zaczął kapać kran. Dla mnie to był teatr: kap, łapa, kap, łapa. Dla mojego człowieka tragedia w trzech aktach. Biegał z garnkiem i pytał „do kogo dzwonić?”, a ja usiadłem na telefonie, żeby było ciekawiej. W końcu otworzył „Mam awarię!” i znalazł numer. Kran naprawiony, teatr zamknięty. 🚰"],
+    [/spacer|zabytk|zwiedz|park/, "Ludzie chodzą na spacer z psem. Pies ciągnie w lewo, człowiek w prawo i nazywają to odpoczynkiem. Ja wymyśliłem „Spacer z Minutkiem”: idziesz po Radomsku od miejsca do miejsca, a ja opowiadam. Bez smyczy. Raz próbowali założyć smycz mnie. Leżałem na chodniku czterdzieści minut. Wygrałem. 🐾"],
+    [/prad|swiatl|ciemno/, "Kiedyś w całym domu zgasło światło. Człowiek chodził z rękami do przodu i kopnął każdy mebel po kolei. Ja widziałem wszystko, siedziałem na szafie i nie powiedziałem ani słowa. Rano pokazałem mu „Brak prądu lub wody”. Teraz o planowanych przerwach wie wcześniej. Trochę szkoda, bo to był świetny seans. 🔦"],
+    [/fachow|remont|malarz|majster/, "Przyszedł fachowiec z „Fachowców” naprawić drzwi. Powiedziałem mu, że drzwi są dobre, tylko zawsze jestem po złej stronie. Zapytał, po której chcę być. Po tej drugiej. Otworzył. To teraz po tamtej. Po godzinie zamontował klapkę dla kota. Pięć gwiazdek! Nie używam jej, ale liczy się gest. 🚪"],
+    [/zgub|znalaz|zaginio|klucz/, "Ludzie bez przerwy gubią klucze. Szukają w kurtce, w torbie, w lodówce. Ja wiem, gdzie są: pod kanapą, bo sam je tam wepchnąłem. Leżą obok trzech gumek do włosów i jednej skarpetki. A gdy coś zginie na mieście, najlepiej dać ogłoszenie w „Zgubach i zwierzakach”. Pod całe Radomsko się nie zmieszczę. 🔑"],
+    [/kilowat|rachun|licznik|grzejnik|kaloryfer/, "Mój człowiek chodził po domu i gasił światła, bo „Kilowatek” policzył mu, ile kosztuje prąd. Przy mnie się zatrzymał. Leżę, grzeję kolana, mruczę całą dobę i nie mam wtyczki. Zapytał, ile kilowatów biorę. Zero! Płaci się w głaskach, z góry, i nie wystawiam faktury. ⚡"],
+    [/pamietnik|zapomn|kalendarz|przeglad/, "Mój człowiek zapisuje w „Pamiętniku terminów”, kiedy kończy się przegląd auta i ubezpieczenie. Ja też mam pamiętnik. Poniedziałek: spałem. Wtorek: spałem, ale z drugiej strony. Środa: miska pusta od czterech minut, skandal! Czwartek: patrz poniedziałek. On musi pamiętać o wszystkim. Ja tylko o kolacji. 📔"]
+  ], JA_S = [
+    "Ludzie wstają, gdy zadzwoni telefon. Koty wstają, gdy zadzwoni miska. Każdy ma swój system, ale nasz ma lepsze menu. 🐟",
+    "Człowiek mówi „jeszcze pięć minut” i śpi godzinę. Ja mówię „jeszcze godzina” i śpię do kolacji. Przynajmniej jestem uczciwy. 😴",
+    "Ludzie kupują kotu drapak za sto złotych, a sobie kanapę za trzy tysiące. Potem się dziwią, że wybrałem lepszą jakość. 🛋️",
+    "Zauważyłem, że ludzie na przystanku patrzą w telefon, a nie w niebo. A tam gołębie dają codziennie darmowy pokaz! Radomskie są wyjątkowo bezczelne. 🐦",
+    "Człowiek chowa się przed deszczem pod parasolem. Kot chowa się w domu i patrzy na człowieka z parasolem. Kto tu kogo hoduje? ☔",
+    "Ludzie mówią, że nic nie robię. Nieprawda. Pilnuję parapetu. Czy ktoś go ukradł? No właśnie. 😼",
+    "Człowiek robi porządki, żeby nic nie leżało na podłodze. Ja robię porządki, żeby nic nie leżało na stole. Razem jesteśmy bardzo skuteczni. 🧹",
+    "Gdy człowiek się spieszy, wkłada buty w biegu i szuka kluczy. Gdy kot się spieszy, przeciąga się, ziewa i zmienia zdanie. Polecam. 🐾",
+    "Ludzie zapraszają się na kawę, a potem jej nie piją, bo gadają. Kot przychodzi na głaskanie i jest głaskanie. Szanujmy swój czas. ☕"
+  ];
+  /* następna z listy; miejsce pamięta telefon, więc przy kolejnej wizycie są nowe */
+  function jaKol(n, l) { var i = 0; try { i = +localStorage.getItem("mk_" + n) || 0; localStorage.setItem("mk_" + n, (i + 1) % l.length); } catch (x) { return jaNast(n, l); } return l[i % l.length]; }
+  function jaOpow(q) { var w = q ? JA_O.filter(function (x) { return x[0].test(q); })[0] : null; return odp((w || jaKol("hist", JA_O))[1], [], "", ["Jeszcze jedna historia", "Opowiedz żart", "Co myślisz o ludziach?"]); }
   function jaNast(n, l) { var i = JA_N[n] || 0; JA_N[n] = (i + 1) % l.length; return l[i]; }
-  function jaHist(od) { if (od != null) JA_N.h = od; var i = JA_N.h || 0; if (i >= JA_H.length) { JA_N.h = 0; return odp("To już cała moja historia. Następny odcinek napiszemy razem: Ty pytasz, a ja szukam.", [], "", ["Opowiedz od początku", "Opowiedz żart"]); } JA_N.h = i + 1; return odp(JA_H[i], [], "", i < JA_H.length - 1 ? ["Co było dalej?"] : ["Opowiedz żart", "Co potrafisz?"]); }
+  function jaHist(od) { if (od != null) JA_N.h = od; var i = JA_N.h || 0; if (i >= JA_H.length) { JA_N.h = 0; return odp("To już cała moja historia. Następny odcinek napiszemy razem: Ty pytasz, a ja szukam.", [], "", ["Opowiedz historię", "Opowiedz żart"]); } JA_N.h = i + 1; return odp(JA_H[i], [], "", i < JA_H.length - 1 ? ["Co było dalej?"] : ["Opowiedz historię", "Opowiedz żart"]); }
   var JA = [
+    [/^((opowiedz|powiedz|znasz|dawaj|masz|chce|poprosze)( mi)?( jakas| inna| nowa| kolejna| ciekawa| zabawna| smieszna| kocia| dobra)* (histori\w*|bajk\w*|opowies\w*|opowiad\w*|przygod\w*)|(jeszcze )?(jedna|inna|kolejna|nastepna|nowa)( kocia)? (histori\w*|bajk\w*|opowies\w*)|(kocia )?(histori\w*|bajk\w*|opowies\w*)|(opowiedz|powiedz)( mi)? cos( smiesznego| ciekawego| zabawnego| wesolego)?)$/, function () { return jaOpow(); }],
+    [/^(opowiedz|powiedz|znasz)( mi)?( jakas)? (cos|histori\w*|bajk\w*|opowies\w*) (o|z) \w+( \w+)?$/, function (q) { return / (sobie|swoj\w*|tobie)\b/.test(q) || !JA_O.some(function (x) { return x[0].test(q); }) ? null : jaOpow(q); }],
+    [/^(co (ty )?(sadzisz|myslisz|powiesz) o (ludziach|swiecie|nas|radomsku|czlowieku|psach)|(opowiedz|powiedz)( mi)? cos o (ludziach|swiecie)|(jak )?(widzisz|oceniasz) (ludzi|swiat|nas)|jacy sa ludzie|(jakas |opowiedz |powiedz )?(kocia madrosc|kocie madrosci|madrosc dnia|zlota mysl)|jeszcze jedna( madrosc| mysl)?)$/, function () { return odp(jaKol("mysl", JA_S), [], "", ["Jeszcze jedna mądrość", "Opowiedz historię", "Opowiedz żart"]); }],
     [/^((a )?(jak|co) (sie masz|tam|u ciebie( slychac)?|slychac( u ciebie)?|leci|ci (sie zyje|mija dzien)|samopoczucie|zdrowko)|wszystko (dobrze|w porzadku|ok)( u ciebie)?|jak dzien|jak zyjesz)( dzis(iaj)?)?$/, function () { return odp(jaNast("m", ["Mruczę, czyli świetnie! Drzemka zaliczona, wąsy ułożone, mogę szukać. A Ty jak się masz? 😺", "Puszyście, dziękuję! Od rana pilnuję aplikacji i tylko raz zasnąłem na klawiaturze. 🐾", "Jak kot na ciepłym parapecie, czyli doskonale. W czym pomóc?"]), [], "", ["Powiedz coś o sobie", "Co potrafisz?"]); }],
     [/^((kim|kto|co) (ty )?(wlasciwie )?(jestes|ty jestes|ty)( ty)?|kim jest minutek|przedstaw sie|jak (masz na imie|sie nazywasz|ci na imie)|(powiedz|opowiedz|napisz)( mi)?( cos| troche| wiecej)? o sobie|cos o sobie)$/, function () { return odp("Jestem Minutek, rudy kotek z Radomska. Znajdę otwartą aptekę, wywóz śmieci, pociąg, wydarzenie albo wolny termin u fryzjera. Lubię ciepłe fotele, punktualność i drapanie za uchem. A jak tu trafiłem? To dłuższa historia…", [], "", ["Opowiedz swoją historię", "Co potrafisz?"]); }],
-    [/^((opowiedz|powiedz|jaka jest|znasz)( mi)?( o)? (swoja|twoja|swojej|twojej) histori\w*|(opowiedz|powiedz)( mi)?( jakas| ciekawa| zabawna| smieszna)* (histori\w*|bajk\w*)|(opowiedz )?(jeszcze raz )?od poczatku|skad (ty )?(sie (tu )?(wziales|wzioles)|jestes|pochodzisz)( minutku)?|jak (tu|sie tu) (trafiles|znalazles)|twoja historia|(dlaczego|czemu|skad)( masz| sie)?( na)?( imie| nazywasz( sie)?| nazwa)( sie)?( minutek)?)$/, function () { return jaHist(0); }],
+    [/^((opowiedz|powiedz|jaka jest|znasz)( mi)?( o)? (swoja|twoja|swojej|twojej) histori\w*|(opowiedz )?(jeszcze raz )?od poczatku|skad (ty )?(sie (tu )?(wziales|wzioles)|jestes|pochodzisz)( minutku)?|jak (tu|sie tu) (trafiles|znalazles)|twoja historia|(dlaczego|czemu|skad)( masz| sie)?( na)?( imie| nazywasz( sie)?| nazwa)( sie)?( minutek)?)$/, function () { return jaHist(0); }],
     [/^((i |a )?co (bylo|stalo sie|sie stalo) (dalej|potem|pozniej)|opowiadaj( dalej)?|opowiedz (dalej|jeszcze|wiecej))$/, function () { return jaHist(); }],
-    [/^((opowiedz|powiedz|znasz|dawaj|jeszcze( jeden)?|masz)( mi)?( jakis| jakies)?( dobry| smieszny)? (zart\w*|dowcip\w*|kawal\w*)|rozsmiesz mnie|nudzi mi sie|nudze sie|zart|jeszcze jeden)$/, function (q) { return odp(jaNast("z", JA_Z), [], "", [/^nud/.test(q) ? "Co robić w weekend?" : "Jeszcze jeden żart", "Opowiedz swoją historię"]); }],
+    [/^((opowiedz|powiedz|znasz|dawaj|jeszcze( jeden)?|masz)( mi)?( jakis| jakies)?( dobry| smieszny)? (zart\w*|dowcip\w*|kawal\w*)|rozsmiesz mnie|nudzi mi sie|nudze sie|zart|jeszcze jeden)$/, function (q) { return odp(jaKol("zart", JA_Z), [], "", [/^nud/.test(q) ? "Co robić w weekend?" : "Jeszcze jeden żart", "Opowiedz historię"]); }],
     [/^(ile (ty )?masz lat|w jakim jestes wieku|kiedy (sie )?(urodziles( sie)?|masz urodziny))$/, function () { return odp("W kocich latach liczę tylko minuty, a tych mam mnóstwo. Dokładnie nie powiem, bo koty nie zdradzają wieku. 😼", [], "", ["Opowiedz swoją historię"]); }],
     [/^(gdzie (ty )?(mieszkasz|jestes|spisz)|masz dom)$/, function () { return odp("Mieszkam w tych aplikacjach, a sercem w Radomsku. Najlepiej śpi mi się na wolnym fotelu, dopóki ktoś go nie zarezerwuje. 🐾", [], "", ["Opowiedz swoją historię"]); }],
     [/^(co (ty )?(lubisz|jesz|lubisz jesc)( najbardziej| robic)?|(jestes|nie jestes) glodny|chcesz (jesc|mleka|rybke))$/, function () { return odp("Lubię rybkę, śmietankę i ciepłe fotele. Najbardziej jednak lubię, gdy znajdziesz to, czego szukasz. 🐟", [], "", ["Opowiedz żart"]); }],
@@ -597,9 +643,12 @@
     [/^((czy )?(ty )?(mnie )?(lubisz|kochasz)( mnie)?|(kocham|lubie|uwielbiam) cie|(jestes )(slodki|fajny|sliczny|uroczy|super|kochany|ladny)|dobry kotek|glaszcze( cie)?|glask\w*)$/, function () { return odp("Mrrr… to się nazywa miła wiadomość! 😻 Ogon mi się sam podniósł.", [], "", ["Opowiedz żart", "Co potrafisz?"]); }],
     [/^(czy )?(ty )?masz (dziewczyne|zone|rodzine|rodzenstwo|dzieci|przyjaciol|kolegow)$/, function () { return odp("Mam liczne rodzeństwo, wszyscy starsi ode mnie o minutę. A przyjaciół mam w całym Radomsku. 🐾", [], "", ["Opowiedz swoją historię"]); }]
   ];
-  function oMnie(q) { if (APKA && APKA !== "aplikacje") return null; q = q.replace(/^((czesc|hej|hejka|witaj|witam|siema|dzien dobry|dobry wieczor|halo|ok|no|minutku|minutek|kotku|kotek) )+/, "").replace(/ (minutku|kotku|kocie|kiciu|prosze)$/, ""); for (var i = 0; i < JA.length; i++) if (JA[i][0].test(q)) return JA[i][1](q); return null; }
+  function oMnie(q) { if (APKA && APKA !== "aplikacje") return null; q = q.replace(/^((czesc|hej|hejka|witaj|witam|siema|dzien dobry|dobry wieczor|halo|ok|no|minutku|minutek|kotku|kotek) )+/, "").replace(/ (minutku|kotku|kocie|kiciu|prosze)$/, ""); for (var i = 0; i < JA.length; i++) if (JA[i][0].test(q)) { var r = JA[i][1](q); if (r) return r; } return null; }
+  var KRYZ = /nie chc\w*( mi)?( sie)?( juz| dalej| tak)* zyc|zyc( mi)?( sie)? nie chc|odechcia\w*( mi)?( sie)? zyc|nie mam( juz)? (sil\w*|po co|ochot\w*|checi|dla kogo)( juz| dalej)?( zyc| do zycia)|(mam|mialem|mialam) dos[cy]\w* zycia|zycie nie ma( juz)? sensu|(zrobic|robie|zrobie) sobie krzywd|skrzywdzic sie|(lepiej|zeby|wolalbym|wolalabym)( by| zeby)? mnie nie bylo|nie chc\w* (juz )?(istniec|sie (juz )?budzic)/,
+    RATU = /(bol\w*|ucisk\w*|uciska|klucie|kluje|piecze|pieczenie|sciska\w*|scisk)( \w+){0,2} (w|za) (klat\w*|mostk\w*|serc\w*)|bol\w*( mnie| go| ja)? serce|serce( \w+)? (boli|kluje)|(nie moge|nie moze) zlapac (tchu|oddechu)|brakuje (mi |jej |mu )?(tchu|powietrza)/;
   function odpowiedz0(tekst) {
     var q = norm(tekst), T = temat(q), c = CZEKA, w; CZEKA = null;
+    if (!APKA || APKA === "aplikacje") { if (KRYZ.test(q)) { OST = null; return Promise.resolve(kryzys()); } if (RATU.test(q) && !/\b(psa|pies|kota|kotu|psu)\b/.test(q)) { OST = null; return Promise.resolve(ratunek()); } }
     if (T && TEMATY.indexOf(T) < PILNE) { OST = null; return T[2](q); }
     var ja = oMnie(q); if (ja) { OST = null; return Promise.resolve(ja); }
     q = bezWst(q) || q; if (!(c && /\d/.test(q))) { if ((w = polecenie(q))) return Promise.resolve(w); if ((w = wiedza(q))) { OST = null; return Promise.resolve(w); } } T = temat(q);
@@ -662,7 +711,7 @@
     if (otw) return; otw = true; var kol = el && el.getAttribute("kolor"); if (kol) { D.style.setProperty("--p1", kol); D.style.setProperty("--p2", kol); D.style.setProperty("--pink", kol); }
     if (D.showModal) D.showModal(); else D.setAttribute("open", ""); document.documentElement.style.overflow = "hidden"; A.smieciGotowe().catch(function () { });
     var kto = fachowiecZalogowany() ? "f" : "g"; if (L.firstChild && L.dataset.kto !== kto) { L.innerHTML = ""; LAST = OST = CZEKA = null; } L.dataset.kto = kto; /* po zalogowaniu i wylogowaniu zaczynamy od nowa */
-    if (!L.firstChild) babel("<p>" + (kto === "f" ? "Miau! Jesteś zalogowany jako fachowiec. W czym pomóc?" : "Miau! O co chcesz zapytać?") + "</p>" + chipy(start()), "on");
+    if (!L.firstChild) babel("<p>" + (kto === "f" ? "Miau! Jesteś zalogowany jako fachowiec. W czym pomóc?" : "Miau! O co chcesz zapytać?") + "</p>" + chipy(startP()), "on");
     if (location.hash !== "#minutek") { try { if (PORT) history.pushState({ mk: 1 }, "", "#minutek"); else history.pushState(history.state, ""); PCH = true; } catch (x) { } }
     if (pisz) Q.focus(); else D.querySelector(".mk-x").focus({ preventScroll: true }); wys();
   }
@@ -711,7 +760,7 @@
     zguby: ["Dodasz ogłoszenie za darmo i bez konta.", "Zdjęcie bardzo pomaga w poszukiwaniach."],
     spacer: ["8 zagadek, a na mecie dyplom z imieniem!", "Spacer działa też bez internetu."],
     fachowcy: []
-  }[APKA] || ["12 darmowych aplikacji dla Radomska. Bez reklam!", "Apteka, śmieci, pociąg? Wszystko jest tutaj.", "Wolny termin u fryzjera? Sprawdzisz go tutaj.", "Większość rzeczy sprawdzisz bez konta.", "Dodaj mnie do telefonu. Będę pod ręką!"];
+  }[APKA] || ["12 darmowych aplikacji dla Radomska. Bez reklam!", "Apteka, śmieci, pociąg? Wszystko jest tutaj.", "Wolny termin u fryzjera? Sprawdzisz go tutaj.", "Większość rzeczy sprawdzisz bez konta.", "Dodaj mnie do telefonu. Będę pod ręką!", "Znam kocie historie. Opowiedzieć?"];
   var CZASY = window.MINUTEK_CZASY || [15e3, 8e3, 45e3], ILE = 0, KTORY = Math.floor(Math.random() * (POWODY.length || 1));
   function gadaj(h, s) {
     if (!POWODY.length) return; var p = s.querySelector("p"), w = s.querySelector(".w"), kot = s.querySelector(".kot"), z = 0;
