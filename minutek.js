@@ -648,7 +648,8 @@
     RATU = /(bol\w*|ucisk\w*|uciska|klucie|kluje|piecze|pieczenie|sciska\w*|scisk)( \w+){0,2} (w|za) (klat\w*|mostk\w*|serc\w*)|bol\w*( mnie| go| ja)? serce|serce( \w+)? (boli|kluje)|(nie moge|nie moze) zlapac (tchu|oddechu)|brakuje (mi |jej |mu )?(tchu|powietrza)/;
   function odpowiedz0(tekst) {
     var q = norm(tekst), T = temat(q), c = CZEKA, w; CZEKA = null;
-    if (!APKA || APKA === "aplikacje") { if (KRYZ.test(q)) { OST = null; return Promise.resolve(kryzys()); } if (RATU.test(q) && !/\b(psa|pies|kota|kotu|psu)\b/.test(q)) { OST = null; return Promise.resolve(ratunek()); } }
+    if (KRYZ.test(q)) { OST = null; return Promise.resolve(kryzys()); }
+    if (RATU.test(q) && !/\b(psa|pies|kota|kotu|psu)\b/.test(q)) { OST = null; return Promise.resolve(ratunek()); }
     if (T && TEMATY.indexOf(T) < PILNE) { OST = null; return T[2](q); }
     var ja = oMnie(q); if (ja) { OST = null; return Promise.resolve(ja); }
     q = bezWst(q) || q; if (!(c && /\d/.test(q))) { if ((w = polecenie(q))) return Promise.resolve(w); if ((w = wiedza(q))) { OST = null; return Promise.resolve(w); } } T = temat(q);
