@@ -172,7 +172,7 @@ async function kontrola() {
 function zrob() { try { return JSON.parse(localStorage.getItem("panel-zrobione") || "[]"); } catch (x) { return []; } }
 function zadL() { var z = zrob(), l = (KON ? KON.l : []).concat(ZAD.filter(function (x) { return z.indexOf(x.id) < 0; })); return l.sort(function (a, b) { return (a.do || "9") < (b.do || "9") ? -1 : a.do === b.do ? 0 : 1; }); }
 function pilne(x) { return !!x.do && x.do <= plus(14); }
-function plakZ() { var n = zadL().filter(pilne).length; $("ileZ").hidden = !n; $("ileZ").textContent = n; }
+function plakZ() { var n = zadL().filter(pilne).length; $("ileZ").hidden = !n; $("ileZ").textContent = n; powiedz(); }
 function polec(x) { return WSTEP + "Aplikacja „" + x.a + "”: " + x.t.charAt(0).toLowerCase() + x.t.slice(1) + ". " + x.o; }
 /* w nowym czacie Claude nie zna aplikacji: polecenie odsyła go do dołączonego pliku */
 var WSTEP = "Dołączam plik „" + PLIK + "”. Jeśli to nowy czat, najpierw przeczytaj z niego w całości START-NOWEGO-CZATU.md i trzymaj się zapisanych tam zasad, a najnowszy kod aplikacji pobierz z GitHuba.\n\n";
@@ -191,8 +191,8 @@ async function plikStan() {
   try { var o = await mag().list("", { search: PLIK }); if (o.error) throw o.error; var f = (o.data || []).filter(function (x) { return x.name === PLIK; })[0]; PL = f ? { czas: f.updated_at || f.created_at, b: (f.metadata || {}).size || 0 } : {}; } catch (x) { PL = { blad: "Nie udało się sprawdzić pliku. " + opis(x) }; }
   rysZad();
 }
-async function plikPobierz(b) {
-  b.disabled = true; b.textContent = "Pobieram…"; try { var o = await mag().download(PLIK); if (o.error) throw o.error; var u = URL.createObjectURL(o.data), a = document.createElement("a"); a.href = u; a.download = PLIK; document.body.append(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 60000); info("Plik jest w Pobranych. Dołącz go do nowego czatu."); } catch (x) { info("Nie udało się pobrać pliku. " + opis(x), 1); } rysZad();
+async function plikPobierz() {
+  if (!BAZY.s.admin) return false; try { var o = await mag().download(PLIK); if (o.error) throw o.error; var u = URL.createObjectURL(o.data), a = document.createElement("a"); a.href = u; a.download = PLIK; document.body.append(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 60000); return true; } catch (x) { return false; }
 }
 async function plikWgraj(f) {
   if (!f) return; if (!/^Radomsko-dla-Claude.*\.zip$/i.test(f.name)) return info("To nie ten plik. Wybierz „" + PLIK + "”.", 1); if (f.size > 25e6 || f.size < 1000) return info("Ten plik ma zły rozmiar. Poproś Claude o nowy.", 1);
@@ -202,11 +202,13 @@ async function kopiuj(t) { try { await navigator.clipboard.writeText(t); return 
 function rysZad() {
   var l = zadL(), P = l.filter(pilne), R = l.filter(function (x) { return !pilne(x); });
   function k(x) { return '<article class="k"><p class="sk">' + e(x.a) + "</p><h3>" + e(x.t) + "</h3>" + (x.do ? '<p class="' + (pilne(x) ? "zl" : "c") + '">' + (x.do <= plus(0) ? "Już teraz" : "Do " + dataR(x.do)) + "</p>" : "") + "<p>" + e(x.o) + '</p><div class="b">' + (x.kto === "claude" ? '<button type="button" class="btn po" data-kop="' + l.indexOf(x) + '">Skopiuj polecenie dla Claude</button>' : "") + (x.auto ? "" : '<button type="button" class="btn" data-zrob="' + e(x.id) + '">Zrobione</button>') + "</div></article>"; }
-  var g = '<div class="k"><h3>Aktualizuj dane aplikacji</h3><p>Panel sprawdzi, co jest nieaktualne, i skopiuje jedno polecenie. Wklej je w rozmowie z Claude. W nowym czacie dołącz też plik, który jest niżej.</p><div class="b"><button type="button" class="btn po" id="akt"' + (SPRAWDZAM ? " disabled" : "") + '>' + (SPRAWDZAM ? "Sprawdzam aplikacje…" : "Aktualizuj dane aplikacji") + "</button></div>" + (ZBIOR ? '<p id="aktI" role="status"><b>' + (ZBIOR === "ok" ? "Skopiowane. Wklej je teraz w rozmowie z Claude." : "Zaznacz i skopiuj tekst poniżej, a potem wklej go w rozmowie z Claude.") + '</b></p><textarea readonly rows="7" aria-label="Polecenie do skopiowania">' + e(polecW()) + '</textarea><div class="b"><a class="btn" href="https://claude.ai/" target="_blank" rel="noopener">Otwórz Claude</a></div>' : "") + "</div>";
-  var pl = !BAZY.s.admin ? "" : '<div class="k"><h3>Plik dla Claude</h3><p>Zawiera opis wszystkich aplikacji i Twoje zasady. Dołącz go, gdy zaczynasz nowy czat.</p><p class="c">' + (PL && PL.czas ? "Z dnia " + new Date(PL.czas).toLocaleString("pl-PL", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" }) + ", " + (PL.b / 1048576).toLocaleString("pl-PL", { maximumFractionDigits: 1 }) + " MB" : PL && PL.blad ? '<span class="zl">' + e(PL.blad) + "</span>" : PL ? "Pliku jeszcze nie ma. Wgraj ten, który dostałeś od Claude." : "Sprawdzam…") + '</p><div class="b">' + (PL && PL.czas ? '<button type="button" class="btn po" id="plP">Pobierz plik</button>' : "") + '<button type="button" class="btn" id="plW">' + (PL && PL.czas ? "Wgraj nowszy plik" : "Wgraj plik") + '</button></div><input type="file" id="plI" accept=".zip,application/zip" aria-label="Plik dla Claude" hidden></div>';
+  /* jeden przycisk: sprawdza aplikacje, kopiuje polecenie i pobiera plik; potem zostają trzy kroki w Claude */
+  var g = '<div class="k"><h3>Aktualizuj dane aplikacji</h3>' + (ZBIOR ? '<div id="aktI" role="status"><p><b>' + (ZBIOR.plik && ZBIOR.kop === true ? "Gotowe. Plik jest pobrany, a polecenie skopiowane." : "Prawie gotowe.") + '</b></p>' + (ZBIOR.plik ? "" : '<p class="zl">Pliku nie udało się pobrać. ' + (BAZY.s.admin ? "Dotknij „Pobierz plik”." : "Najpierw zaloguj się w „Kontach”.") + "</p>") + (ZBIOR.kop === true ? "" : ZBIOR.kop === "nie" ? '<p class="zl">Telefon nie pozwala skopiować. Zaznacz tekst w ramce i skopiuj ręcznie.</p><textarea readonly rows="7" aria-label="Polecenie do skopiowania">' + e(polecW()) + "</textarea>" : '<p class="zl">Dotknij „Kopiuj polecenie”.</p>') + '<div class="b dwa"><button type="button" class="btn" id="akK">Kopiuj polecenie</button><button type="button" class="btn" id="akP">Pobierz plik</button></div><ol class="kro"><li>Otwórz Claude i zacznij nowy czat.</li><li>Przytrzymaj palec w polu wiadomości i wybierz „Wklej”.</li><li>Dotknij „+”, wybierz pliki i wskaż <b>' + PLIK + '</b> w Pobranych.</li><li>Wyślij.</li></ol><div class="b"><a class="btn po" href="https://claude.ai/new" target="_blank" rel="noopener">Otwórz Claude</a></div></div>' :
+    '<p>Jeden przycisk sprawdzi aplikacje, pobierze plik i skopiuje polecenie. Potem wkleisz to w Claude.</p><div class="b"><button type="button" class="btn po" id="akt"' + (SPRAWDZAM ? " disabled" : "") + ">" + (SPRAWDZAM ? "Sprawdzam aplikacje…" : "Aktualizuj dane aplikacji") + "</button></div>") + "</div>";
+  var pl = !BAZY.s.admin ? "" : '<details data-roz="plik"><summary>Plik dla Claude</summary><div class="k"><p>Opis aplikacji i Twoje zasady. Przycisk na górze pobiera go sam.</p><p class="c">' + (PL && PL.czas ? "Z dnia " + new Date(PL.czas).toLocaleString("pl-PL", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" }) + ", " + (PL.b / 1048576).toLocaleString("pl-PL", { maximumFractionDigits: 1 }) + " MB" : PL && PL.blad ? '<span class="zl">' + e(PL.blad) + "</span>" : PL ? "Pliku jeszcze nie ma. Wgraj ten, który dostałeś od Claude." : "Sprawdzam…") + '</p><div class="b"><button type="button" class="btn" id="plW">' + (PL && PL.czas ? "Zamień na nowszy" : "Wgraj plik") + '</button></div><input type="file" id="plI" accept=".zip,application/zip" aria-label="Plik dla Claude" hidden></div></details>';
   var st = POL.length ? '<details data-roz="pol"><summary>Stałe polecenia <span>' + POL.length + "</span></summary>" + POL.map(function (x, i) { return '<div class="k"><p class="sk">' + e(x.a) + "</p><h3>" + e(x.t) + '</h3><p class="c">' + e(x.k) + (STANY[x.id] ? "<br>" + e(STANY[x.id]) : "") + '</p><div class="b"><button type="button" class="btn" data-pol="' + i + '">Skopiuj polecenie</button></div></div>'; }).join("") + "</details>" : "";
   var roz = Array.from($("zad").querySelectorAll("details[open]")).map(function (d) { return d.dataset.roz; });
-  $("zad").innerHTML = g + pl + (KON || !SPRAWDZAM ? "<h2>Pilne</h2>" + (P.length ? P.map(k).join("") : '<div class="k"><p>Nic pilnego.</p></div>') + (R.length ? '<details data-roz="poz"><summary>Zadania na później <span>' + R.length + "</span></summary>" + R.map(k).join("") + "</details>" : "") : "") + st +
+  $("zad").innerHTML = g + (KON || !SPRAWDZAM ? "<h2>Pilne</h2>" + (P.length ? P.map(k).join("") : '<div class="k"><p>Nic pilnego.</p></div>') + (R.length ? '<details data-roz="poz"><summary>Zadania na później <span>' + R.length + "</span></summary>" + R.map(k).join("") + "</details>" : "") : "") + st + pl +
     (Object.keys(WER).length ? '<details data-roz="wer"><summary>Wersje aplikacji <span>' + APKI.length + '</span></summary><div class="k"><dl>' + APKI.map(function (a) { return "<dt>" + a[1] + "</dt><dd>" + (WER[a[0]] ? e(WER[a[0]]) : '<span class="zl">nie działa</span>') + "</dd>"; }).join("") + "</dl></div></details>" : "") +
     (KON ? '<p class="c">Sprawdzono o ' + new Date(KON.t).toLocaleTimeString("pl-PL", { hour: "2-digit", minute: "2-digit" }) + ". Terminy śmieci, wydarzenia, rozkład, ceny prądu i odświeżanie danych sprawdzają się same.</p>" : "");
   $("zad").querySelectorAll("details").forEach(function (d) { d.open = roz.indexOf(d.dataset.roz) >= 0; });
@@ -262,6 +264,13 @@ function rysKon() {
   $("kon").innerHTML = (z.length ? '<div class="k"><h3>Konto administratora</h3><p>Zalogowano jako <b>' + e(BAZY[z[0]].login) + '</b>.</p><p class="c">' + z.map(function (k) { return BAZY[k].o; }).join(", ") + '</p><div class="b"><button type="button" class="btn" data-wy="1">Wyloguj</button></div></div>' : "") + (z.length < 2 ? logH() : "") +
     dodajH() + '<h2>Panele w aplikacjach</h2><div class="k"><p>Wiadomości, komunikaty i ustawienia salonów są nadal w panelu Salonów.</p><div class="b"><a class="btn" href="https://radomskolastminute.pl/#adm-msg" target="_blank" rel="noopener">Salony</a><a class="btn" href="https://fachowcy.radomskolastminute.pl/#konto" target="_blank" rel="noopener">Fachowcy</a><a class="btn" href="https://awaria.radomskolastminute.pl/" target="_blank" rel="noopener">Mam awarię</a></div></div><p class="c" style="text-align:center;margin-top:18px">Panel, wersja <b>' + e(WERSJA) + "</b></p>";
 }
+/* ---- dane dla Minutka (asystent.js): tylko odczyt ---- */
+var SLUCH = []; function powiedz() { SLUCH.forEach(function (f) { try { f(); } catch (x) { } }); }
+function bladAI() { var b = AI && AI.blad; return b && b.kiedy && Date.now() - new Date(b.kiedy).getTime() < 7 * 864e5 ? (b.kod === 429 ? "skończyły się środki albo limit" : b.kod === 400 || b.kod === 401 || b.kod === 403 ? "Google odrzuca klucz" : b.kod === 404 ? "model AI jest niedostępny" : "chwilowy błąd Google") : ""; }
+window.PANEL = {
+  widok: function () { return ["spr", "zad", "sta", "api", "kon"].indexOf(location.hash.slice(1)) < 0 ? "spr" : location.hash.slice(1); }, nazwa: function (k) { return APKI.filter(function (a) { return a[0] === k; })[0][1]; }, zalezy: ZAL, poZmianie: function (f) { SLUCH.push(f); f(); },
+  stan: function () { var l = zadL(), p = l.filter(pilne); return { gotowe: GOTOWE, gotoweZ: !!KON, sprawdzam: SPRAWDZAM, brakKont: niezalog().map(function (k) { return BAZY[k].n; }), adminS: BAZY.s.admin, bledy: BLEDY, zgl: LISTA.map(function (x) { return { z: x.z, h: x.h }; }), pilne: p, pozniej: l.length - p.length, wej: WEJ, wl: API && API.wl, koszt: AI ? { mies: usd(AI.miesiac || {}), razem: usd(AI.razem || {}) } : null, bladAI: bladAI(), plik: PL, nieLicz: nieLicz(), ekran: zEkranu(), wersja: WERSJA, wer: WER, stany: STANY }; }
+};
 function rysuj() {
   if (!GOTOWE) return; var v = location.hash.slice(1); if (["spr", "zad", "sta", "api", "kon"].indexOf(v) < 0) v = "spr";
   if (!BAZY.s.admin) PL = null;
@@ -269,16 +278,20 @@ function rysuj() {
   if (v === "zad" && !KON) kontrola();
   ["spr", "zad", "sta", "api", "kon"].forEach(function (x) { $(x).hidden = x !== v; }); $("tyt").textContent = { spr: "Zgłoszenia", zad: "Co zaktualizować", sta: "Statystyki", api: "Klucze API", kon: "Konta" }[v];
   document.querySelectorAll("nav a").forEach(function (a) { if (a.hash === "#" + v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
-  $("ile").hidden = !LISTA.length; $("ile").textContent = LISTA.length;
+  $("ile").hidden = !LISTA.length; $("ile").textContent = LISTA.length; powiedz();
 }
 
 /* ---- dotknięcia ---- */
 document.addEventListener("click", async function (x) {
   var b = x.target.closest("button"); if (!b || b.disabled) return;
   if (b.id === "odsw") { info(""); if (location.hash === "#zad") kontrola(); return wczytaj(); }
-  if (b.id === "plP") return plikPobierz(b);
   if (b.id === "plW") return $("plI").click();
-  if (b.id === "akt") { if (!KON || Date.now() - KON.t > 18e5) await kontrola(); ZBIOR = await kopiuj(polecW()) ? "ok" : "recznie"; rysZad(); return; }
+  if (b.id === "akK") { ZBIOR.kop = (await kopiuj(polecW())) || "nie"; rysZad(); if (ZBIOR.kop === true && $("akK")) $("akK").textContent = "Skopiowane"; return; }
+  if (b.id === "akP") { b.disabled = true; b.textContent = "Pobieram…"; ZBIOR.plik = await plikPobierz(); rysZad(); return; }
+  if (b.id === "akt") {
+    b.disabled = true; b.textContent = "Przygotowuję…"; if (!KON || Date.now() - KON.t > 18e5) await kontrola();
+    var kop = await kopiuj(polecW()); ZBIOR = { kop: kop, plik: await plikPobierz() }; rysZad(); scrollTo(0, 0); return;
+  }
   if (b.dataset.pol) { var tk = polecJ(POL[b.dataset.pol]); if (await kopiuj(tk)) { b.textContent = "Skopiowane. Wklej w rozmowie"; setTimeout(function () { if (b.isConnected) b.textContent = "Skopiuj polecenie"; }, 4000); } else prompt("Skopiuj:", tk); return; }
   if (b.dataset.kop) { try { await navigator.clipboard.writeText(polec(zadL()[b.dataset.kop])); b.textContent = "Skopiowane. Wklej w rozmowie"; } catch (y) { prompt("Skopiuj:", polec(zadL()[b.dataset.kop])); } return; }
   if (b.dataset.zrob && b.dataset.pew) { try { localStorage.setItem("panel-zrobione", JSON.stringify(zrob().concat(b.dataset.zrob))); } catch (y) { } info("Zadanie zdjęte z listy."); rysZad(); plakZ(); return; }
@@ -291,6 +304,7 @@ document.addEventListener("click", async function (x) {
   b.disabled = true; try { await a[2](); info(a[3]); } catch (y) { info(opis(y), 1); } await wczytaj();
 });
 document.addEventListener("submit", async function (x) {
+  if (!x.target.dataset.log) return;
   x.preventDefault(); var f = x.target, g = f.querySelector("button"), l = f.elements.l.value.trim().toLowerCase(), h = f.elements.h.value, zle = [], ok = 0; if (!l || !h || g.disabled) return;
   g.disabled = true; g.textContent = "Loguję…"; info("");
   for (var k of niezalog()) {
