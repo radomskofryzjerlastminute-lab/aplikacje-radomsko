@@ -1,0 +1,9 @@
+{ "stan": "2026-12-27", "z": [
+  { "id": "model-2027", "a": "Salony, Kocie oko", "t": "Wymienić model AI", "do": "2027-05-07", "o": "Google wycofa obecny model Gemini 3.1 Flash-Lite. Bez wymiany AI przestanie odpowiadać.", "kto": "claude" },
+  { "id": "ovh-data", "a": "Wszystkie aplikacje", "t": "Sprawdzić, do kiedy opłacona jest domena", "do": "", "o": "Wejdź do OVH, wybierz radomskolastminute.pl i zobacz datę wygaśnięcia. Najlepiej włączyć automatyczne odnowienie.", "kto": "ty" },
+  { "id": "nocna-pomoc", "a": "Czynne teraz, Mam awarię", "t": "Potwierdzić numer nocnej pomocy lekarskiej", "do": "", "o": "W źródłach są dwa numery: 513 035 565 i 44 306 16 39. Zadzwoń i sprawdź, który jest aktualny.", "kto": "ty" },
+  { "id": "apteka-przedborska", "a": "Czynne teraz", "t": "Sprawdzić aptekę przy Przedborskiej 47", "do": "", "o": "Zadzwoń pod 44 683 01 60 i zapytaj, czy jest czynna całą dobę.", "kto": "ty" },
+  { "id": "rodo-13", "a": "Salony, Fachowcy", "t": "Uzupełnić dane administratora", "do": "", "o": "Do decyzji: dane w informacji o prywatności.", "kto": "ty" },
+  { "id": "spacer-trasa", "a": "Spacer z Minutkiem", "t": "Przejść trasę spaceru", "do": "", "o": "Nikt jeszcze nie sprawdził jej w terenie.", "kto": "ty" },
+  { "id": "og-portal", "a": "Portal", "t": "Odświeżyć obrazek portalu na Facebooka", "do": "", "o": "Pokazuje 7 aplikacji, a jest ich już więcej.", "kto": "claude" }
+] }
