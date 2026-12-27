@@ -42,6 +42,8 @@ details p{padding-bottom:14px;font-weight:400}
 /* aparat */
 #stage{position:relative;overflow:hidden;background:#000;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
 #view{position:absolute;inset:0}#view>*{position:absolute;left:50%;top:50%;object-fit:cover}
+#view>#stab{left:0;top:0;width:100%;height:100%}
+#stabU{width:100%}
 #zol{position:absolute;inset:0;background:#ffe600;mix-blend-mode:multiply;pointer-events:none}
 #cel{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px;border-radius:50%;border:5px solid #fff;box-shadow:0 0 0 4px #000,inset 0 0 0 3px #000;pointer-events:none}
 .wstecz{padding:8px 18px 8px 10px;font-weight:600;gap:6px}

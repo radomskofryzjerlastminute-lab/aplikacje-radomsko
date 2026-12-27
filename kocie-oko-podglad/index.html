@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://kocieoko.radomskolastminute.pl/">
 <meta property="og:title" content="Kocie oko"><meta property="og:description" content="Powiększa, czyta na głos i opisuje. Dla osób, które słabo widzą."><meta property="og:image" content="https://kocieoko.radomskolastminute.pl/ikona-512.png"><meta property="og:locale" content="pl_PL">
 <meta name="robots" content="noindex,nofollow"><link rel="icon" href="ikona-192.png" type="image/png"><link rel="apple-touch-icon" href="ikona-180.png">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body data-w="start">
 <svg hidden><defs>
@@ -40,7 +40,7 @@
     <button type="button" data-tryb="kolor"><svg><use href="#i-kolor"/></svg>Jaki to kolor?</button>
   </nav>
   <details id="pom"><summary>Pomoc i prywatność</summary>
-    <p><b>Powiększ</b> to lupa. Obraz jest na żywo. Paskiem po prawej stronie go powiększasz: palec w górę, większe litery. „Stop klatka” zatrzymuje obraz, możesz go wtedy dalej powiększać i przesuwać palcem. „Na żywo” włącza ruch z powrotem. „Kolory” zmienia napisy na bardziej widoczne.</p>
+    <p><b>Powiększ</b> to lupa. Obraz jest na żywo. Paskiem po prawej stronie go powiększasz: palec w górę, większe litery. „Stop klatka” zatrzymuje obraz, możesz go wtedy dalej powiększać i przesuwać palcem. „Na żywo” włącza ruch z powrotem. Stabilizacja sama łagodzi drżenie ręki; wyłączysz ją w „Więcej”. „Kolory” zmienia napisy na bardziej widoczne.</p>
     <p><b>Przeczytaj napis</b>: skieruj aparat na tekst i dotknij dużego przycisku. Najlepiej prosto, z bliska i przy dobrym świetle.</p>
     <p><b>Strona lub ekran</b>: wklej skopiowany tekst albo adres strony, albo wybierz zrzut ekranu. Na telefonie z Androidem, po dodaniu aplikacji do telefonu, możesz też w innej aplikacji wybrać „Udostępnij” i „Kocie oko”.</p>
     <p><b>Brak zgody na aparat?</b> Android: dotknij ikony obok adresu strony, „Uprawnienia”, włącz aparat. iPhone: Ustawienia, Safari, Aparat, „Zezwól”.</p>
@@ -52,7 +52,7 @@
 </main>
 
 <section id="kam" class="w" aria-label="Aparat">
-  <div id="stage"><div id="view"><video id="video" playsinline muted autoplay></video><canvas id="still" hidden></canvas></div><div id="zol" hidden></div><div id="cel" hidden></div>
+  <div id="stage"><div id="view"><video id="video" playsinline muted autoplay></video><canvas id="stab" hidden></canvas><canvas id="still" hidden></canvas></div><div id="zol" hidden></div><div id="cel" hidden></div>
     <button class="wstecz" type="button" data-wstecz><svg><use href="#i-wst"/></svg>Wróć</button><div id="pasek"><button id="in" type="button" aria-label="Powiększ">+</button><div class="tor"><input id="zoom" type="range" min="0" max="1000" value="0" aria-label="Powiększenie"></div><button id="out" type="button" aria-label="Zmniejsz">−</button></div><output id="zv" for="zoom"></output><p id="podp" role="status" hidden></p><p id="toast" role="status" hidden></p>
     <div id="brak" hidden><p id="msg" role="alert"></p><button type="button" id="jeszcze">Spróbuj jeszcze raz</button></div></div>
   <div id="panel">
@@ -61,6 +61,7 @@
       <label>Jasność<input id="bri" type="range" min="50" max="250" value="100"></label>
       <label>Kontrast<input id="con" type="range" min="50" max="300" value="100"></label>
       <label id="lensrow" hidden>Obiektyw<select id="lens"></select></label>
+      <button type="button" id="stabU" aria-pressed="true">Stabilizacja obrazu</button>
       <div class="dwa"><button type="button" id="focus">Popraw ostrość</button><button type="button" id="rot">Obróć obraz</button><button type="button" id="shot">Zapisz zdjęcie</button><button type="button" id="gal2">Otwórz zdjęcie</button></div>
     </div>
     <button id="glowny" class="hot" type="button"><svg><use href="#i-czyt"/></svg><span>Przeczytaj</span></button>
@@ -96,6 +97,6 @@
 
 <dialog id="dP" aria-label="Podgląd zdjęcia"><img id="prev" alt="Zrobione zdjęcie"><button type="button" class="hot" id="save">Zapisz</button><button type="button" id="send" hidden>Udostępnij</button><button type="button" data-zam>Wróć</button></dialog>
 <input id="file" type="file" accept="image/*" aria-label="Zdjęcie" hidden>
-<script src="mowa.js?v=1"></script><script src="czytnik.js?v=1"></script><script src="app.js?v=1"></script>
+<script src="mowa.js?v=2"></script><script src="stabil.js?v=2"></script><script src="czytnik.js?v=2"></script><script src="app.js?v=2"></script>
 </body>
 </html>
