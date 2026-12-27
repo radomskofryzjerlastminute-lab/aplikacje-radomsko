@@ -214,6 +214,19 @@ window.PORTAL = {
       ekrany: ["terminy-ekran-lista.jpg", "terminy-ekran-zdjecie.jpg", "terminy-ekran-miesiac.jpg"],
       linki: []
     }
+    ,{
+      id: "kocieoko",
+      nazwa: "Kocie oko",
+      haslo: "Lupa i czytanie na głos dla osób, które słabo widzą",
+      opis: "Powiększa drobny druk na żywo, czyta na głos etykiety, ulotki, strony i zrzuty ekranu, opisuje zdjęcia i mówi, jaki to kolor. Duże przyciski i napisy.",
+      adres: "https://kocieoko.radomskolastminute.pl/",
+      ikona: "ikona-kocieoko.png",
+      kolor: "#143b4a", kolor2: "#1f6a80",
+      status: "dziala",
+      cechy: ["Lupa na żywo", "Czytanie na głos", "Opis zdjęcia", "Strony i zrzuty ekranu", "Bez zakładania konta"],
+      ekrany: ["kocieoko-ekran-start.jpg", "kocieoko-ekran-lupa.jpg", "kocieoko-ekran-czytanie.jpg"],
+      linki: []
+    }
     /* PRZYKŁAD nowej aplikacji. Żeby go włączyć, usuń linię z ukośnikiem
        i gwiazdką nad przykładem oraz linię z gwiazdką i ukośnikiem pod nim.
     ,{
@@ -300,6 +313,7 @@ window.PORTAL = {
      Najnowsze NA GÓRZE. data w formacie RRRR-MM-DD.
      Osoba, która była już na stronie, zobaczy przy nowych wpisach znaczek „NOWE”. */
   nowosci: [
+    { data: "2026-12-26", app: "kocieoko", t: "Nowa aplikacja: Kocie oko", o: "Dla osób, które słabo widzą: lupa na żywo, czytanie na głos, opis zdjęcia i kolory." },
     { data: "2026-12-25", app: "terminy", t: "Nowa aplikacja: Pamiętnik terminów", o: "Przegląd auta, OC, dowód, dentysta. Powiedz datę, a Minutek ją zapamięta." },
     { data: "2026-12-25", app: "kilowatek", t: "Nowa aplikacja: Kilowatek", o: "Sprawdź, co w domu bierze najwięcej prądu i gdzie możesz oszczędzić." },
     { data: "2026-12-25", app: "talerzyk", t: "Talerzyk 2.9: asystent Minutek", o: "Powiedz, co jesz, a Minutek zapisze posiłek, pochwali i podpowie, co zjeść." },
