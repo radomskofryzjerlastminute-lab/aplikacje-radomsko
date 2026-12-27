@@ -14,7 +14,7 @@ var APKI = [["portal", "Portal"], ["salony", "Salony"], ["fachowcy", "Fachowcy"]
 var BR = { mechanik: "Mechanik", opony: "Opony", blacharz: "Blacharz, lakiernik", remont: "Remonty", malarz: "Malarz", plytki: "Płytki", hydraulik: "Hydraulik", elektryk: "Elektryk", stolarz: "Stolarz, meble", dach: "Dach", okna: "Okna i drzwi", zlota: "Złota rączka", ogrod: "Ogród", sprzatanie: "Sprzątanie", przewoz: "Przeprowadzki", agd: "Naprawa AGD", komputer: "Komputer, telefon", slusarz: "Ślusarz", piece: "Serwis pieców", kominiarz: "Kominiarz", dekarz: "Dekarz", szklarz: "Szklarz" };
 var RZ = { zaginal: "Zaginął", znaleziony: "Znaleziony", zgubione: "Zgubione", znalezione: "Znalezione" }, KAT = { fryzjer: "Fryzjer", uroda: "Uroda", masaz: "Masaż", stomatolog: "Stomatolog" };
 var DOM = { salony: "", portal: "aplikacje.", fachowcy: "fachowcy.", awaria: "awaria.", kocieoko: "kocieoko.", kilowatek: "kilowatek.", talerzyk: "talerzyk.", terminy: "terminy.", zguby: "zguby.", czynne: "czynne.", prad: "prad.", smieci: "smieci.", rozklad: "rozklad.", wydarzenia: "wydarzenia.", spacer: "spacer." };
-var ZAD = [], POL = [], STANY = {}, ZBIOR = false, KON = null, WER = {}, SPRAWDZAM = false;
+var ZAD = [], POL = [], STANY = {}, ZBIOR = false, PL = null, PLIK = "Radomsko-dla-Claude.zip", KON = null, WER = {}, SPRAWDZAM = false;
 var GL = '<thead><tr><td></td><th scope="col">Dziś</th><th scope="col">Wczoraj</th><th scope="col">7 dni</th><th scope="col">30 dni</th></tr></thead>';
 var LISTA = [], BLEDY = [], WEJ = null, STAT = null, AI = null, API = null, WID = null, GOTOWE = false, trwa = false, OST = 0;
 
@@ -101,7 +101,7 @@ async function wczytaj() {
   else { WEJ = STAT = AI = API = null; }
   if (BAZY.f.admin) p.push(cz(3, zFachowcow), cz(4, zAwarii));
   await Promise.all(p);
-  LISTA = [].concat.apply([], L.sort(function (a, b) { return a[0] - b[0]; }).map(function (x) { return x[1]; })); BLEDY = B; GOTOWE = true; trwa = false; OST = Date.now(); $("odsw").classList.remove("kr"); rysuj();
+  LISTA = [].concat.apply([], L.sort(function (a, b) { return a[0] - b[0]; }).map(function (x) { return x[1]; })); BLEDY = B; GOTOWE = true; trwa = false; OST = Date.now(); $("odsw").classList.remove("kr"); rysuj(); plikStan();
 }
 
 /* ---- ekrany ---- */
@@ -173,23 +173,40 @@ function zrob() { try { return JSON.parse(localStorage.getItem("panel-zrobione")
 function zadL() { var z = zrob(), l = (KON ? KON.l : []).concat(ZAD.filter(function (x) { return z.indexOf(x.id) < 0; })); return l.sort(function (a, b) { return (a.do || "9") < (b.do || "9") ? -1 : a.do === b.do ? 0 : 1; }); }
 function pilne(x) { return !!x.do && x.do <= plus(14); }
 function plakZ() { var n = zadL().filter(pilne).length; $("ileZ").hidden = !n; $("ileZ").textContent = n; }
-function polec(x) { return "Aplikacja „" + x.a + "”: " + x.t.charAt(0).toLowerCase() + x.t.slice(1) + ". " + x.o; }
-var ZASADY = "Korzystaj z oficjalnych stron i niczego nie zgaduj. Na końcu napisz krótko, co się zmieniło i czego nie udało się potwierdzić, a potem zapytaj, czy wgrać.";
-function polecJ(x) { return "Aplikacja „" + x.a + "”. " + x.p + " " + ZASADY; }
+function polec(x) { return WSTEP + "Aplikacja „" + x.a + "”: " + x.t.charAt(0).toLowerCase() + x.t.slice(1) + ". " + x.o; }
+/* w nowym czacie Claude nie zna aplikacji: polecenie odsyła go do dołączonego pliku */
+var WSTEP = "Dołączam plik „" + PLIK + "”. Jeśli to nowy czat, najpierw przeczytaj z niego w całości START-NOWEGO-CZATU.md i trzymaj się zapisanych tam zasad, a najnowszy kod aplikacji pobierz z GitHuba.\n\n";
+var ZASADY = "Korzystaj z oficjalnych stron i niczego nie zgaduj. Na końcu napisz krótko, co się zmieniło i czego nie udało się potwierdzić, a potem zapytaj, czy wgrać. Po wgraniu przygotuj nowy plik „" + PLIK + "” i przypomnij mi, żebym podmienił go w panelu.";
+function polecJ(x) { return WSTEP + "Aplikacja „" + x.a + "”. " + x.p + (x.osobno ? "" : " " + ZASADY); }
 /* jedno polecenie: najpierw to, co panel wykrył jako nieaktualne, potem reszta stałych sprawdzeń */
 function polecW() {
   var w = KON ? KON.l : [];
-  return "Zaktualizuj dane w aplikacjach Radomsko Last Minute (stan z panelu: " + dataR(plus(0)) + ").\n\n" + (w.length ? "NAJPIERW, bo jest nieaktualne:\n" + w.map(function (x) { return "- " + x.a + ": " + x.t + ". " + x.o; }).join("\n") + "\n\nPOTEM SPRAWDŹ PO KOLEI:\n" : "SPRAWDŹ PO KOLEI:\n") +
+  return WSTEP + "Zaktualizuj dane w aplikacjach Radomsko Last Minute (stan z panelu: " + dataR(plus(0)) + ").\n\n" + (w.length ? "NAJPIERW, bo jest nieaktualne:\n" + w.map(function (x) { return "- " + x.a + ": " + x.t + ". " + x.o; }).join("\n") + "\n\nPOTEM SPRAWDŹ PO KOLEI:\n" : "SPRAWDŹ PO KOLEI:\n") +
     POL.filter(function (x) { return !x.osobno; }).map(function (x, i) { return (i + 1) + ". " + x.a + ". " + x.p; }).join("\n") + "\n\n" + ZASADY + " Po wgraniu zaktualizuj też listę zadań w panelu.";
+}
+/* plik do nowego czatu: prywatny magazyn, dostęp sprawdza baza */
+function mag() { return BAZY.s.sb.storage.from("panel"); }
+async function plikStan() {
+  if (!BAZY.s.admin) { PL = null; return; }
+  try { var o = await mag().list("", { search: PLIK }); if (o.error) throw o.error; var f = (o.data || []).filter(function (x) { return x.name === PLIK; })[0]; PL = f ? { czas: f.updated_at || f.created_at, b: (f.metadata || {}).size || 0 } : {}; } catch (x) { PL = { blad: "Nie udało się sprawdzić pliku. " + opis(x) }; }
+  rysZad();
+}
+async function plikPobierz(b) {
+  b.disabled = true; b.textContent = "Pobieram…"; try { var o = await mag().download(PLIK); if (o.error) throw o.error; var u = URL.createObjectURL(o.data), a = document.createElement("a"); a.href = u; a.download = PLIK; document.body.append(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 60000); info("Plik jest w Pobranych. Dołącz go do nowego czatu."); } catch (x) { info("Nie udało się pobrać pliku. " + opis(x), 1); } rysZad();
+}
+async function plikWgraj(f) {
+  if (!f) return; if (!/^Radomsko-dla-Claude.*\.zip$/i.test(f.name)) return info("To nie ten plik. Wybierz „" + PLIK + "”.", 1); if (f.size > 25e6 || f.size < 1000) return info("Ten plik ma zły rozmiar. Poproś Claude o nowy.", 1);
+  info("Wgrywam plik…"); try { var o = await mag().upload(PLIK, f, { upsert: true, contentType: "application/zip" }); if (o.error) throw o.error; info("Plik wgrany."); } catch (x) { info("Nie udało się wgrać pliku. " + opis(x), 1); } await plikStan();
 }
 async function kopiuj(t) { try { await navigator.clipboard.writeText(t); return true; } catch (x) { return false; } }
 function rysZad() {
   var l = zadL(), P = l.filter(pilne), R = l.filter(function (x) { return !pilne(x); });
   function k(x) { return '<article class="k"><p class="sk">' + e(x.a) + "</p><h3>" + e(x.t) + "</h3>" + (x.do ? '<p class="' + (pilne(x) ? "zl" : "c") + '">' + (x.do <= plus(0) ? "Już teraz" : "Do " + dataR(x.do)) + "</p>" : "") + "<p>" + e(x.o) + '</p><div class="b">' + (x.kto === "claude" ? '<button type="button" class="btn po" data-kop="' + l.indexOf(x) + '">Skopiuj polecenie dla Claude</button>' : "") + (x.auto ? "" : '<button type="button" class="btn" data-zrob="' + e(x.id) + '">Zrobione</button>') + "</div></article>"; }
-  var g = '<div class="k"><h3>Aktualizuj dane aplikacji</h3><p>Panel sprawdzi, co jest nieaktualne, i skopiuje jedno gotowe polecenie. Wklej je w rozmowie z Claude, a on poszuka nowych danych i zapyta, czy wgrać.</p><div class="b"><button type="button" class="btn po" id="akt"' + (SPRAWDZAM ? " disabled" : "") + '>' + (SPRAWDZAM ? "Sprawdzam aplikacje…" : "Aktualizuj dane aplikacji") + "</button></div>" + (ZBIOR ? '<p id="aktI" role="status"><b>' + (ZBIOR === "ok" ? "Skopiowane. Wklej je teraz w rozmowie z Claude." : "Zaznacz i skopiuj tekst poniżej, a potem wklej go w rozmowie z Claude.") + '</b></p><textarea readonly rows="7" aria-label="Polecenie do skopiowania">' + e(polecW()) + '</textarea><div class="b"><a class="btn" href="https://claude.ai/" target="_blank" rel="noopener">Otwórz Claude</a></div>' : "") + "</div>";
+  var g = '<div class="k"><h3>Aktualizuj dane aplikacji</h3><p>Panel sprawdzi, co jest nieaktualne, i skopiuje jedno polecenie. Wklej je w rozmowie z Claude. W nowym czacie dołącz też plik, który jest niżej.</p><div class="b"><button type="button" class="btn po" id="akt"' + (SPRAWDZAM ? " disabled" : "") + '>' + (SPRAWDZAM ? "Sprawdzam aplikacje…" : "Aktualizuj dane aplikacji") + "</button></div>" + (ZBIOR ? '<p id="aktI" role="status"><b>' + (ZBIOR === "ok" ? "Skopiowane. Wklej je teraz w rozmowie z Claude." : "Zaznacz i skopiuj tekst poniżej, a potem wklej go w rozmowie z Claude.") + '</b></p><textarea readonly rows="7" aria-label="Polecenie do skopiowania">' + e(polecW()) + '</textarea><div class="b"><a class="btn" href="https://claude.ai/" target="_blank" rel="noopener">Otwórz Claude</a></div>' : "") + "</div>";
+  var pl = !BAZY.s.admin ? "" : '<div class="k"><h3>Plik dla Claude</h3><p>Zawiera opis wszystkich aplikacji i Twoje zasady. Dołącz go, gdy zaczynasz nowy czat.</p><p class="c">' + (PL && PL.czas ? "Z dnia " + new Date(PL.czas).toLocaleString("pl-PL", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" }) + ", " + (PL.b / 1048576).toLocaleString("pl-PL", { maximumFractionDigits: 1 }) + " MB" : PL && PL.blad ? '<span class="zl">' + e(PL.blad) + "</span>" : PL ? "Pliku jeszcze nie ma. Wgraj ten, który dostałeś od Claude." : "Sprawdzam…") + '</p><div class="b">' + (PL && PL.czas ? '<button type="button" class="btn po" id="plP">Pobierz plik</button>' : "") + '<button type="button" class="btn" id="plW">' + (PL && PL.czas ? "Wgraj nowszy plik" : "Wgraj plik") + '</button></div><input type="file" id="plI" accept=".zip,application/zip" aria-label="Plik dla Claude" hidden></div>';
   var st = POL.length ? '<details data-roz="pol"><summary>Stałe polecenia <span>' + POL.length + "</span></summary>" + POL.map(function (x, i) { return '<div class="k"><p class="sk">' + e(x.a) + "</p><h3>" + e(x.t) + '</h3><p class="c">' + e(x.k) + (STANY[x.id] ? "<br>" + e(STANY[x.id]) : "") + '</p><div class="b"><button type="button" class="btn" data-pol="' + i + '">Skopiuj polecenie</button></div></div>'; }).join("") + "</details>" : "";
   var roz = Array.from($("zad").querySelectorAll("details[open]")).map(function (d) { return d.dataset.roz; });
-  $("zad").innerHTML = g + (KON || !SPRAWDZAM ? "<h2>Pilne</h2>" + (P.length ? P.map(k).join("") : '<div class="k"><p>Nic pilnego.</p></div>') + (R.length ? '<details data-roz="poz"><summary>Zadania na później <span>' + R.length + "</span></summary>" + R.map(k).join("") + "</details>" : "") : "") + st +
+  $("zad").innerHTML = g + pl + (KON || !SPRAWDZAM ? "<h2>Pilne</h2>" + (P.length ? P.map(k).join("") : '<div class="k"><p>Nic pilnego.</p></div>') + (R.length ? '<details data-roz="poz"><summary>Zadania na później <span>' + R.length + "</span></summary>" + R.map(k).join("") + "</details>" : "") : "") + st +
     (Object.keys(WER).length ? '<details data-roz="wer"><summary>Wersje aplikacji <span>' + APKI.length + '</span></summary><div class="k"><dl>' + APKI.map(function (a) { return "<dt>" + a[1] + "</dt><dd>" + (WER[a[0]] ? e(WER[a[0]]) : '<span class="zl">nie działa</span>') + "</dd>"; }).join("") + "</dl></div></details>" : "") +
     (KON ? '<p class="c">Sprawdzono o ' + new Date(KON.t).toLocaleTimeString("pl-PL", { hour: "2-digit", minute: "2-digit" }) + ". Terminy śmieci, wydarzenia, rozkład, ceny prądu i odświeżanie danych sprawdzają się same.</p>" : "");
   $("zad").querySelectorAll("details").forEach(function (d) { d.open = roz.indexOf(d.dataset.roz) >= 0; });
@@ -247,6 +264,7 @@ function rysKon() {
 }
 function rysuj() {
   if (!GOTOWE) return; var v = location.hash.slice(1); if (["spr", "zad", "sta", "api", "kon"].indexOf(v) < 0) v = "spr";
+  if (!BAZY.s.admin) PL = null;
   if (!document.querySelector("form :focus")) { rysSpr(); rysSta(); rysApi(); rysKon(); }
   if (v === "zad" && !KON) kontrola();
   ["spr", "zad", "sta", "api", "kon"].forEach(function (x) { $(x).hidden = x !== v; }); $("tyt").textContent = { spr: "Zgłoszenia", zad: "Co zaktualizować", sta: "Statystyki", api: "Klucze API", kon: "Konta" }[v];
@@ -258,6 +276,8 @@ function rysuj() {
 document.addEventListener("click", async function (x) {
   var b = x.target.closest("button"); if (!b || b.disabled) return;
   if (b.id === "odsw") { info(""); if (location.hash === "#zad") kontrola(); return wczytaj(); }
+  if (b.id === "plP") return plikPobierz(b);
+  if (b.id === "plW") return $("plI").click();
   if (b.id === "akt") { if (!KON || Date.now() - KON.t > 18e5) await kontrola(); ZBIOR = await kopiuj(polecW()) ? "ok" : "recznie"; rysZad(); return; }
   if (b.dataset.pol) { var tk = polecJ(POL[b.dataset.pol]); if (await kopiuj(tk)) { b.textContent = "Skopiowane. Wklej w rozmowie"; setTimeout(function () { if (b.isConnected) b.textContent = "Skopiuj polecenie"; }, 4000); } else prompt("Skopiuj:", tk); return; }
   if (b.dataset.kop) { try { await navigator.clipboard.writeText(polec(zadL()[b.dataset.kop])); b.textContent = "Skopiowane. Wklej w rozmowie"; } catch (y) { prompt("Skopiuj:", polec(zadL()[b.dataset.kop])); } return; }
@@ -285,6 +305,7 @@ document.addEventListener("submit", async function (x) {
   else info(bez.length ? "To konto nie ma uprawnień administratora." : "Zalogowano.", bez.length);
   g.disabled = false; g.textContent = "Zaloguj się";
 });
+document.addEventListener("change", function (x) { if (x.target.id === "plI") plikWgraj(x.target.files[0]); });
 addEventListener("hashchange", function () { info(""); rysuj(); scrollTo(0, 0); });
 document.addEventListener("visibilitychange", function () { if (!document.hidden && Date.now() - OST > 60000 && !document.querySelector("[data-pew]")) wczytaj(); });
 $("spr").innerHTML = '<p class="c">Wczytuję…</p>'; wczytaj().then(function () { if (!KON) kontrola(); });
